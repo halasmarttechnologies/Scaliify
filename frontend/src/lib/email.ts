@@ -184,8 +184,8 @@ Reply directly to: ${lead.email || "N/A"}
 
     console.log(`[Email] Lead notification sent via Resend (ID: ${response.data?.id}) to ${recipients.join(", ")}`);
     return { success: true, id: response.data?.id };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[Email] Unexpected error during Resend email send:", err);
-    return { success: false, error: err?.message || "Unknown error" };
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error" };
   }
 }

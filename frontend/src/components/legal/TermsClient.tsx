@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
-import { Mail, ArrowRight, ShieldCheck, FileText } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const navSections = [
   { id: "scope", number: "1", title: "Scope & Applicability" },

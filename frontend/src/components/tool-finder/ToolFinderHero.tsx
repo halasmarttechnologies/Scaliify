@@ -29,7 +29,6 @@ export function ToolFinderHero() {
   };
 
   // Clean professional headshot for Catherine Muller
-  const profileImage = "/avatars/catherine.jpg";
 
   return (
     <div className="w-full min-h-screen relative bg-black text-white overflow-hidden flex flex-col justify-between">

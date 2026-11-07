@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.services.hrItSelection" });
-  return buildMetadata({ title: t("title"), description: t("description"), path: "/services/hr-it-selection" });
+  return buildMetadata({ title: t("title"), description: t("description"), path: "/services/hr-it-selection", locale });
 }
 
 export default async function HrItSelectionPage({

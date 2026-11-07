@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.toolFinder" });
-  return buildMetadata({ title: t("title"), description: t("description"), path: "/tool-finder" });
+  return buildMetadata({ title: t("title"), description: t("description"), path: "/tool-finder", locale });
 }
 
 export default async function ToolFinderPage({

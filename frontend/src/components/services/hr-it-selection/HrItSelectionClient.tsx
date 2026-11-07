@@ -509,7 +509,6 @@ export function HrItSelectionClient() {
                       src={card.image!}
                       alt={card.author!}
                       fill
-                      unoptimized
                       className="object-cover"
                       sizes="310px"
                     />

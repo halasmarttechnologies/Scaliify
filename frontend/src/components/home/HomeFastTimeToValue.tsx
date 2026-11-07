@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   Check,
   CheckCircle2,
-  ShieldCheck,
   Briefcase,
   Users,
   BarChart3,
-  ArrowRight,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -28,7 +25,7 @@ const specialistAvatars = [
   { src: "/avatars/mateo.jpg", alt: "Specialist 11" },
   { src: "/avatars/hanna.jpg", alt: "Specialist 12" },
   { src: "/avatars/liam.jpg", alt: "Specialist 13" },
-  { src: "/avatars/sarah.jpg", alt: "Specialist 14" },
+  { src: "/avatars/maya.jpg", alt: "Specialist 14" },
   { src: "/avatars/bente.jpg", alt: "Specialist 15" },
   { src: "/avatars/catherine.jpg", alt: "Specialist 16" },
   { src: "/avatars/felix.jpg", alt: "Specialist 17" },
@@ -140,7 +137,7 @@ export function HomeFastTimeToValue() {
                       src={avatar.src}
                       alt={avatar.alt}
                       fill
-                      unoptimized
+                      sizes="28px"
                       className="object-cover"
                     />
                   </div>
@@ -189,7 +186,7 @@ export function HomeFastTimeToValue() {
                   src="/avatars/silvia.jpg"
                   alt="Senior People Lead"
                   fill
-                  unoptimized
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>
@@ -245,7 +242,7 @@ export function HomeFastTimeToValue() {
                   src="/avatars/max.jpg"
                   alt="Operations Lead"
                   fill
-                  unoptimized
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>

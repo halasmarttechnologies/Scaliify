@@ -241,7 +241,7 @@ Reply directly to: ${lead.email}
     <p><strong>Company:</strong> ${escapeHtml(lead.companyName)}</p>
     <p><strong>Company Size:</strong> ${escapeHtml(answers.companySize || "Not specified")}</p>
     <p><strong>Current Setup:</strong> ${escapeHtml(answers.currentStatus || "Not specified")}</p>
-    <p><strong>Priority Modules:</strong> ${escapeHtml(answers.priorityModules?.join(", ") || "None specified")}</p>
+    <p><strong>Priority Modules:</strong> ${escapeHtml(answers.coreHrNeeds?.join(", ") || "None specified")}</p>
     <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
     <h3 style="color: #0f172a; margin-bottom: 8px;">Top Recommendations Calculated:</h3>
     <div style="background: #f8fafc; padding: 12px; border-radius: 6px;">

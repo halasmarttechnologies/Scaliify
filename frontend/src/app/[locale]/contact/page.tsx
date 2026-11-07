@@ -12,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.contact" });
-  return buildMetadata({ title: t("title"), description: t("description"), path: "/contact" });
+  return buildMetadata({ title: t("title"), description: t("description"), path: "/contact", locale });
 }
 
 export default async function ContactPage({

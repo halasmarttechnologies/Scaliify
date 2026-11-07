@@ -22,6 +22,9 @@ export class LeadsController {
       });
 
       try {
+        // Upsert on the unique email index: a returning visitor updates their
+        // existing row rather than creating a second one (and, since the index
+        // exists, rather than failing the insert outright).
         const [newLead] = await db
           .insert(schema.leads)
           .values({
@@ -33,6 +36,18 @@ export class LeadsController {
             phone: leadData.phone || null,
             source: leadData.source || "contact_page",
             status: "new",
+          })
+          .onConflictDoUpdate({
+            target: schema.leads.email,
+            set: {
+              firstName: leadData.firstName,
+              lastName: leadData.lastName?.trim() || leadData.firstName || "Lead",
+              companyName: leadData.companyName,
+              jobTitle: leadData.jobTitle || "",
+              phone: leadData.phone || null,
+              // `source` and `status` keep their original values: the first
+              // touch point and any sales progress on the lead are preserved.
+            },
           })
           .returning();
 

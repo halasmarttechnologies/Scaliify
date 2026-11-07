@@ -8,23 +8,16 @@ import {
   ArrowRight,
   Check,
   X,
-  RefreshCw,
   Cpu,
-  ArrowLeftRight,
   Database,
-  Quote,
-  CheckCircle2,
   ChevronDown,
   Workflow,
   Users2,
-  Coins,
-  Clock,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { softwareList, ToolLogo } from "@/components/home/SoftwareStack";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
-import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 
 const pillarsEn = [
   {
@@ -277,20 +270,12 @@ export function HrItIntegrationsClient() {
   const afterItems = isDe ? afterItemsDe : afterItemsEn;
   const hrIntegrationsFaqs = isDe ? hrIntegrationsFaqsDe : hrIntegrationsFaqsEn;
 
-  const [emailInput, setEmailInput] = useState("");
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setEmailSubmitted(true);
-    }
-  };
 
   return (
     <main className="w-full bg-white overflow-hidden text-black font-sans">
@@ -453,7 +438,6 @@ export function HrItIntegrationsClient() {
                       src={card.image!}
                       alt={card.author!}
                       fill
-                      unoptimized
                       className="object-cover"
                       sizes="310px"
                     />

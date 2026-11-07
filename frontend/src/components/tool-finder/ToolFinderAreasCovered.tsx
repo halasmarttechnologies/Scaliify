@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   Sparkles,
@@ -11,7 +10,6 @@ import {
   LineChart,
   Clock,
   CreditCard,
-  CheckCircle2,
 } from "lucide-react";
 
 type ModuleKey = "admin" | "recruiting" | "performance" | "time";
@@ -52,7 +50,6 @@ const moduleData: Record<ModuleKey, { title: string; question: string; answer: s
 };
 
 export function ToolFinderAreasCovered() {
-  const t = useTranslations("toolFinder");
   const [activeTab, setActiveTab] = useState<ModuleKey>("admin");
 
   const scrollToAssessment = (e: React.MouseEvent) => {

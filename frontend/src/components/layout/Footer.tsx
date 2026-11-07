@@ -47,6 +47,7 @@ export function Footer() {
           src="/3.png"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover object-top opacity-80 mix-blend-screen"
           priority={false}
         />
@@ -105,7 +106,7 @@ export function Footer() {
                   src="/2(1).png"
                   alt="scaliify Logo"
                   fill
-                  unoptimized
+                  sizes="(max-width: 640px) 15px, 17px"
                   className="object-contain"
                 />
               </div>

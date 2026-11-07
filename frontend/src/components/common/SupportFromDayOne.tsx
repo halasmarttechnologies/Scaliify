@@ -200,6 +200,15 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
   // Search in Card 1
   const [searchQuery, setSearchQuery] = useState("");
 
+  // 48h Custom Guide Request modal in Card 1
+  const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
+  const [guideTopic, setGuideTopic] = useState("");
+  const [guideEmail, setGuideEmail] = useState("");
+  const [guideName, setGuideName] = useState("");
+  const [guideCompany, setGuideCompany] = useState("");
+  const [guideSubmitting, setGuideSubmitting] = useState(false);
+  const [guideSubmitted, setGuideSubmitted] = useState(false);
+
   // Lead capture modal in Card 2
   const [isCommunityModalOpen, setIsCommunityModalOpen] = useState(false);
   const [communityEmail, setCommunityEmail] = useState("");
@@ -224,14 +233,46 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
     });
   }, [normalizedQuery]);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Called from a form submit, from Enter in the search box, and programmatically
+  // from the button — so the event is optional and only preventDefault is used.
+  const handleSearchSubmit = (e?: Pick<React.SyntheticEvent, "preventDefault">) => {
+    e?.preventDefault();
     if (matchedPages.length > 0) {
       router.push(matchedPages[0].path);
     } else if (searchQuery.trim()) {
-      router.push(`/resources?search=${encodeURIComponent(searchQuery.trim())}`);
+      handleOpenGuideRequest(searchQuery.trim());
     } else {
       router.push("/resources");
+    }
+  };
+
+  const handleOpenGuideRequest = (topic?: string) => {
+    const topicToUse = topic || searchQuery.trim() || (isDe ? "Individueller HR-Leitfaden" : "Custom HR Playbook");
+    setGuideTopic(topicToUse);
+    setIsGuideModalOpen(true);
+    setGuideSubmitted(false);
+  };
+
+  const handleGuideSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!guideEmail) return;
+    setGuideSubmitting(true);
+    try {
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: guideName.split(" ")[0] || guideName || "Guide Request",
+          lastName: guideName.split(" ").slice(1).join(" ") || "Lead",
+          email: guideEmail,
+          company: guideCompany || `Topic: ${guideTopic}`,
+          source: "home-48h-guide-request",
+          message: `Requested custom how-to guide within 48h: ${guideTopic}`,
+        }),
+      }).catch(() => null);
+    } finally {
+      setGuideSubmitting(false);
+      setGuideSubmitted(true);
     }
   };
 
@@ -284,7 +325,7 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
         {/* ── Balanced 2-Card Showcase (Help at your fingertips & Vibrant Community) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch mb-12">
           
-          {/* ── CARD 1: Help at your fingertips (Searchable Hub) ─────── */}
+          {/* ── CARD 1: On-Demand HR Playbooks & 48h Turnaround ─────── */}
           <div className="bg-[#eaf7f2] rounded-3xl p-6 sm:p-9 flex flex-col justify-between overflow-hidden relative border border-[#76D8C8]/40 shadow-sm min-h-[420px]">
             <div className="relative z-10">
               <span className="bg-white/90 text-[#05434B] text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full border border-[#76D8C8]/50 inline-block mb-3">
@@ -293,9 +334,12 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
               <h3 className="text-xl sm:text-2xl font-extrabold text-gray-950 leading-snug">
                 {t("card1Heading")}
               </h3>
+              <p className="text-xs sm:text-[13px] text-gray-600 mt-2 leading-relaxed max-w-lg">
+                {t("card1Subtext")}
+              </p>
             </div>
 
-            {/* Interactive Search + Topic Cloud */}
+            {/* Interactive Search / 48h Guide Request */}
             <div className="relative w-full my-6 flex flex-col items-center justify-center">
               
               {/* Central Interactive Search Bar */}
@@ -311,10 +355,10 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      handleSearchSubmit(e as any);
+                      handleSearchSubmit(e);
                     }
                   }}
-                  placeholder={isDe ? "Themen oder Seiten suchen (z. B. HR, Management, DATEV)..." : "Search topics or pages (e.g. HR, management, DATEV)..."}
+                  placeholder={t("searchPlaceholder")}
                   className="w-full bg-transparent text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none"
                 />
                 {searchQuery && (
@@ -328,60 +372,77 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                 )}
                 <button
                   type="button"
-                  onClick={() => handleSearchSubmit({ preventDefault: () => {} } as any)}
-                  className="bg-[#00D2C4] hover:bg-[#76D8C8] text-[#05434B] font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0 transition-colors cursor-pointer active:scale-95"
+                  onClick={() => {
+                    if (searchQuery.trim() && matchedPages.length === 0) {
+                      handleOpenGuideRequest(searchQuery.trim());
+                    } else if (searchQuery.trim()) {
+                      handleSearchSubmit();
+                    } else {
+                      handleOpenGuideRequest();
+                    }
+                  }}
+                  className="bg-gradient-to-r from-[#00D2C4] to-[#05434B] hover:from-[#76D8C8] hover:to-[#05434B] text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0 transition-all cursor-pointer active:scale-95 shadow-xs whitespace-nowrap"
                 >
-                  {isDe ? "Finden" : "Search"}
+                  {t("requestGuideBtn")}
                 </button>
               </div>
 
-              {/* Dynamic Content: Live Filtered Pages List OR Topic Pills */}
+              {/* Dynamic Content: Filtered Pages OR 48h Custom Guide Request Prompt OR Topic Pills */}
               {searchQuery.trim() ? (
-                <div className="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl border border-[#76D8C8]/60 shadow-lg p-2 sm:p-2.5 max-h-[220px] overflow-y-auto space-y-1 z-30 animate-in fade-in duration-150">
+                <div className="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl border border-[#76D8C8]/60 shadow-lg p-2.5 sm:p-3 max-h-[250px] overflow-y-auto space-y-2 z-30 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between px-2 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100">
-                    <span>{isDe ? "Passende Seiten" : "Matching Pages & Services"}</span>
+                    <span>{isDe ? "Passende Inhalte" : "Matching Resources"}</span>
                     <span>{matchedPages.length} {isDe ? "Treffer" : "results"}</span>
                   </div>
 
-                  {matchedPages.length > 0 ? (
-                    matchedPages.map((page) => {
-                      const PageIcon = page.icon;
-                      return (
-                        <Link
-                          key={page.id}
-                          href={page.path}
-                          className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#eaf7f2] transition-colors group border border-transparent hover:border-[#76D8C8]/40"
-                        >
-                          <div className="w-7 h-7 rounded-lg bg-[#5BC7BC]/20 text-[#05434B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform mt-0.5">
-                            <PageIcon className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-xs text-gray-900 group-hover:text-[#05434B] transition-colors truncate">
-                                {isDe ? page.titleDe : page.title}
-                              </span>
-                              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 shrink-0">
-                                {isDe ? page.categoryDe : page.category}
-                              </span>
+                  {matchedPages.length > 0 && (
+                    <div className="space-y-1">
+                      {matchedPages.slice(0, 3).map((page) => {
+                        const PageIcon = page.icon;
+                        return (
+                          <Link
+                            key={page.id}
+                            href={page.path}
+                            className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#eaf7f2] transition-colors group border border-transparent hover:border-[#76D8C8]/40"
+                          >
+                            <div className="w-7 h-7 rounded-lg bg-[#5BC7BC]/20 text-[#05434B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform mt-0.5">
+                              <PageIcon className="w-3.5 h-3.5" />
                             </div>
-                            <p className="text-[10px] text-gray-500 leading-snug line-clamp-1 mt-0.5">
-                              {isDe ? page.descriptionDe : page.description}
-                            </p>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all shrink-0 self-center" />
-                        </Link>
-                      );
-                    })
-                  ) : (
-                    <div className="py-4 text-center text-xs text-gray-500">
-                      <p className="font-bold text-gray-700 mb-0.5">
-                        {isDe ? "Keine direkte Seite gefunden" : "No exact matching page found"}
-                      </p>
-                      <p className="text-[10px]">
-                        {isDe ? "Versuchen Sie „HR“, „Management“, „DATEV“ oder „Software“." : "Try searching for \"HR\", \"management\", \"DATEV\", or \"software\"."}
-                      </p>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-xs text-gray-900 group-hover:text-[#05434B] transition-colors truncate">
+                                  {isDe ? page.titleDe : page.title}
+                                </span>
+                              </div>
+                              <p className="text-[10px] text-gray-500 leading-snug line-clamp-1 mt-0.5">
+                                {isDe ? page.descriptionDe : page.description}
+                              </p>
+                            </div>
+                            <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all shrink-0 self-center" />
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
+
+                  {/* 48h Custom Guide Request Banner */}
+                  <div className="p-3 rounded-xl bg-gradient-to-br from-[#05434B] to-[#043339] text-white flex items-center justify-between gap-2 shadow-xs">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-extrabold text-[#76D8C8] leading-tight">
+                        {isDe ? "Individuellen Leitfaden anfordern" : "Request Custom 48h Guide"}
+                      </p>
+                      <p className="text-[10px] text-gray-200 truncate mt-0.5">
+                        &ldquo;{searchQuery.trim()}&rdquo;
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenGuideRequest(searchQuery.trim())}
+                      className="bg-[#00D2C4] hover:bg-[#76D8C8] text-[#05434B] font-extrabold text-[11px] px-2.5 py-1.5 rounded-lg shrink-0 transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
+                    >
+                      {isDe ? "In 48h erhalten" : "Get in 48h"}
+                    </button>
+                  </div>
                 </div>
               ) : (
                 /* Responsive Filterable Pill Cloud with Professional Vector Icons */
@@ -392,7 +453,10 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                       <button
                         key={pill.id}
                         type="button"
-                        onClick={() => setSearchQuery(isDe ? pill.titleDe : pill.title)}
+                        onClick={() => {
+                          const topicText = isDe ? pill.titleDe : pill.title;
+                          setSearchQuery(topicText);
+                        }}
                         className="bg-white/85 hover:bg-white text-gray-800 border border-[#76D8C8]/40 hover:border-[#00D2C4] px-3 py-1.5 rounded-full text-xs font-semibold shadow-2xs transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 group"
                       >
                         <PillIcon className="w-3.5 h-3.5 text-[#05434B] group-hover:text-[#00D2C4] transition-colors shrink-0" />
@@ -404,17 +468,17 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
               )}
             </div>
 
-            {/* Bottom Link to Guides / Blog */}
-            <div className="relative z-10 pt-2 border-t border-[#76D8C8]/30 flex items-center justify-between">
+            {/* Bottom Link to Guides & Fast 48h Turnaround Badge */}
+            <div className="relative z-10 pt-3 border-t border-[#76D8C8]/30 flex items-center justify-between">
               <Link
-                href="/guides"
+                href="/resources"
                 className="text-xs sm:text-sm font-extrabold text-[#05434B] hover:text-[#4FB8AA] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{t("browseKnowledgeBase")}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <span className="text-[11px] text-gray-500 font-medium">
-                {isDe ? "+500 Playbooks & Vorlagen" : "+500 Playbooks & Templates"}
+              <span className="text-[11px] text-gray-700 font-bold bg-white/80 border border-[#76D8C8]/50 px-2.5 py-1 rounded-full shadow-2xs">
+                {t("deliveryBadge")}
               </span>
             </div>
           </div>
@@ -452,7 +516,7 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                 {/* Question Bubble */}
                 <div className="bg-gray-50 border border-gray-100 rounded-xl p-2.5 text-[11px] text-gray-700 leading-relaxed flex items-start gap-2.5">
                   <div className="relative w-6 h-6 rounded-full overflow-hidden shrink-0 mt-0.5 border border-gray-200">
-                    <Image src="/avatars/silvia.jpg" alt="Silvia" fill className="object-cover" />
+                    <Image src="/avatars/silvia.jpg" alt="Silvia" fill sizes="24px" className="object-cover" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900 text-[10.5px] mb-0.5">
@@ -465,7 +529,7 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                 {/* Verified Answer Bubble */}
                 <div className="bg-[#eaf7f2] border border-[#76D8C8]/40 rounded-xl p-2.5 text-[11px] text-[#05434B] leading-relaxed flex items-start gap-2.5">
                   <div className="relative w-6 h-6 rounded-full overflow-hidden shrink-0 mt-0.5 border border-[#4FB8AA]">
-                    <Image src="/avatars/catherine.jpg" alt="Catherine" fill className="object-cover" />
+                    <Image src="/avatars/catherine.jpg" alt="Catherine" fill sizes="24px" className="object-cover" />
                   </div>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-0.5">
@@ -503,13 +567,13 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
           <div className="flex items-center gap-2">
             <div className="flex items-center -space-x-2">
               <div className="relative w-6 h-6 rounded-full overflow-hidden border border-white shadow-2xs">
-                <Image src="/avatars/catherine.jpg" alt="Catherine" fill className="object-cover" />
+                <Image src="/avatars/catherine.jpg" alt="Catherine" fill sizes="24px" className="object-cover" />
               </div>
               <div className="relative w-6 h-6 rounded-full overflow-hidden border border-white shadow-2xs">
-                <Image src="/avatars/silvia.jpg" alt="Silvia" fill className="object-cover" />
+                <Image src="/avatars/silvia.jpg" alt="Silvia" fill sizes="24px" className="object-cover" />
               </div>
               <div className="relative w-6 h-6 rounded-full overflow-hidden border border-white shadow-2xs">
-                <Image src="/avatars/felix.jpg" alt="Felix" fill className="object-cover" />
+                <Image src="/avatars/felix.jpg" alt="Felix" fill sizes="24px" className="object-cover" />
               </div>
             </div>
             <span className="text-xs font-semibold text-gray-700">
@@ -650,6 +714,146 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                     {communitySubmitting
                       ? isDe ? "Wird angemeldet..." : "Requesting Invite..."
                       : isDe ? "Kostenlose Einladung anfordern" : "Request Community Invite"}
+                  </span>
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+      {/* ── 48h Custom How-To Guide Request Modal ─────────────────── */}
+      {isGuideModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+          onClick={() => {
+            setIsGuideModalOpen(false);
+            setGuideSubmitted(false);
+          }}
+        >
+          <div
+            className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-gray-100 relative animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setIsGuideModalOpen(false);
+                setGuideSubmitted(false);
+              }}
+              className="absolute top-5 right-5 p-1.5 text-gray-400 hover:text-gray-700 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {guideSubmitted ? (
+              <div className="text-center py-6 space-y-3">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2">
+                  <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
+                </div>
+                <h4 className="text-xl font-bold text-gray-950">
+                  {isDe ? "Leitfaden-Anfrage erhalten!" : "Guide Request Received!"}
+                </h4>
+                <p className="text-xs sm:text-sm text-gray-600 max-w-xs mx-auto leading-relaxed">
+                  {isDe
+                    ? `Unsere Senior-HR-Experten erstellen Ihren maßgeschneiderten Leitfaden für „${guideTopic}“. Sie erhalten ihn innerhalb von 48 Stunden per E-Mail.`
+                    : `Our senior HR specialists are preparing your tailored playbook for "${guideTopic}". We'll email it to ${guideEmail} within 48 business hours.`}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsGuideModalOpen(false);
+                    setGuideSubmitted(false);
+                  }}
+                  className="mt-4 bg-[#00D2C4] hover:bg-[#76D8C8] text-[#05434B] font-extrabold text-xs px-6 py-2.5 rounded-full transition-colors cursor-pointer"
+                >
+                  {isDe ? "Fertig" : "Done"}
+                </button>
+              </div>
+            ) : (
+              <form id="guide-request-form" data-formid="Guide Request Form" onSubmit={handleGuideSubmit} className="space-y-4">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#05434B] bg-[#76D8C8]/30 px-3 py-1 rounded-full">
+                  <Sparkles className="w-3.5 h-3.5 text-[#00D2C4]" />
+                  <span>{isDe ? "48h-HR-Leitfaden-Service" : "48-Hour Tailored HR Guide"}</span>
+                </div>
+
+                <div>
+                  <h4 className="text-xl font-extrabold text-gray-950">
+                    {isDe ? "Individuellen Leitfaden anfordern" : "Request a Tailored How-To Guide"}
+                  </h4>
+                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+                    {isDe
+                      ? "Nennen Sie uns Ihre Kontaktdaten – unsere Senior-HR-Experten erstellen einen praxiserprobten Leitfaden für Ihr Setup:"
+                      : "Tell us where to send your guide. Our senior HR specialists will build a step-by-step playbook for your setup within 48 hours:"}
+                  </p>
+                  <div className="mt-2.5 p-2.5 bg-[#eaf7f2] rounded-xl border border-[#76D8C8]/50 text-xs font-bold text-[#05434B]">
+                    📌 {guideTopic}
+                  </div>
+                </div>
+
+                <div className={`${formStack} pt-1`}>
+                  <div>
+                    <label htmlFor="guide_name" className="sr-only">
+                      {isDe ? "Ihr Name *" : "Full Name *"}
+                    </label>
+                    <input
+                      id="guide_name"
+                      name="name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={guideName}
+                      onChange={(e) => setGuideName(e.target.value)}
+                      placeholder={isDe ? "Vor- und Nachname *" : "Full Name *"}
+                      className={formInput}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="guide_email" className="sr-only">
+                      {isDe ? "Geschäftliche E-Mail *" : "Work Email *"}
+                    </label>
+                    <input
+                      id="guide_email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={guideEmail}
+                      onChange={(e) => setGuideEmail(e.target.value)}
+                      placeholder={isDe ? "Geschäftliche E-Mail-Adresse *" : "Business Email Address *"}
+                      className={formInput}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="guide_company" className="sr-only">
+                      {isDe ? "Unternehmen" : "Company Name"}
+                    </label>
+                    <input
+                      id="guide_company"
+                      name="company_name"
+                      type="text"
+                      autoComplete="organization"
+                      value={guideCompany}
+                      onChange={(e) => setGuideCompany(e.target.value)}
+                      placeholder={isDe ? "Unternehmen / Teamgröße" : "Company Name / Team Size"}
+                      className={formInput}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={guideSubmitting}
+                  className={formSubmit}
+                >
+                  <Send className="w-4 h-4" />
+                  <span>
+                    {guideSubmitting
+                      ? isDe ? "Wird gesendet..." : "Submitting Request..."
+                      : isDe ? "Leitfaden in 48h anfordern" : "Send Me The Guide (Within 48h)"}
                   </span>
                 </button>
               </form>

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { TextRoll } from "@/components/ui/TextRoll";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 

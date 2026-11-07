@@ -1,31 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import {
   ArrowRight,
-  Check,
-  Globe2,
-  Users,
-  Award,
-  ShieldCheck,
-  Building2,
-  Sparkles,
   Scale,
   Code2,
   Target,
-  Compass,
   MapPin,
-  Clock,
-  TrendingUp,
-  Briefcase,
   Layers,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
@@ -321,10 +306,10 @@ export function AboutUsClient() {
                     scaliify was founded in 2022 by Ben and Sarah. We built it around one idea: most HR consultancies are either strong on strategy or strong on execution. We combine the two.
                   </p>
                   <p>
-                    We're specialised in the DACH region while also working internationally, including a growing presence in the UAE. This means we understand the local rules, culture, and everyday HR realities of these markets, not just the general theory.
+                    We&rsquo;re specialised in the DACH region while also working internationally, including a growing presence in the UAE. This means we understand the local rules, culture, and everyday HR realities of these markets, not just the general theory.
                   </p>
                   <p>
-                    What makes us different is that our advice comes from real experience running HR functions, not just studying them. We don't simply deliver a strategy and leave our clients to figure it out alone. If desired, we stay by your side until the strategy has proven itself in practice.
+                    What makes us different is that our advice comes from real experience running HR functions, not just studying them. We don&rsquo;t simply deliver a strategy and leave our clients to figure it out alone. If desired, we stay by your side until the strategy has proven itself in practice.
                   </p>
                   <p>
                     To support every project properly, we work with a network of over 150 freelance specialists, including lawyers, recruiters, and HR business partners.
@@ -416,7 +401,7 @@ export function AboutUsClient() {
                       src="/images/partner-sarah.png"
                       alt="Sarah Mittiga - Partner & Founder at scaliify"
                       fill
-                      unoptimized
+                      sizes="(max-width: 640px) 96px, 112px"
                       className="object-cover"
                     />
                   </div>
@@ -465,7 +450,7 @@ export function AboutUsClient() {
                       src="/images/partner-ben.png"
                       alt="Ben Böhmer - Partner & Founder at scaliify"
                       fill
-                      unoptimized
+                      sizes="(max-width: 640px) 96px, 112px"
                       className="object-cover"
                     />
                   </div>

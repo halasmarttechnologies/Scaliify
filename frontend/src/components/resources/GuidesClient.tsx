@@ -2,15 +2,10 @@
 
 import { useState } from "react";
 import {
-  ArrowRight,
   CheckCircle2,
-  FileText,
-  Download,
-  Filter,
   Search,
   X,
   Loader2,
-  Sparkles,
   Check,
   Send,
 } from "lucide-react";

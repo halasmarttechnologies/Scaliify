@@ -40,14 +40,49 @@ const COMPANY_ICONS: Record<string, ReactNode> = {
 // Sub-components
 // ─────────────────────────────────────────────────────────────
 
+const COMPANY_URLS: Record<string, string> = {
+  Westbridge: "https://www.westbridge-advisory.com",
+  SoftwareOne: "https://www.softwareone.com",
+  "SoftwareOne Germany GmbH": "https://www.softwareone.com",
+  "SoftwareONE": "https://www.softwareone.com",
+  "Harrer Ingenieure": "https://www.harrer-ing.de",
+  "Harrer Ingenieure GmbH": "https://www.harrer-ing.de",
+  "TAKKT Group AG": "https://www.takkt.de",
+  "think-cell": "https://www.think-cell.com",
+  KRONES: "https://www.krones.com",
+  Symrise: "https://www.symrise.com",
+};
+
 function CompanyBadge({ company }: { company: string }) {
   const icon =
     COMPANY_ICONS[company] ??
-    <CompanyLogo id={company.toLowerCase().replace(/[^a-z0-9]/g, "")} className="w-5 h-5" />;
+    <CompanyLogo id={company.toLowerCase().replace(/[^a-z0-9]/g, "")} className="w-6 h-6" />;
+  const url = COMPANY_URLS[company];
+
+  const content = (
+    <>
+      {icon && <span className="flex-shrink-0">{icon}</span>}
+      <span className="font-bold text-gray-900 tracking-tight text-[17px] group-hover:text-[#05434B] transition-colors">{company}</span>
+    </>
+  );
+
+  if (url) {
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={`Visit ${company}`}
+        className="inline-flex items-center gap-2.5 mb-5 group cursor-pointer"
+      >
+        {content}
+      </a>
+    );
+  }
+
   return (
     <div className="flex items-center gap-2.5 mb-5">
-      {icon && <span className="flex-shrink-0">{icon}</span>}
-      <span className="font-bold text-gray-900 tracking-tight text-[17px]">{company}</span>
+      {content}
     </div>
   );
 }

@@ -17,13 +17,17 @@ export function escapeHtml(input: string): string {
 }
 
 /**
- * Strips null bytes and control characters from string inputs
+ * Strips null bytes and control characters from string inputs.
+ *
+ * Deliberately does NOT HTML-escape. Escaping belongs at the output boundary
+ * (see escapeHtml, applied when building notification emails) — doing it here
+ * would store mangled values such as "O&#x27;Brien" in the database, and is
+ * not idempotent, so a value passing through twice becomes "O&amp;#x27;Brien".
  */
 export function sanitizeString(input: string): string {
   if (typeof input !== "string") return "";
   // Strip null bytes and non-printable control characters (except newline, tab, carriage return)
-  const cleaned = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
-  return escapeHtml(cleaned);
+  return input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
 }
 
 /**

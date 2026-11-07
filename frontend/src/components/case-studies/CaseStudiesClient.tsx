@@ -103,7 +103,7 @@ export function CaseStudiesClient() {
                   <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full overflow-hidden relative border border-gray-200 bg-gray-100 shrink-0">
-                        <Image src="/avatars/catherine.jpg" alt="Brenna Stevens" fill unoptimized className="object-cover" />
+                        <Image src="/avatars/catherine.jpg" alt="Brenna Stevens" fill sizes="40px" className="object-cover" />
                       </div>
                       <div>
                         <p className="text-xs font-bold text-gray-900 leading-tight">Brenna Stevens</p>
@@ -163,7 +163,7 @@ export function CaseStudiesClient() {
                     <div className="grid grid-cols-12 items-center py-1.5 border-t border-gray-50 text-gray-800 font-medium">
                       <div className="col-span-5 flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full overflow-hidden relative border shrink-0">
-                          <Image src="/avatars/felix.jpg" alt="Franzi Holz" fill unoptimized className="object-cover" />
+                          <Image src="/avatars/felix.jpg" alt="Franzi Holz" fill sizes="40px" className="object-cover" />
                         </div>
                         <span className="truncate">Franzi Holz</span>
                       </div>
@@ -175,7 +175,7 @@ export function CaseStudiesClient() {
                     <div className="grid grid-cols-12 items-center py-1.5 border-t border-gray-50 text-gray-800 font-medium">
                       <div className="col-span-5 flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full overflow-hidden relative border shrink-0">
-                          <Image src="/avatars/mo.jpg" alt="Sana Davoud" fill unoptimized className="object-cover" />
+                          <Image src="/avatars/mo.jpg" alt="Sana Davoud" fill sizes="40px" className="object-cover" />
                         </div>
                         <span className="truncate">Sana Davoud</span>
                       </div>
@@ -187,7 +187,7 @@ export function CaseStudiesClient() {
                     <div className="grid grid-cols-12 items-center py-1.5 border-t border-gray-50 text-gray-800 font-medium">
                       <div className="col-span-5 flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full overflow-hidden relative border shrink-0">
-                          <Image src="/avatars/max.jpg" alt="Sven Jansen" fill unoptimized className="object-cover" />
+                          <Image src="/avatars/max.jpg" alt="Sven Jansen" fill sizes="40px" className="object-cover" />
                         </div>
                         <span className="truncate">Sven Jansen</span>
                       </div>

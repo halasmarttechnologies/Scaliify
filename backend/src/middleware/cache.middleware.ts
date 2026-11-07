@@ -5,13 +5,41 @@ import { CacheService } from "../services/cacheService.js";
  * Route Caching Middleware using Upstash Redis
  * Caches JSON responses for GET endpoints by request URL.
  */
-export function cacheResponse(ttlSeconds: number = 300) {
+/**
+ * Builds a cache key from the route path plus only the query parameters the
+ * route understands, each normalised.
+ *
+ * Keying on the raw URL let anyone mint unlimited distinct Redis entries for
+ * the same response — `/tools?x=1`, `/tools?x=2`, … — because unknown params
+ * are not stripped until the controller validates them, which happens after
+ * this middleware has already stored a copy under the full URL.
+ */
+function buildCacheKey(req: Request, allowedParams: readonly string[]): string {
+  const parts = allowedParams
+    .map((name) => {
+      const raw = req.query[name];
+      const value = Array.isArray(raw) ? raw[0] : raw;
+      return typeof value === "string" && value.length > 0
+        ? `${name}=${value.toLowerCase().slice(0, 50)}`
+        : null;
+    })
+    .filter((part): part is string => part !== null)
+    .sort();
+
+  const path = req.baseUrl + req.path;
+  return `@scaliify/cache:${path}${parts.length ? `?${parts.join("&")}` : ""}`;
+}
+
+export function cacheResponse(
+  ttlSeconds: number = 300,
+  allowedParams: readonly string[] = []
+) {
   return async (req: Request, res: Response, next: NextFunction) => {
     if (req.method !== "GET") {
       return next();
     }
 
-    const cacheKey = `@scaliify/cache:${req.originalUrl || req.url}`;
+    const cacheKey = buildCacheKey(req, allowedParams);
 
     try {
       const cachedBody = await CacheService.get(cacheKey);

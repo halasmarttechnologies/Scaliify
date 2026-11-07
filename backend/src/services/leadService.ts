@@ -3,6 +3,9 @@ import { db, schema } from "../db/index.js";
 import { LeadContact, AssessmentAnswers } from "../schemas/toolFinder.schema.js";
 import { RecommendationEngineOutput } from "./recommendationEngine.js";
 
+/** How long a tool-finder results link stays retrievable. */
+const SUBMISSION_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
+
 export class LeadService {
   /**
    * Retrieve a saved assessment submission by its UUID from PostgreSQL
@@ -16,6 +19,14 @@ export class LeadService {
         .limit(1);
 
       if (!submission) {
+        return null;
+      }
+
+      // Results links expire. The endpoint is unauthenticated — the UUID is
+      // the only secret — so a leaked link should not stay live forever.
+      // Reads only: the row is kept for analytics and GDPR record-keeping.
+      const ageMs = Date.now() - new Date(submission.createdAt).getTime();
+      if (ageMs > SUBMISSION_TTL_MS) {
         return null;
       }
 
@@ -62,7 +73,11 @@ export class LeadService {
     userAgent?: string
   ) {
     try {
-      // 1. Insert or find lead
+      // 1. Insert the lead, or refresh the existing row for this email.
+      //
+      // This used to be a plain insert despite the "insert or find" comment,
+      // so every assessment created another row and the duplicate check below
+      // — which looks up submissions by the lead id — could never match.
       const [newLead] = await db
         .insert(schema.leads)
         .values({
@@ -75,6 +90,19 @@ export class LeadService {
           companySize: answers.companySize,
           source: "tool_finder",
           status: "new",
+        })
+        .onConflictDoUpdate({
+          target: schema.leads.email,
+          set: {
+            firstName: leadData.firstName,
+            lastName: leadData.lastName?.trim() || leadData.firstName || "Lead",
+            companyName: leadData.companyName,
+            jobTitle: leadData.jobTitle || "",
+            phone: leadData.phone || null,
+            companySize: answers.companySize,
+            // `source` and `status` are intentionally not overwritten: the
+            // first touch point and any sales progress on the lead are kept.
+          },
         })
         .returning();
 

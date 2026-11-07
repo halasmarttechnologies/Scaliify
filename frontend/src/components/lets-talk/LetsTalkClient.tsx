@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { submitLead } from "@/lib/api";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
@@ -91,15 +92,20 @@ export function LetsTalkClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (paramEmail && paramEmail.trim()) {
-      const trimmed = paramEmail.trim();
+  // Adjust state when the ?email= param changes after mount (client-side nav).
+  // Done during render rather than in an effect so there is no extra pass with
+  // the stale value — React's documented pattern for deriving from props.
+  const [lastParamEmail, setLastParamEmail] = useState(paramEmail);
+  if (paramEmail !== lastParamEmail) {
+    setLastParamEmail(paramEmail);
+    const trimmed = paramEmail?.trim();
+    if (trimmed) {
       setEmail(trimmed);
       if (trimmed.includes("@")) {
         setStep(2);
       }
     }
-  }, [paramEmail]);
+  }
 
   const handleStep1 = (e: React.FormEvent) => {
     e.preventDefault();
@@ -228,13 +234,13 @@ export function LetsTalkClient() {
                     <p className="text-[10px] text-gray-600 text-center leading-relaxed">
                       {isDe ? (
                         <>Diese Website wird durch reCAPTCHA geschützt. Es gelten die Google-{" "}
-                          <a href="/privacy" className="underline font-medium text-black">Datenschutzerklärung</a> und{" "}
-                          <a href="/terms" className="underline font-medium text-black">Nutzungsbedingungen</a>.
+                          <Link href="/privacy" className="underline font-medium text-black">Datenschutzerklärung</Link> und{" "}
+                          <Link href="/terms" className="underline font-medium text-black">Nutzungsbedingungen</Link>.
                         </>
                       ) : (
                         <>This site is protected by reCAPTCHA and the Google{" "}
-                          <a href="/privacy" className="underline font-medium text-black">Privacy Policy</a> and{" "}
-                          <a href="/terms" className="underline font-medium text-black">Terms of Service</a> apply.
+                          <Link href="/privacy" className="underline font-medium text-black">Privacy Policy</Link> and{" "}
+                          <Link href="/terms" className="underline font-medium text-black">Terms of Service</Link> apply.
                         </>
                       )}
                     </p>
@@ -401,17 +407,17 @@ export function LetsTalkClient() {
                         {isDe ? (
                           <>
                             Ich stimme der Kontaktaufnahme und Verarbeitung meiner Angaben gemäß der{" "}
-                            <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
+                            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
                               Datenschutzerklärung
-                            </a>{" "}
+                            </Link>{" "}
                             zu. *
                           </>
                         ) : (
                           <>
                             I agree to the processing of my details and contact in accordance with the{" "}
-                            <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
+                            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
                               privacy policy
-                            </a>
+                            </Link>
                             . *
                           </>
                         )}
@@ -533,7 +539,6 @@ export function LetsTalkClient() {
                       src={card.image!}
                       alt={card.author!}
                       fill
-                      unoptimized
                       className="object-cover"
                       sizes="310px"
                     />

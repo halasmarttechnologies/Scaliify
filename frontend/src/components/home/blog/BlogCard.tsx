@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import { BlogPost } from "@/data/blogPosts";
 import { BlogCoverGraphic } from "./BlogCoverGraphic";
 

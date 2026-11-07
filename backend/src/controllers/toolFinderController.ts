@@ -35,7 +35,9 @@ export class ToolFinderController {
       const results = RecommendationEngine.calculate(answers, toolCatalog as unknown as ToolData[]);
 
       // 4. Persist Lead and Submission
-      const ipAddress = (req.headers["x-forwarded-for"] as string) || req.socket.remoteAddress;
+      // req.ip honours the `trust proxy` setting; the raw x-forwarded-for header
+      // is caller-controlled and would make this audit field forgeable.
+      const ipAddress = req.ip || req.socket.remoteAddress;
       const userAgent = req.headers["user-agent"];
       const savedInfo = await LeadService.saveAssessmentSubmission(lead, answers, results, ipAddress, userAgent);
 

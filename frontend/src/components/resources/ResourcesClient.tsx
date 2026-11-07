@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { formInput, formTextarea, formLabel, formSubmit } from "@/lib/formStyles";
 import {
-  FileText,
   CheckCircle2,
   Search,
   ArrowRight,
@@ -13,8 +11,6 @@ import {
   Loader2,
   Check,
   Sparkles,
-  Inbox,
-  Filter,
 } from "lucide-react";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
@@ -607,7 +603,7 @@ export function ResourcesClient() {
                 </div>
 
                 {submitError && (
-                  <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg">
+                  <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg" role="alert">
                     {submitError}
                   </p>
                 )}

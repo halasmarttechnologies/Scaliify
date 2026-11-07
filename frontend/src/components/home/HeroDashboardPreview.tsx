@@ -629,6 +629,7 @@ export const HeroDashboardPreview = React.memo(function HeroDashboardPreview() {
                                 src={step.avatarSrc}
                                 alt={step.clientTitle}
                                 fill
+                                sizes="28px"
                                 className="object-cover"
                               />
                             </div>
@@ -961,6 +962,7 @@ export const HeroDashboardPreview = React.memo(function HeroDashboardPreview() {
                   src={selectedStep.avatarSrc}
                   alt={selectedStep.clientTitle}
                   fill
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>

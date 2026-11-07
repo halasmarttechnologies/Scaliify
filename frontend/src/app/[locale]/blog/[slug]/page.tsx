@@ -9,7 +9,7 @@ import {
 } from "@/components/seo/JsonLd";
 
 interface PageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }
 
 export async function generateStaticParams() {
@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
@@ -32,6 +32,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
+    locale,
     ogType: "article",
     ogImage: post.imageUrl
       ? `${SITE_URL}${post.imageUrl}`

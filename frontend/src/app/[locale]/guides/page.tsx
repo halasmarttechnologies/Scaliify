@@ -3,12 +3,22 @@ import { GuidesClient } from "@/components/resources/GuidesClient";
 import { buildMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Guides & Checklists — HR Playbooks & Software Implementation Guides",
-  description:
-    "Free, actionable HR guides, vendor selection scorecards, DATEV payroll cutover checklists, and compliance playbooks from Scaliify.",
-  path: "/guides",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({
+    title: "Guides & Checklists — HR Playbooks & Software Implementation Guides",
+    description:
+      "Free, actionable HR guides, vendor selection scorecards, DATEV payroll cutover checklists, and compliance playbooks from Scaliify.",
+    path: "/guides",
+    locale,
+    // Duplicate of /insights/guides; consolidate ranking signals there.
+    canonicalPath: "/insights/guides",
+  });
+}
 
 import { setRequestLocale } from "next-intl/server";
 

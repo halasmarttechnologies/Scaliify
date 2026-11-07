@@ -19,6 +19,8 @@ export interface PersistedInProgressState {
 }
 
 const STORAGE_IN_PROGRESS_KEY = "scaliify_tool_finder_in_progress";
+/** Same key under localStorage, where drafts used to be written. */
+const LEGACY_IN_PROGRESS_KEY = "scaliify_tool_finder_in_progress";
 const STORAGE_SUBMISSION_ID_KEY = "scaliify_tool_finder_submission_id";
 const STORAGE_COMPLETED_RESULT_KEY = "scaliify_tool_finder_completed_result";
 const DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
@@ -63,6 +65,14 @@ export function useToolFinderPersistence() {
 
     async function restoreState() {
       if (typeof window === "undefined") return;
+
+      // Drafts used to be written to localStorage, where they outlived the
+      // tab. Clear anything an earlier visit left behind.
+      try {
+        localStorage.removeItem(LEGACY_IN_PROGRESS_KEY);
+      } catch {
+        // storage unavailable (private mode / blocked cookies) — nothing to do
+      }
 
       try {
         const urlParams = new URLSearchParams(window.location.search);
@@ -114,7 +124,7 @@ export function useToolFinderPersistence() {
               // Ensure both ID and completed result cache are solid in localStorage
               localStorage.setItem(STORAGE_SUBMISSION_ID_KEY, submissionId);
               localStorage.setItem(STORAGE_COMPLETED_RESULT_KEY, JSON.stringify(fetchRes.data));
-              localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+              sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
               return;
             } else if (fetchRes.status === "NOT_FOUND") {
               // Only remove when backend explicitly returned 404 (do NOT remove on network glitches)
@@ -131,12 +141,12 @@ export function useToolFinderPersistence() {
         }
 
         // C. Check for in-progress draft in localStorage
-        const rawDraft = localStorage.getItem(STORAGE_IN_PROGRESS_KEY);
+        const rawDraft = sessionStorage.getItem(STORAGE_IN_PROGRESS_KEY);
         if (rawDraft) {
           try {
             const draft: PersistedInProgressState = JSON.parse(rawDraft);
             if (draft && draft.lastUpdated && Date.now() - draft.lastUpdated > DRAFT_TTL_MS) {
-              localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+              sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
             } else if (draft && draft.currentStep >= 1 && draft.currentStep <= 10 && draft.answers) {
               if (!isCancelled) {
                 setCurrentStep(draft.currentStep);
@@ -152,7 +162,7 @@ export function useToolFinderPersistence() {
             }
           } catch (draftErr) {
             console.warn("Could not parse in-progress tool finder draft:", draftErr);
-            localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+            sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
           }
         }
 
@@ -179,7 +189,10 @@ export function useToolFinderPersistence() {
     };
   }, []);
 
-  // 2. Persist in-progress state to localStorage on step / answers / lead change
+  // 2. Persist in-progress state on step / answers / lead change.
+  //    sessionStorage, not localStorage: the draft holds the visitor's name,
+  //    company, job title and phone, and a half-filled form has no business
+  //    outliving the tab on a shared or kiosk machine.
   useEffect(() => {
     if (!isInitializedRef.current || status === "COMPLETED") return;
 
@@ -197,7 +210,7 @@ export function useToolFinderPersistence() {
           },
           lastUpdated: Date.now(),
         };
-        localStorage.setItem(STORAGE_IN_PROGRESS_KEY, JSON.stringify(inProgressData));
+        sessionStorage.setItem(STORAGE_IN_PROGRESS_KEY, JSON.stringify(inProgressData));
       } catch (err) {
         console.warn("Error saving in-progress tool finder state:", err);
       }
@@ -233,7 +246,7 @@ export function useToolFinderPersistence() {
     } else {
       setCurrentStep(0);
       setStatus("NOT_STARTED");
-      localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+      sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
     }
   }, [currentStep]);
 
@@ -274,7 +287,7 @@ export function useToolFinderPersistence() {
         localStorage.setItem(STORAGE_COMPLETED_RESULT_KEY, JSON.stringify(response.data));
 
         // Clean up temporary in-progress draft
-        localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+        sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
       } else if (response && response.error) {
         setErrorMsg(response.error);
       } else {
@@ -294,7 +307,7 @@ export function useToolFinderPersistence() {
   const retakeAssessment = useCallback(() => {
     localStorage.removeItem(STORAGE_SUBMISSION_ID_KEY);
     localStorage.removeItem(STORAGE_COMPLETED_RESULT_KEY);
-    localStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
+    sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
     setAnswers(DEFAULT_ANSWERS);
     setLead(DEFAULT_LEAD);
     setResults(null);

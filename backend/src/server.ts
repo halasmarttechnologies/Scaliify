@@ -2,6 +2,7 @@ import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { config } from "./config/index.js";
+import { client } from "./db/index.js";
 import apiRouter from "./routes/index.js";
 import { sanitizeRequestBody } from "./middleware/security.middleware.js";
 import { upstashGlobalRateLimiterMiddleware } from "./middleware/upstashRateLimit.middleware.js";
@@ -60,7 +61,11 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(new Error("CORS validation failed: Origin not allowed"));
+        // Carry a status so the error handler answers 403 rather than 500 —
+        // a blocked origin is a client problem, not a server fault.
+        const err = new Error("CORS validation failed: Origin not allowed") as Error & { status: number };
+        err.status = 403;
+        callback(err);
       }
     },
     methods: ["GET", "POST", "OPTIONS"],
@@ -131,9 +136,40 @@ app.use((err: Error & { type?: string; status?: number; statusCode?: number }, _
 
 // Start Server
 if (process.env.NODE_ENV !== "test") {
-  app.listen(config.port, () => {
+  const server = app.listen(config.port, () => {
     console.log(`🚀 Scaliify Backend API running securely on port ${config.port} [${config.nodeEnv}]`);
   });
+
+  // Graceful shutdown: let in-flight requests finish and close the Postgres
+  // pool, instead of dropping live lead submissions on every deploy.
+  let shuttingDown = false;
+  const shutdown = async (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(`${signal} received — shutting down gracefully.`);
+
+    const force = setTimeout(() => {
+      console.error("Shutdown timed out after 10s — exiting.");
+      process.exit(1);
+    }, 10_000);
+    force.unref();
+
+    server.close(async (err) => {
+      if (err) {
+        console.error("Error while closing HTTP server:", err.message);
+        process.exit(1);
+      }
+      try {
+        await client.end({ timeout: 5 });
+      } catch (dbErr) {
+        console.error("Error closing database pool:", (dbErr as Error).message);
+      }
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
 }
 
 export default app;

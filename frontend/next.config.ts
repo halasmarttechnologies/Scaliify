@@ -41,11 +41,38 @@ const securityHeaders = [
       frame-ancestors 'none';
       form-action 'self';
       base-uri 'self';
+      object-src 'none';
+      ${isProd ? "upgrade-insecure-requests;" : ""}
+      report-uri /api/csp-report;
+      report-to csp-endpoint;
     `
       .replace(/\s{2,}/g, " ")
       .trim(),
   },
+  // Pairs with `report-to` above: the modern Reporting API successor to report-uri.
+  // Both are sent because browser support is still split.
+  {
+    key: "Reporting-Endpoints",
+    value: `csp-endpoint="/api/csp-report"`,
+  },
 ];
+
+// NOTE ON `'unsafe-inline'` IN script-src
+//
+// Removing it requires a per-request nonce, and Next.js only injects nonces
+// during *dynamic* rendering — "Static pages are generated at build time, when
+// no request or response headers exist, so no nonce can be injected"
+// (node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md).
+//
+// All 62 pages of this site are currently prerendered. Adopting a nonce would
+// convert every one of them to per-request SSR, which costs far more than it
+// buys on a marketing site. It would also likely break Google Tag Manager,
+// which injects further tags at runtime.
+//
+// The sequencing that makes sense: decide the consent/CMP approach first (it
+// restructures the tag setup anyway), then revisit a nonce with `strict-dynamic`
+// against whatever tag container survives. Until then `report-uri` above makes
+// violations visible instead of silent.
 
 // ─────────────────────────────────────────────────────────────
 // Next.js Config
@@ -71,11 +98,9 @@ const nextConfig: NextConfig = {
       ? { exclude: ["error"] } // keep console.error for runtime errors only
       : false,
 
-    // Mangle React component display names in production
-    // (they show in React DevTools; this makes them unreadable)
-    reactRemoveProperties: isProd
-      ? { properties: ["^data-testid$"] }
-      : false,
+    // `reactRemoveProperties` was removed deliberately: it stripped data-testid
+    // from production builds, which breaks e2e selectors against a real build
+    // while deterring nobody — client bundles are public either way.
   },
 
   // ── Image Security ────────────────────────────────────────

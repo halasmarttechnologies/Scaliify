@@ -7,10 +7,21 @@ export const SITE_DESCRIPTION =
 
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
+export const LOCALES = ["en", "de"] as const;
+export type SeoLocale = (typeof LOCALES)[number];
+
+/** Maps an app locale to the BCP-47 tag used in og:locale. */
+const OG_LOCALES: Record<SeoLocale, string> = {
+  en: "en_GB",
+  de: "de_DE",
+};
+
 export function buildMetadata({
   title,
   description,
   path,
+  locale,
+  canonicalPath,
   ogType = "website",
   ogImage,
   noIndex = false,
@@ -18,7 +29,14 @@ export function buildMetadata({
 }: {
   title: string;
   description: string;
+  /** Route path without the locale prefix, e.g. "/about". */
   path: string;
+  locale: string;
+  /**
+   * Overrides `path` for the canonical and hreflang URLs. Use when a route is a
+   * duplicate of another one, so search engines consolidate on the primary URL.
+   */
+  canonicalPath?: string;
   ogType?: "website" | "article";
   ogImage?: string;
   noIndex?: boolean;
@@ -29,7 +47,19 @@ export function buildMetadata({
     section: string;
   };
 }): Metadata {
-  const canonical = `${SITE_URL}${path}`;
+  const activeLocale: SeoLocale = (LOCALES as readonly string[]).includes(locale)
+    ? (locale as SeoLocale)
+    : "en";
+  const targetPath = canonicalPath ?? path;
+
+  // Canonicals must include the locale segment: /about does not exist, it only
+  // redirects, so pointing every language at it hides both from the index.
+  const canonical = `${SITE_URL}/${activeLocale}${targetPath}`;
+  const languages = Object.fromEntries([
+    ...LOCALES.map((l) => [l, `${SITE_URL}/${l}${targetPath}`]),
+    ["x-default", `${SITE_URL}/en${targetPath}`],
+  ]) as Record<string, string>;
+
   const image = ogImage || OG_IMAGE;
 
   return {
@@ -40,6 +70,7 @@ export function buildMetadata({
     },
     alternates: {
       canonical,
+      languages,
     },
     robots: noIndex
       ? { index: false, follow: true }
@@ -50,7 +81,8 @@ export function buildMetadata({
       url: canonical,
       siteName: SITE_NAME,
       type: ogType,
-      locale: "en_GB",
+      locale: OG_LOCALES[activeLocale],
+      alternateLocale: LOCALES.filter((l) => l !== activeLocale).map((l) => OG_LOCALES[l]),
       images: [
         {
           url: image,

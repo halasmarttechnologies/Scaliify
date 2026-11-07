@@ -156,11 +156,26 @@
     "organisations": "Organisationen:"
   },
   "heroTrustBar": {
-    "softwareone": { "employees": "1000+ Mitarbeitende", "metric": "80 % schnelleres Onboarding" },
-    "westbridge": { "employees": "450+ Mitarbeitende", "metric": "Null Gehaltsabrechnungsfehler" },
-    "krones": { "employees": "750+ Mitarbeitende", "metric": "70 % weniger Verwaltungsaufwand" },
-    "symrise": { "employees": "DACH & Global", "metric": "Moderner HRIS-Stack" },
-    "tiemeyer": { "employees": "200+ Mitarbeitende", "metric": "Interimsführung" }
+    "softwareone": {
+      "employees": "1000+ Mitarbeitende",
+      "metric": "80 % schnelleres Onboarding"
+    },
+    "westbridge": {
+      "employees": "450+ Mitarbeitende",
+      "metric": "Null Gehaltsabrechnungsfehler"
+    },
+    "krones": {
+      "employees": "750+ Mitarbeitende",
+      "metric": "70 % weniger Verwaltungsaufwand"
+    },
+    "symrise": {
+      "employees": "DACH & Global",
+      "metric": "Moderner HRIS-Stack"
+    },
+    "tiemeyer": {
+      "employees": "200+ Mitarbeitende",
+      "metric": "Interimsführung"
+    }
   },
   "heroDashboard": {
     "canvasTitle": "So arbeiten wir mit unseren Kunden zusammen",
@@ -345,10 +360,13 @@
     "heading": "Unterstützung vom ersten Tag an.",
     "subtitle": "Erhalten Sie Hilfe während der gesamten Implementierung und darüber hinaus. Von Onboarding-Ressourcen und Self-Service-Diagnose-Toolkits bis hin zu Senior-HR-Beratung und einer aktiven Community von People-Führungskräften – Scaliify hilft Ihnen beim schnellen Start und der optimalen Nutzung Ihrer HR-Systemlandschaft.",
     "bookConsultation": "Beratungsgespräch anfragen",
-    "card1Kicker": "HILFE AUF KNOPFDRUCK",
-    "card1Heading": "Lösungen, Anleitungen und ein rund um die Uhr verfügbares Hilfecenter mit über 500 Artikeln.",
-    "searchPlaceholder": "Themen durchsuchen...",
-    "browseKnowledgeBase": "Wissensdatenbank durchsuchen",
+    "card1Kicker": "HR-LEITFÄDEN AUF ABRUF",
+    "card1Heading": "Brauchen Sie einen HR-Leitfaden? Sagen Sie uns, was Sie brauchen – wir liefern in 48 Stunden.",
+    "card1Subtext": "Durchsuchen Sie Vorlagen oder fordern Sie einen Leitfaden für Ihr Setup an. Unsere Senior-HR-Experten erstellen ihn innerhalb von 48 Stunden.",
+    "searchPlaceholder": "Welchen HR-Leitfaden oder Workflow benötigen Sie? (z. B. DATEV, Personio)...",
+    "requestGuideBtn": "Leitfaden anfordern (48h)",
+    "browseKnowledgeBase": "Verfügbare Leitfäden ansehen",
+    "deliveryBadge": "Schnelle 48h-Lieferung · Von Senior-HR-Experten erstellt",
     "pill1": "Urlaubsvorschuss beantragen",
     "pill2": "Homeoffice melden",
     "pill3": "Abwesenheit direkt über Slack beantragen",
@@ -575,12 +593,36 @@
     "journeyIntro4": "Mit Hauptsitz in Dubai, einem Zentrum für Innovation und Vielfalt, sind wir stolz darauf, Unternehmen weltweit zu betreuen und zukunftsweisende Lösungen mit kulturellem Verständnis zu verbinden, um ihnen beim Skalieren und Wachsen zu helfen.",
     "milestonesKicker": "MEILENSTEINE & ENTWICKLUNG",
     "timeline": [
-      { "year": "2021", "title": "Vision & Gründung", "description": "scaliify wurde gegründet, um die Lücke zwischen ambitioniertem Wachstum und operativer Exzellenz mit praxisnaher HR-Expertise und Big-4-Beratungsstandards zu schließen." },
-      { "year": "2022", "title": "Schnelle Expansion im DACH-Raum", "description": "Über 30 Tech-Startups und mittelständische Unternehmen in Deutschland, Österreich und der Schweiz erfolgreich skaliert." },
-      { "year": "2023", "title": "Globales Spezialistennetzwerk", "description": "Aufbau eines geprüften Netzwerks aus projektspezifischen Jurist:innen, HR-Tech-Entwickler:innen, Recruiter:innen und Vergütungsstrateg:innen." },
-      { "year": "2024", "title": "Globaler Hauptsitz in Dubai", "description": "Gründung unseres globalen Hauptsitzes in Dubai – einem Zentrum für Innovation, Vielfalt und interkontinentale Vernetzung." },
-      { "year": "2025", "title": "150+ Netzwerk-Spezialist:innen", "description": "Erweiterung auf über 150 abrufbare HR-Spezialist:innen für Beratung, Interimsmanagement und Technologieberatung in über 5 Märkten." },
-      { "year": "2026", "title": "KI & Next-Gen HR-Beratung", "description": "Hunderte von skalierenden Unternehmen werden mit KI-gestützten Workflows, herstellerneutraler HR-Softwareauswahl und zukunftssicheren People Operations unterstützt." }
+      {
+        "year": "2021",
+        "title": "Vision & Gründung",
+        "description": "scaliify wurde gegründet, um die Lücke zwischen ambitioniertem Wachstum und operativer Exzellenz mit praxisnaher HR-Expertise und Big-4-Beratungsstandards zu schließen."
+      },
+      {
+        "year": "2022",
+        "title": "Schnelle Expansion im DACH-Raum",
+        "description": "Über 30 Tech-Startups und mittelständische Unternehmen in Deutschland, Österreich und der Schweiz erfolgreich skaliert."
+      },
+      {
+        "year": "2023",
+        "title": "Globales Spezialistennetzwerk",
+        "description": "Aufbau eines geprüften Netzwerks aus projektspezifischen Jurist:innen, HR-Tech-Entwickler:innen, Recruiter:innen und Vergütungsstrateg:innen."
+      },
+      {
+        "year": "2024",
+        "title": "Globaler Hauptsitz in Dubai",
+        "description": "Gründung unseres globalen Hauptsitzes in Dubai – einem Zentrum für Innovation, Vielfalt und interkontinentale Vernetzung."
+      },
+      {
+        "year": "2025",
+        "title": "150+ Netzwerk-Spezialist:innen",
+        "description": "Erweiterung auf über 150 abrufbare HR-Spezialist:innen für Beratung, Interimsmanagement und Technologieberatung in über 5 Märkten."
+      },
+      {
+        "year": "2026",
+        "title": "KI & Next-Gen HR-Beratung",
+        "description": "Hunderte von skalierenden Unternehmen werden mit KI-gestützten Workflows, herstellerneutraler HR-Softwareauswahl und zukunftssicheren People Operations unterstützt."
+      }
     ],
     "leadershipKicker": "FÜHRUNG & GRÜNDER",
     "leadershipHeading": "Die scaliify-Gründer",
@@ -600,10 +642,22 @@
     "networkHeading": "Unser Expertenteam",
     "networkDesc": "Unser globales Netzwerk aus Expert:innen – darunter Jurist:innen, Entwickler:innen, Recruiter:innen und weitere – bietet abrufbare Ressourcen, um jede Herausforderung jederzeit und überall zu meistern.",
     "expertDomains": [
-      { "title": "Arbeitsrechtler:innen & Compliance", "desc": "Spezialisiert auf deutsches und europäisches Arbeitsrecht, Betriebsratsgründung und grenzüberschreitende Beschäftigungsstrukturen." },
-      { "title": "HRIS-Entwickler:innen & Integrator:innen", "desc": "Technische Spezialist:innen für individuelle API-Anbindungen, DATEV-Schnittstellen, SSO und komplexe HR-Datenarchitekturen." },
-      { "title": "Executive & Tech Recruiter:innen", "desc": "Hochleistungs-Recruiting-Partner:innen im DACH-Raum und global, spezialisiert auf Engineering-, Produkt- und Führungsrollen." },
-      { "title": "Vergütungs- & Benefits-Strateg:innen", "desc": "Expert:innen für Gehaltsbänder, Benefits-Benchmarking, EU-Entgelttransparenz-Compliance und Anreizmodelle." }
+      {
+        "title": "Arbeitsrechtler:innen & Compliance",
+        "desc": "Spezialisiert auf deutsches und europäisches Arbeitsrecht, Betriebsratsgründung und grenzüberschreitende Beschäftigungsstrukturen."
+      },
+      {
+        "title": "HRIS-Entwickler:innen & Integrator:innen",
+        "desc": "Technische Spezialist:innen für individuelle API-Anbindungen, DATEV-Schnittstellen, SSO und komplexe HR-Datenarchitekturen."
+      },
+      {
+        "title": "Executive & Tech Recruiter:innen",
+        "desc": "Hochleistungs-Recruiting-Partner:innen im DACH-Raum und global, spezialisiert auf Engineering-, Produkt- und Führungsrollen."
+      },
+      {
+        "title": "Vergütungs- & Benefits-Strateg:innen",
+        "desc": "Expert:innen für Gehaltsbänder, Benefits-Benchmarking, EU-Entgelttransparenz-Compliance und Anreizmodelle."
+      }
     ],
     "hqTitle": "Hauptsitz in Dubai • Kunden weltweit betreut",
     "hqSubtitle": "Ein globaler Hub für Innovation und kulturelles Verständnis",
@@ -702,7 +756,13 @@
     "ctaTitle": "Suchen Sie eine bestimmte Vorlage oder ein Evaluierungsmodell?",
     "ctaSubtitle": "Unser Beratungsteam kann maßgeschneiderte RFP-Frameworks und Evaluierungstabellen für Ihren spezifischen Tech-Stack bereitstellen.",
     "ctaBadge": "INDIVIDUELLE UNTERLAGEN",
-    "categories": ["Alle", "RFP-Vorlagen", "Rechner", "Juristische Kits", "Entscheidungsrahmen"],
+    "categories": [
+      "Alle",
+      "RFP-Vorlagen",
+      "Rechner",
+      "Juristische Kits",
+      "Entscheidungsrahmen"
+    ],
     "items": [
       {
         "category": "RFP-Vorlagen",
@@ -788,7 +848,13 @@
     "ctaTitle": "Benötigen Sie individuelle Playbooks für Ihr Team?",
     "ctaSubtitle": "Buchen Sie einen Workshop mit unserem Senior-HR-Operations- und Rechtsberatungsteam.",
     "ctaBadge": "INDIVIDUELLE VORLAGEN",
-    "categories": ["Alle", "Softwareauswahl", "Payroll & Integrationen", "Compliance & Recht", "Organisationsstrategie"],
+    "categories": [
+      "Alle",
+      "Softwareauswahl",
+      "Payroll & Integrationen",
+      "Compliance & Recht",
+      "Organisationsstrategie"
+    ],
     "items": [
       {
         "category": "Softwareauswahl",
@@ -881,10 +947,22 @@
         "title": "Wie viele Mitarbeitende hat Ihre Organisation?",
         "subtitle": "Anbieterarchitektur, Preismodelle und Compliance-Module skalieren direkt mit der Mitarbeiterzahl.",
         "options": [
-          { "title": "1–25 Mitarbeitende", "sub": "Frühphasen-Team mit Fokus auf Geschwindigkeit, einfache Abwesenheitsverwaltung und leichte HR-Administration" },
-          { "title": "26–100 Mitarbeitende", "sub": "Wachsendes KMU, das Onboarding, deutsche Compliance und Gehaltsexport standardisiert" },
-          { "title": "101–500 Mitarbeitende", "sub": "Skalierende Organisation mit Bedarf an individuellen Berechtigungsrollen, OKRs und ATS-Pipeline" },
-          { "title": "500+ Mitarbeitende", "sub": "Unternehmen mit Multi-Entity-Support, Betriebsrats-Workflows und SSO" }
+          {
+            "title": "1–25 Mitarbeitende",
+            "sub": "Frühphasen-Team mit Fokus auf Geschwindigkeit, einfache Abwesenheitsverwaltung und leichte HR-Administration"
+          },
+          {
+            "title": "26–100 Mitarbeitende",
+            "sub": "Wachsendes KMU, das Onboarding, deutsche Compliance und Gehaltsexport standardisiert"
+          },
+          {
+            "title": "101–500 Mitarbeitende",
+            "sub": "Skalierende Organisation mit Bedarf an individuellen Berechtigungsrollen, OKRs und ATS-Pipeline"
+          },
+          {
+            "title": "500+ Mitarbeitende",
+            "sub": "Unternehmen mit Multi-Entity-Support, Betriebsrats-Workflows und SSO"
+          }
         ]
       },
       {
@@ -893,10 +971,22 @@
         "title": "Wo befinden sich Ihre Teammitglieder?",
         "subtitle": "Gewährleistet Einhaltung lokaler Arbeitsgesetze, Arbeitszeitstandards und Gehaltsabrechnung.",
         "options": [
-          { "title": "DACH (Deutschland, Österreich, Schweiz)", "sub": "Strenge DSGVO-Vorgaben, native DATEV-Integrationen, deutsches Arbeitsrecht" },
-          { "title": "UK & Westeuropa", "sub": "Geschäftstätigkeit in der Europäischen Union und dem Vereinigten Königreich" },
-          { "title": "MENA / Naher Osten", "sub": "VAE, Saudi-Arabien (WPS-konforme Gehaltsabrechnung und lokale Krankenversicherung)" },
-          { "title": "Global Remote / Verteilt", "sub": "Internationale Einstellungen in über 10 Ländern mit EOR- und Freelancer-Bedarf" }
+          {
+            "title": "DACH (Deutschland, Österreich, Schweiz)",
+            "sub": "Strenge DSGVO-Vorgaben, native DATEV-Integrationen, deutsches Arbeitsrecht"
+          },
+          {
+            "title": "UK & Westeuropa",
+            "sub": "Geschäftstätigkeit in der Europäischen Union und dem Vereinigten Königreich"
+          },
+          {
+            "title": "MENA / Naher Osten",
+            "sub": "VAE, Saudi-Arabien (WPS-konforme Gehaltsabrechnung und lokale Krankenversicherung)"
+          },
+          {
+            "title": "Global Remote / Verteilt",
+            "sub": "Internationale Einstellungen in über 10 Ländern mit EOR- und Freelancer-Bedarf"
+          }
         ]
       },
       {
@@ -905,10 +995,22 @@
         "title": "Was ist Ihr primäres Softwareziel?",
         "subtitle": "Führen Sie Ihre erste zentrale HR-Software ein oder implementieren Sie ein spezialisiertes Tool?",
         "options": [
-          { "title": "Neustart", "sub": "Umstieg von Excel, Tabellen, gemeinsamen Ordnern und E-Mail auf eine zentrale Plattform" },
-          { "title": "Bestehendes HRIS ersetzen", "sub": "Migration zu einem moderneren, skalierbareren und mitarbeiterfreundlicheren Portal" },
-          { "title": "Spezialisiertes ATS / Recruiting", "sub": "Suche nach Best-of-Breed-Scorecards, Multiposting und Kandidaten-CRM" },
-          { "title": "Dedizierte Performance-Tools", "sub": "Implementierung von strukturierten Reviews, Kompetenzrahmen und kontinuierlichen 1:1s" }
+          {
+            "title": "Neustart",
+            "sub": "Umstieg von Excel, Tabellen, gemeinsamen Ordnern und E-Mail auf eine zentrale Plattform"
+          },
+          {
+            "title": "Bestehendes HRIS ersetzen",
+            "sub": "Migration zu einem moderneren, skalierbareren und mitarbeiterfreundlicheren Portal"
+          },
+          {
+            "title": "Spezialisiertes ATS / Recruiting",
+            "sub": "Suche nach Best-of-Breed-Scorecards, Multiposting und Kandidaten-CRM"
+          },
+          {
+            "title": "Dedizierte Performance-Tools",
+            "sub": "Implementierung von strukturierten Reviews, Kompetenzrahmen und kontinuierlichen 1:1s"
+          }
         ]
       },
       {
@@ -917,10 +1019,22 @@
         "title": "Welche Core-HR-Administrationsfunktionen benötigen Sie?",
         "subtitle": "Wählen Sie die wesentlichen administrativen Workflows für Ihr Team.",
         "options": [
-          { "title": "Digitale Personalakte", "sub": "Zentrales sicheres Mitarbeiterdatenarchiv mit rollenbasierten Zugriffsrechten" },
-          { "title": "Automatisiertes On- & Offboarding", "sub": "Automatisierte Aufgaben-Checklisten für HR, IT-Bereitstellung und Führungskräfte" },
-          { "title": "Integrierte E-Signaturen", "sub": "Rechtskonforme digitale Vertrags- und Dokumentenunterzeichnung" },
-          { "title": "Mitarbeiter-Self-Service-Portal", "sub": "Zentrale Profilpflege, Dokumentenabruf und Unternehmensverzeichnis" }
+          {
+            "title": "Digitale Personalakte",
+            "sub": "Zentrales sicheres Mitarbeiterdatenarchiv mit rollenbasierten Zugriffsrechten"
+          },
+          {
+            "title": "Automatisiertes On- & Offboarding",
+            "sub": "Automatisierte Aufgaben-Checklisten für HR, IT-Bereitstellung und Führungskräfte"
+          },
+          {
+            "title": "Integrierte E-Signaturen",
+            "sub": "Rechtskonforme digitale Vertrags- und Dokumentenunterzeichnung"
+          },
+          {
+            "title": "Mitarbeiter-Self-Service-Portal",
+            "sub": "Zentrale Profilpflege, Dokumentenabruf und Unternehmensverzeichnis"
+          }
         ]
       },
       {
@@ -929,10 +1043,22 @@
         "title": "Wie wird Ihre Gehaltsabrechnung verwaltet?",
         "subtitle": "Wählen Sie Ihren Abrechnungs-Workflow oder Ihr Payroll-Partnermodell.",
         "options": [
-          { "title": "Steuerberater", "sub": "Monatliche Lohnabstimmung direkt mit Ihrem externen Steuerberater" },
-          { "title": "Lokale Payroll-Partner", "sub": "Externer Abrechnungsdienstleister für lokale Brutto-Netto-Abrechnung" },
-          { "title": "Interne Lohnbuchhaltung", "sub": "Internes Payroll-Team, das Nettogehälter direkt berechnet" },
-          { "title": "Globaler Employer of Record (EOR)", "sub": "Schlüsselfertige Einstellungen in mehreren Ländern ohne lokale Gesellschaftsgründung" }
+          {
+            "title": "Steuerberater",
+            "sub": "Monatliche Lohnabstimmung direkt mit Ihrem externen Steuerberater"
+          },
+          {
+            "title": "Lokale Payroll-Partner",
+            "sub": "Externer Abrechnungsdienstleister für lokale Brutto-Netto-Abrechnung"
+          },
+          {
+            "title": "Interne Lohnbuchhaltung",
+            "sub": "Internes Payroll-Team, das Nettogehälter direkt berechnet"
+          },
+          {
+            "title": "Globaler Employer of Record (EOR)",
+            "sub": "Schlüsselfertige Einstellungen in mehreren Ländern ohne lokale Gesellschaftsgründung"
+          }
         ]
       },
       {
@@ -941,11 +1067,26 @@
         "title": "Was sind Ihre wichtigsten Recruiting-Prioritäten (ATS)?",
         "subtitle": "Wählen Sie die benötigten Funktionen für Kandidatengewinnung und Pipeline.",
         "options": [
-          { "title": "1-Klick-Multiposting", "sub": "Stellenanzeigen gleichzeitig auf LinkedIn, Stepstone, Indeed und Google veröffentlichen" },
-          { "title": "Strukturierte Scorecards & Kits", "sub": "Standardisierte Interview-Bewertungen über alle Hiring Manager hinweg" },
-          { "title": "Gebrandetes Karriereportal", "sub": "Kandidaten-Self-Scheduling und moderner, mobiloptimierter Bewerbungsablauf" },
-          { "title": "Talentpool & CRM-Sourcing", "sub": "DSGVO-konforme passive Kandidatendatenbank und Pipeline-Management" },
-          { "title": "Standardisierte Vorlagen & digitale E-Signaturen", "sub": "Angebotsschreiben-Vorlagen und integrierte digitale Vertragsunterzeichnung" }
+          {
+            "title": "1-Klick-Multiposting",
+            "sub": "Stellenanzeigen gleichzeitig auf LinkedIn, Stepstone, Indeed und Google veröffentlichen"
+          },
+          {
+            "title": "Strukturierte Scorecards & Kits",
+            "sub": "Standardisierte Interview-Bewertungen über alle Hiring Manager hinweg"
+          },
+          {
+            "title": "Gebrandetes Karriereportal",
+            "sub": "Kandidaten-Self-Scheduling und moderner, mobiloptimierter Bewerbungsablauf"
+          },
+          {
+            "title": "Talentpool & CRM-Sourcing",
+            "sub": "DSGVO-konforme passive Kandidatendatenbank und Pipeline-Management"
+          },
+          {
+            "title": "Standardisierte Vorlagen & digitale E-Signaturen",
+            "sub": "Angebotsschreiben-Vorlagen und integrierte digitale Vertragsunterzeichnung"
+          }
         ]
       },
       {
@@ -954,10 +1095,22 @@
         "title": "Wie managen Sie Performance & Mitarbeiterentwicklung?",
         "subtitle": "Wählen Sie Ihre gewünschten Performance-Review- und Zielrahmen.",
         "options": [
-          { "title": "Neustart / Kein formeller Prozess", "sub": "Aktuell kein formelles System vorhanden; Aufbau erster strukturierter Reviews" },
-          { "title": "Unternehmens- & Team-OKRs", "sub": "Zielausrichtung direkt verknüpft mit Unternehmensmeilensteinen" },
-          { "title": "Kontinuierliche 1:1s & Feedback", "sub": "Regelmäßige Check-in-Vorlagen und kontinuierliches Mitarbeiter-Feedback" },
-          { "title": "360°-Review-Zyklen", "sub": "Strukturierte Peer-, Vorgesetzten-, Aufwärts- und Selbstbewertungen" }
+          {
+            "title": "Neustart / Kein formeller Prozess",
+            "sub": "Aktuell kein formelles System vorhanden; Aufbau erster strukturierter Reviews"
+          },
+          {
+            "title": "Unternehmens- & Team-OKRs",
+            "sub": "Zielausrichtung direkt verknüpft mit Unternehmensmeilensteinen"
+          },
+          {
+            "title": "Kontinuierliche 1:1s & Feedback",
+            "sub": "Regelmäßige Check-in-Vorlagen und kontinuierliches Mitarbeiter-Feedback"
+          },
+          {
+            "title": "360°-Review-Zyklen",
+            "sub": "Strukturierte Peer-, Vorgesetzten-, Aufwärts- und Selbstbewertungen"
+          }
         ]
       },
       {
@@ -966,10 +1119,22 @@
         "title": "Was sind Ihre Anforderungen an Zeiterfassung & Anwesenheit?",
         "subtitle": "Gesetzeskonforme Erfassung, Abwesenheitsmanagement und Arbeitszeitmodelle.",
         "options": [
-          { "title": "Gesetzeskonforme Zeiterfassung", "sub": "Exakte Ein-/Ausstempel-Zeiten gemäß geltenden Arbeitszeitgesetzen" },
-          { "title": "Abwesenheits- & Urlaubsrichtlinien", "sub": "Anspruchsregeln, Feiertagskalender und Genehmigungsworkflows" },
-          { "title": "Schicht- & Dienstplanung", "sub": "Planung komplexer Schichtzuweisungen für Einzelhandel, Betrieb oder Produktion" },
-          { "title": "Projektbezogene abrechenbare Stunden", "sub": "Zeiterfassung für spezifische Kundenprojekte oder interne Kostenstellen" }
+          {
+            "title": "Gesetzeskonforme Zeiterfassung",
+            "sub": "Exakte Ein-/Ausstempel-Zeiten gemäß geltenden Arbeitszeitgesetzen"
+          },
+          {
+            "title": "Abwesenheits- & Urlaubsrichtlinien",
+            "sub": "Anspruchsregeln, Feiertagskalender und Genehmigungsworkflows"
+          },
+          {
+            "title": "Schicht- & Dienstplanung",
+            "sub": "Planung komplexer Schichtzuweisungen für Einzelhandel, Betrieb oder Produktion"
+          },
+          {
+            "title": "Projektbezogene abrechenbare Stunden",
+            "sub": "Zeiterfassung für spezifische Kundenprojekte oder interne Kostenstellen"
+          }
         ]
       },
       {
@@ -978,11 +1143,26 @@
         "title": "Welche bestehenden Systeme müssen nahtlos integriert werden?",
         "subtitle": "Verbinden Sie Ihre zentrale HR-Plattform mit Ihren bestehenden Geschäfts- und Finanzsystemen.",
         "options": [
-          { "title": "Lohnabrechnungssystem", "sub": "Bi-direktionaler oder automatisierter Abgleich mit Ihrem Payroll-Anbieter" },
-          { "title": "Reise- & Spesenmanagement", "sub": "Reisebuchungen, Beleg-Erfassung, Verpflegungsmehraufwand und Spesenabrechnung" },
-          { "title": "Active Directory / SSO (Azure / Okta / Google)", "sub": "Zentrales Identitätsmanagement, Single Sign-On und automatisiertes Provisioning" },
-          { "title": "Slack / Microsoft Teams", "sub": "Automatische Geburtstagsbenachrichtigungen, Abwesenheitsmeldungen und Schnellfreigaben" },
-          { "title": "Individuelle Open-API-Zugriffe", "sub": "Entwicklerzugang für Webhooks und proprietäre interne Tools" }
+          {
+            "title": "Lohnabrechnungssystem",
+            "sub": "Bi-direktionaler oder automatisierter Abgleich mit Ihrem Payroll-Anbieter"
+          },
+          {
+            "title": "Reise- & Spesenmanagement",
+            "sub": "Reisebuchungen, Beleg-Erfassung, Verpflegungsmehraufwand und Spesenabrechnung"
+          },
+          {
+            "title": "Active Directory / SSO (Azure / Okta / Google)",
+            "sub": "Zentrales Identitätsmanagement, Single Sign-On und automatisiertes Provisioning"
+          },
+          {
+            "title": "Slack / Microsoft Teams",
+            "sub": "Automatische Geburtstagsbenachrichtigungen, Abwesenheitsmeldungen und Schnellfreigaben"
+          },
+          {
+            "title": "Individuelle Open-API-Zugriffe",
+            "sub": "Entwicklerzugang für Webhooks und proprietäre interne Tools"
+          }
         ]
       }
     ],
@@ -1092,5 +1272,14 @@
   "languageSwitcher": {
     "en": "EN",
     "de": "DE"
+  },
+  "errors": {
+    "backHome": "Zurück zur Startseite",
+    "contactUs": "Kontakt aufnehmen",
+    "errorBody": "Beim Laden dieser Seite ist ein unerwartetes Problem aufgetreten. Ein erneuter Versuch hilft meistens.",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "tryAgain": "Erneut versuchen"
   }
 }

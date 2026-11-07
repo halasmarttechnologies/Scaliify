@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.privacy" });
-  return buildMetadata({ title: t("title"), description: t("description"), path: "/privacy" });
+  return buildMetadata({ title: t("title"), description: t("description"), path: "/privacy", locale });
 }
 
 export default async function PrivacyPage({

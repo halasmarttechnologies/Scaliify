@@ -156,11 +156,26 @@
     "organisations": "organizations:"
   },
   "heroTrustBar": {
-    "softwareone": { "employees": "1000+ employees", "metric": "80% faster onboarding" },
-    "westbridge": { "employees": "450+ employees", "metric": "Zero payroll errors" },
-    "krones": { "employees": "750+ employees", "metric": "70% admin cut" },
-    "symrise": { "employees": "DACH & Global", "metric": "Modern HRIS stack" },
-    "tiemeyer": { "employees": "200+ employees", "metric": "Interim leadership" }
+    "softwareone": {
+      "employees": "1000+ employees",
+      "metric": "80% faster onboarding"
+    },
+    "westbridge": {
+      "employees": "450+ employees",
+      "metric": "Zero payroll errors"
+    },
+    "krones": {
+      "employees": "750+ employees",
+      "metric": "70% admin cut"
+    },
+    "symrise": {
+      "employees": "DACH & Global",
+      "metric": "Modern HRIS stack"
+    },
+    "tiemeyer": {
+      "employees": "200+ employees",
+      "metric": "Interim leadership"
+    }
   },
   "heroDashboard": {
     "canvasTitle": "This is how we partner with our clients",
@@ -345,10 +360,13 @@
     "heading": "Support from day one.",
     "subtitle": "Get help throughout implementation and beyond. From onboarding resources and self-service diagnostic toolkits to senior HR advisory and a thriving community of People leaders, Scaliify helps you get up and running quickly and make the most of your HR IT landscape.",
     "bookConsultation": "Request a consultation",
-    "card1Kicker": "HELP AT YOUR FINGERTIPS",
-    "card1Heading": "Solutions, how-to-guides and a 24/7 help centre with +500 articles.",
-    "searchPlaceholder": "Search for topics...",
-    "browseKnowledgeBase": "Browse Knowledge Base",
+    "card1Kicker": "ON-DEMAND HR GUIDANCE",
+    "card1Heading": "Need an HR how-to guide? Tell us what you need — we will deliver within 48 hours.",
+    "card1Subtext": "Search curated playbooks or tell us what you're trying to solve. Our senior HR specialists will build a tailored guide for your setup within 48 hours.",
+    "searchPlaceholder": "What HR guide or workflow do you need? (e.g. DATEV cutover, Personio workflows)...",
+    "requestGuideBtn": "Request Guide (48h)",
+    "browseKnowledgeBase": "Browse Available HR Guides",
+    "deliveryBadge": "Fast 48h Turnaround · Real HR Specialists",
     "pill1": "Advance vacation allowance",
     "pill2": "Reporting work from home",
     "pill3": "Request absence directly from Slack",
@@ -575,12 +593,36 @@
     "journeyIntro4": "Headquartered in Dubai, a hub of innovation and diversity, we are proud to serve businesses globally, blending forward-thinking solutions with cultural understanding to help them scale and thrive.",
     "milestonesKicker": "MILESTONES & EVOLUTION",
     "timeline": [
-      { "year": "2021", "title": "Vision & Foundation", "description": "scaliify was founded to bridge the gap between ambitious growth and operational excellence with hands-on HR expertise and Big-4 consulting rigor." },
-      { "year": "2022", "title": "Rapid Expansion across DACH", "description": "Scaled our first 30+ tech startups and mid-market companies across Germany, Austria, and Switzerland." },
-      { "year": "2023", "title": "Global Specialist Network", "description": "Curated a vetted network of project-specific lawyers, HR tech developers, recruiters, and compensation strategists." },
-      { "year": "2024", "title": "Dubai Global Headquarters", "description": "Established our global headquarters in Dubai — a hub of innovation, diversity, and cross-continental connectivity." },
-      { "year": "2025", "title": "150+ Network Specialists", "description": "Expanded to over 150 on-demand HR specialists delivering advisory, interim, and technology consulting across 5+ markets." },
-      { "year": "2026", "title": "AI & Next-Gen HR Advisory", "description": "Empowering hundreds of scaling businesses with AI-driven workflows, independent HR technology selection, and high-impact People operations consulting." }
+      {
+        "year": "2021",
+        "title": "Vision & Foundation",
+        "description": "scaliify was founded to bridge the gap between ambitious growth and operational excellence with hands-on HR expertise and Big-4 consulting rigor."
+      },
+      {
+        "year": "2022",
+        "title": "Rapid Expansion across DACH",
+        "description": "Scaled our first 30+ tech startups and mid-market companies across Germany, Austria, and Switzerland."
+      },
+      {
+        "year": "2023",
+        "title": "Global Specialist Network",
+        "description": "Curated a vetted network of project-specific lawyers, HR tech developers, recruiters, and compensation strategists."
+      },
+      {
+        "year": "2024",
+        "title": "Dubai Global Headquarters",
+        "description": "Established our global headquarters in Dubai — a hub of innovation, diversity, and cross-continental connectivity."
+      },
+      {
+        "year": "2025",
+        "title": "150+ Network Specialists",
+        "description": "Expanded to over 150 on-demand HR specialists delivering advisory, interim, and technology consulting across 5+ markets."
+      },
+      {
+        "year": "2026",
+        "title": "AI & Next-Gen HR Advisory",
+        "description": "Empowering hundreds of scaling businesses with AI-driven workflows, independent HR technology selection, and high-impact People operations consulting."
+      }
     ],
     "leadershipKicker": "LEADERSHIP & FOUNDERS",
     "leadershipHeading": "The scaliify Founders",
@@ -600,10 +642,22 @@
     "networkHeading": "Our Team of Experts",
     "networkDesc": "Our global network of experts, including lawyers, developers, recruiters, and more, provides on-demand resources to tackle any challenge, anytime, anywhere.",
     "expertDomains": [
-      { "title": "Employment Lawyers & Compliance", "desc": "Specialized in German & European labor law, works council establishment, and cross-border employment structuring." },
-      { "title": "HRIS Developers & Integrators", "desc": "Technical engineers specializing in custom API connections, DATEV bridges, SSO, and multi-tool HR data architectures." },
-      { "title": "Executive & Tech Recruiters", "desc": "High-velocity talent acquisition partners embedded in DACH and global markets with a focus on scaling engineering, product, and leadership roles." },
-      { "title": "Comp & Benefits Strategists", "desc": "Experts in salary leveling bands, benefits benchmarking, EU Pay Transparency compliance, and incentive scheme design." }
+      {
+        "title": "Employment Lawyers & Compliance",
+        "desc": "Specialized in German & European labor law, works council establishment, and cross-border employment structuring."
+      },
+      {
+        "title": "HRIS Developers & Integrators",
+        "desc": "Technical engineers specializing in custom API connections, DATEV bridges, SSO, and multi-tool HR data architectures."
+      },
+      {
+        "title": "Executive & Tech Recruiters",
+        "desc": "High-velocity talent acquisition partners embedded in DACH and global markets with a focus on scaling engineering, product, and leadership roles."
+      },
+      {
+        "title": "Comp & Benefits Strategists",
+        "desc": "Experts in salary leveling bands, benefits benchmarking, EU Pay Transparency compliance, and incentive scheme design."
+      }
     ],
     "hqTitle": "Headquartered in Dubai • Serving Clients Globally",
     "hqSubtitle": "A global hub for innovation and cultural understanding",
@@ -702,7 +756,13 @@
     "ctaTitle": "Looking for a specific template or evaluation model?",
     "ctaSubtitle": "Our consulting team can share bespoke RFP frameworks and evaluation spreadsheets for your specific tech stack.",
     "ctaBadge": "BESPOKE ASSETS",
-    "categories": ["All", "RFP Templates", "Calculators", "Legal Kits", "Decision Frameworks"],
+    "categories": [
+      "All",
+      "RFP Templates",
+      "Calculators",
+      "Legal Kits",
+      "Decision Frameworks"
+    ],
     "items": [
       {
         "category": "RFP Templates",
@@ -788,7 +848,13 @@
     "ctaTitle": "Need bespoke playbooks for your team?",
     "ctaSubtitle": "Book a working session with our senior HR operations and legal advisory team.",
     "ctaBadge": "CUSTOM TEMPLATES",
-    "categories": ["All", "Software Selection", "Payroll & Integrations", "Compliance & Legal", "Org Strategy"],
+    "categories": [
+      "All",
+      "Software Selection",
+      "Payroll & Integrations",
+      "Compliance & Legal",
+      "Org Strategy"
+    ],
     "items": [
       {
         "category": "Software Selection",
@@ -881,10 +947,22 @@
         "title": "How many employees are in your organization?",
         "subtitle": "Vendor architecture, pricing models, and compliance modules scale directly with headcount.",
         "options": [
-          { "title": "1 – 25 Employees", "sub": "Early-stage team prioritizing speed, simple leave, and light HR administration" },
-          { "title": "26 – 100 Employees", "sub": "Growing SME standardizing onboarding, German compliance, and payroll export" },
-          { "title": "101 – 500 Employees", "sub": "Scaling organization requiring custom permission roles, OKRs, and ATS pipeline" },
-          { "title": "500+ Employees", "sub": "Enterprise requiring multi-entity support, works council workflows, and SSO" }
+          {
+            "title": "1 – 25 Employees",
+            "sub": "Early-stage team prioritizing speed, simple leave, and light HR administration"
+          },
+          {
+            "title": "26 – 100 Employees",
+            "sub": "Growing SME standardizing onboarding, German compliance, and payroll export"
+          },
+          {
+            "title": "101 – 500 Employees",
+            "sub": "Scaling organization requiring custom permission roles, OKRs, and ATS pipeline"
+          },
+          {
+            "title": "500+ Employees",
+            "sub": "Enterprise requiring multi-entity support, works council workflows, and SSO"
+          }
         ]
       },
       {
@@ -893,10 +971,22 @@
         "title": "Where are your team members located?",
         "subtitle": "Ensures compliance with local employment law, working time standards, and payroll processing.",
         "options": [
-          { "title": "DACH (Germany, Austria, Switzerland)", "sub": "Strict GDPR, native DATEV integrations, German employment law standards" },
-          { "title": "UK & Western Europe", "sub": "European Union and United Kingdom employment operations" },
-          { "title": "MENA / Middle East", "sub": "UAE, Saudi Arabia (WPS compliant payroll and local medical insurance)" },
-          { "title": "Global Remote / Distributed", "sub": "International hiring across 10+ countries with EOR and contractor needs" }
+          {
+            "title": "DACH (Germany, Austria, Switzerland)",
+            "sub": "Strict GDPR, native DATEV integrations, German employment law standards"
+          },
+          {
+            "title": "UK & Western Europe",
+            "sub": "European Union and United Kingdom employment operations"
+          },
+          {
+            "title": "MENA / Middle East",
+            "sub": "UAE, Saudi Arabia (WPS compliant payroll and local medical insurance)"
+          },
+          {
+            "title": "Global Remote / Distributed",
+            "sub": "International hiring across 10+ countries with EOR and contractor needs"
+          }
         ]
       },
       {
@@ -905,10 +995,22 @@
         "title": "What is your primary software goal?",
         "subtitle": "Are you introducing your first central HR software or implementing a specialized tool?",
         "options": [
-          { "title": "Starting Fresh", "sub": "Moving from Excel, spreadsheets, shared folders, and email to a centralized platform" },
-          { "title": "Replacing Existing HRIS", "sub": "Migrating to a more modern, scalable, and employee-friendly portal" },
-          { "title": "Specialist ATS / Recruiting", "sub": "Seeking best-of-breed scorecards, multiposting, and candidate CRM" },
-          { "title": "Dedicated Performance Tools", "sub": "Implementing structured reviews, competency frameworks, and continuous 1:1s" }
+          {
+            "title": "Starting Fresh",
+            "sub": "Moving from Excel, spreadsheets, shared folders, and email to a centralized platform"
+          },
+          {
+            "title": "Replacing Existing HRIS",
+            "sub": "Migrating to a more modern, scalable, and employee-friendly portal"
+          },
+          {
+            "title": "Specialist ATS / Recruiting",
+            "sub": "Seeking best-of-breed scorecards, multiposting, and candidate CRM"
+          },
+          {
+            "title": "Dedicated Performance Tools",
+            "sub": "Implementing structured reviews, competency frameworks, and continuous 1:1s"
+          }
         ]
       },
       {
@@ -917,10 +1019,22 @@
         "title": "Which Core HR Administration features do you need?",
         "subtitle": "Select the essential administrative workflows for your team.",
         "options": [
-          { "title": "Digital Personnel Files", "sub": "Central secure employee record archive with role-based access permissions" },
-          { "title": "Automated On- & Offboarding", "sub": "Automated task checklists for HR, IT provisioning, and managers" },
-          { "title": "Integrated E-Signatures", "sub": "Legally compliant digital contract and document signing" },
-          { "title": "Employee Self-Service Portal", "sub": "Central profile updates, document downloads, and company directory" }
+          {
+            "title": "Digital Personnel Files",
+            "sub": "Central secure employee record archive with role-based access permissions"
+          },
+          {
+            "title": "Automated On- & Offboarding",
+            "sub": "Automated task checklists for HR, IT provisioning, and managers"
+          },
+          {
+            "title": "Integrated E-Signatures",
+            "sub": "Legally compliant digital contract and document signing"
+          },
+          {
+            "title": "Employee Self-Service Portal",
+            "sub": "Central profile updates, document downloads, and company directory"
+          }
         ]
       },
       {
@@ -929,10 +1043,22 @@
         "title": "How is your payroll managed?",
         "subtitle": "Select your accounting workflow or payroll partner model.",
         "options": [
-          { "title": "Tax Advisor (Steuerberater)", "sub": "Monthly payroll coordination directly with your external tax advisor" },
-          { "title": "Local Payroll Partner", "sub": "Outsourced payroll provider running localized monthly gross-net payroll" },
-          { "title": "In-House Salary Accounting", "sub": "Internal payroll specialist team computing net salaries directly" },
-          { "title": "Global Employer of Record (EOR)", "sub": "Turnkey multi-country hiring without opening local legal entities" }
+          {
+            "title": "Tax Advisor (Steuerberater)",
+            "sub": "Monthly payroll coordination directly with your external tax advisor"
+          },
+          {
+            "title": "Local Payroll Partner",
+            "sub": "Outsourced payroll provider running localized monthly gross-net payroll"
+          },
+          {
+            "title": "In-House Salary Accounting",
+            "sub": "Internal payroll specialist team computing net salaries directly"
+          },
+          {
+            "title": "Global Employer of Record (EOR)",
+            "sub": "Turnkey multi-country hiring without opening local legal entities"
+          }
         ]
       },
       {
@@ -941,11 +1067,26 @@
         "title": "What are your key Recruiting (ATS) priorities?",
         "subtitle": "Select candidate hiring and pipeline capabilities required.",
         "options": [
-          { "title": "1-Click Job Multiposting", "sub": "Publish openings to LinkedIn, Stepstone, Indeed, and Google simultaneously" },
-          { "title": "Structured Scorecards & Kits", "sub": "Standardized interview evaluations across hiring managers" },
-          { "title": "Branded Career Portal", "sub": "Candidate self-scheduling links and modern mobile-friendly application flow" },
-          { "title": "Talent Pool & CRM Sourcing", "sub": "GDPR-compliant passive candidate database and pipeline management" },
-          { "title": "Standardized Templates & Digital E-Signatures", "sub": "Offer letter templates and integrated digital contract signing" }
+          {
+            "title": "1-Click Job Multiposting",
+            "sub": "Publish openings to LinkedIn, Stepstone, Indeed, and Google simultaneously"
+          },
+          {
+            "title": "Structured Scorecards & Kits",
+            "sub": "Standardized interview evaluations across hiring managers"
+          },
+          {
+            "title": "Branded Career Portal",
+            "sub": "Candidate self-scheduling links and modern mobile-friendly application flow"
+          },
+          {
+            "title": "Talent Pool & CRM Sourcing",
+            "sub": "GDPR-compliant passive candidate database and pipeline management"
+          },
+          {
+            "title": "Standardized Templates & Digital E-Signatures",
+            "sub": "Offer letter templates and integrated digital contract signing"
+          }
         ]
       },
       {
@@ -954,10 +1095,22 @@
         "title": "How do you manage Performance & Employee Growth?",
         "subtitle": "Select your desired performance review and goal frameworks.",
         "options": [
-          { "title": "Starting from Scratch / No Formal Process", "sub": "Currently no formal review system in place; establishing first structured evaluations" },
-          { "title": "Company & Team OKRs", "sub": "Goal alignment connected directly to company milestones" },
-          { "title": "Continuous 1:1s & Feedback", "sub": "Regular check-in templates and real-time manager-employee feedback" },
-          { "title": "360° Review Cycles", "sub": "Structured peer, manager, upward, and self-evaluations" }
+          {
+            "title": "Starting from Scratch / No Formal Process",
+            "sub": "Currently no formal review system in place; establishing first structured evaluations"
+          },
+          {
+            "title": "Company & Team OKRs",
+            "sub": "Goal alignment connected directly to company milestones"
+          },
+          {
+            "title": "Continuous 1:1s & Feedback",
+            "sub": "Regular check-in templates and real-time manager-employee feedback"
+          },
+          {
+            "title": "360° Review Cycles",
+            "sub": "Structured peer, manager, upward, and self-evaluations"
+          }
         ]
       },
       {
@@ -966,10 +1119,22 @@
         "title": "What are your Time & Attendance needs?",
         "subtitle": "Compliant tracking, leave management, and work schedules.",
         "options": [
-          { "title": "Compliant Time Tracking", "sub": "Exact clock-in/clock-out timestamps complying with statutory labor regulations" },
-          { "title": "Absence & Vacation Policies", "sub": "Accrual rules, public holiday calendars, and manager approval flows" },
-          { "title": "Shift & Rota Scheduling", "sub": "Planning complex shift assignments for retail, operations, or production" },
-          { "title": "Project-Based Billable Hours", "sub": "Tracking time spent on specific client projects or internal cost centers" }
+          {
+            "title": "Compliant Time Tracking",
+            "sub": "Exact clock-in/clock-out timestamps complying with statutory labor regulations"
+          },
+          {
+            "title": "Absence & Vacation Policies",
+            "sub": "Accrual rules, public holiday calendars, and manager approval flows"
+          },
+          {
+            "title": "Shift & Rota Scheduling",
+            "sub": "Planning complex shift assignments for retail, operations, or production"
+          },
+          {
+            "title": "Project-Based Billable Hours",
+            "sub": "Tracking time spent on specific client projects or internal cost centers"
+          }
         ]
       },
       {
@@ -978,11 +1143,26 @@
         "title": "Which existing systems must integrate seamlessly?",
         "subtitle": "Connect your core HR hub with your existing business and financial software.",
         "options": [
-          { "title": "Payroll System", "sub": "Bi-directional or automated sync with your salary and payroll provider" },
-          { "title": "Expense & Travel Management", "sub": "Travel bookings, receipt capture, per diems, and expense reimbursements" },
-          { "title": "Active Directory / SSO (Azure / Okta / Google)", "sub": "Centralized user identity, single sign-on, and automated provisioning" },
-          { "title": "Slack / Microsoft Teams", "sub": "Automated birthday alerts, leave notifications, and quick approvals" },
-          { "title": "Custom Open API Access", "sub": "Developer access for webhooks and proprietary internal tooling" }
+          {
+            "title": "Payroll System",
+            "sub": "Bi-directional or automated sync with your salary and payroll provider"
+          },
+          {
+            "title": "Expense & Travel Management",
+            "sub": "Travel bookings, receipt capture, per diems, and expense reimbursements"
+          },
+          {
+            "title": "Active Directory / SSO (Azure / Okta / Google)",
+            "sub": "Centralized user identity, single sign-on, and automated provisioning"
+          },
+          {
+            "title": "Slack / Microsoft Teams",
+            "sub": "Automated birthday alerts, leave notifications, and quick approvals"
+          },
+          {
+            "title": "Custom Open API Access",
+            "sub": "Developer access for webhooks and proprietary internal tooling"
+          }
         ]
       }
     ],
@@ -1092,5 +1272,14 @@
   "languageSwitcher": {
     "en": "EN",
     "de": "DE"
+  },
+  "errors": {
+    "backHome": "Back to home",
+    "contactUs": "Contact us",
+    "errorBody": "We hit an unexpected problem loading this page. Trying again usually works.",
+    "errorTitle": "Something went wrong",
+    "notFoundBody": "The page you are looking for does not exist, or it has moved.",
+    "notFoundTitle": "Page not found",
+    "tryAgain": "Try again"
   }
 }

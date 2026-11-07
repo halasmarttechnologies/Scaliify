@@ -8,11 +8,19 @@ function localizedUrls(
   path: string,
   opts: { lastModified?: Date; changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"]; priority?: number }
 ): MetadataRoute.Sitemap {
+  // Each locale's entry declares the others as alternates, so search engines
+  // treat them as one page in two languages rather than two competing pages.
+  const languages = Object.fromEntries([
+    ...LOCALES.map((l) => [l, `${SITE_URL}/${l}${path}`]),
+    ["x-default", `${SITE_URL}/en${path}`],
+  ]) as Record<string, string>;
+
   return LOCALES.map((locale) => ({
     url: `${SITE_URL}/${locale}${path}`,
     lastModified: opts.lastModified ?? new Date(),
     changeFrequency: opts.changeFrequency ?? "monthly",
     priority: opts.priority ?? 0.7,
+    alternates: { languages },
   }));
 }
 

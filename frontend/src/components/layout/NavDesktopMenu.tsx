@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Dispatch, SetStateAction } from "react";
 import { DROPDOWN_PANEL, DROPDOWN_TRANSITION } from "@/lib/motion";

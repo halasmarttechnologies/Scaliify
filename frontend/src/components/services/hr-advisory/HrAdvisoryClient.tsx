@@ -8,22 +8,9 @@ import {
   ArrowRight,
   Check,
   X,
-  Clock,
-  UserCheck,
-  Zap,
-  GitMerge,
   Users,
-  Target,
-  Quote,
-  CheckCircle2,
   ChevronDown,
-  ShieldCheck,
-  Award,
-  MessageSquare,
-  Layers,
-  Briefcase,
   BarChart3,
-  Scale,
   Building2,
   Sliders,
   FileCheck,
@@ -33,7 +20,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { companies } from "@/data/companies";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
-import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 
 const advisoryTopicsEn = [
   {
@@ -99,30 +85,6 @@ const advisoryTopicsDe = [
     title: "HR-Tech-Roadmap",
     desc: "Herstellerneutrale Software-Evaluationen, HRIS-Architektur-Konzepte und Change-Management-Strategien für erfolgreiche System-Einführungen.",
   },
-];
-
-const specialistAvatars = [
-  { src: "/avatars/bente.jpg", alt: "Specialist 1" },
-  { src: "/avatars/catherine.jpg", alt: "Specialist 2" },
-  { src: "/avatars/felix.jpg", alt: "Specialist 3" },
-  { src: "/avatars/max.jpg", alt: "Specialist 4" },
-  { src: "/avatars/mo.jpg", alt: "Specialist 5" },
-  { src: "/avatars/pim.jpg", alt: "Specialist 6" },
-  { src: "/avatars/silvia.jpg", alt: "Specialist 7" },
-  { src: "/avatars/catherine.jpg", alt: "Specialist 8" },
-  { src: "/avatars/bente.jpg", alt: "Specialist 9" },
-  { src: "/avatars/mo.jpg", alt: "Specialist 10" },
-  { src: "/avatars/silvia.jpg", alt: "Specialist 11" },
-  { src: "/avatars/felix.jpg", alt: "Specialist 12" },
-  { src: "/avatars/max.jpg", alt: "Specialist 13" },
-  { src: "/avatars/pim.jpg", alt: "Specialist 14" },
-  { src: "/avatars/felix.jpg", alt: "Specialist 15" },
-  { src: "/avatars/silvia.jpg", alt: "Specialist 16" },
-  { src: "/avatars/bente.jpg", alt: "Specialist 17" },
-  { src: "/avatars/catherine.jpg", alt: "Specialist 18" },
-  { src: "/avatars/mo.jpg", alt: "Specialist 19" },
-  { src: "/avatars/pim.jpg", alt: "Specialist 20" },
-  { src: "/avatars/max.jpg", alt: "Specialist 21" },
 ];
 
 const marqueeCardsEn = [
@@ -340,20 +302,12 @@ export function HrAdvisoryClient() {
   const scaliifyAdvisoryItems = isDe ? scaliifyAdvisoryItemsDe : scaliifyAdvisoryItemsEn;
   const hrAdvisoryFaqs = isDe ? hrAdvisoryFaqsDe : hrAdvisoryFaqsEn;
 
-  const [emailInput, setEmailInput] = useState("");
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setEmailSubmitted(true);
-    }
-  };
 
   return (
     <main className="w-full bg-white overflow-hidden text-black font-sans">
@@ -414,16 +368,23 @@ export function HrAdvisoryClient() {
         <div className="max-w-6xl mx-auto flex flex-col items-center">
           <div className="w-full flex flex-wrap items-center justify-center gap-6 sm:gap-10 lg:gap-14 opacity-80 grayscale hover:grayscale-0 transition-all duration-300">
             {companies.map((c) => (
-              <div key={c.id} className="relative h-7 w-20 sm:w-24 shrink-0 flex items-center justify-center">
+              <a
+                key={c.id}
+                href={c.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Visit ${c.name}`}
+                aria-label={`Visit official ${c.name} website`}
+                className="relative h-7 w-20 sm:w-24 shrink-0 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
+              >
                 <Image
                   src={c.logoUrl}
                   alt={`${c.name} logo`}
                   fill
-                  unoptimized
                   className="object-contain"
                   sizes="96px"
                 />
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -502,7 +463,6 @@ export function HrAdvisoryClient() {
                       src={card.image!}
                       alt={card.author!}
                       fill
-                      unoptimized
                       className="object-cover"
                       sizes="310px"
                     />

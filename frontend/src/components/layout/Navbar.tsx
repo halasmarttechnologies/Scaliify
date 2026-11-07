@@ -32,16 +32,18 @@ export function Navbar() {
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-      setMobileSubView(null);
-    }
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
+
+  // Reset the drawer to its root view as part of toggling, rather than from an
+  // effect — the drawer only ever needs to be at the root when it opens.
+  const toggleMobileMenu = () => {
+    setMobileSubView(null);
+    setMobileMenuOpen((prev) => !prev);
+  };
 
   return (
     <header className="fixed top-6 sm:top-8 left-0 right-0 z-[100] px-3 sm:px-4 pointer-events-none flex justify-center">
@@ -83,7 +85,7 @@ export function Navbar() {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setMobileMenuOpen((prev) => !prev);
+              toggleMobileMenu();
             }}
             aria-label={t("openMenu")}
             className={`lg:hidden p-2 rounded-xl transition-colors cursor-pointer pointer-events-auto z-10 ${

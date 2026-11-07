@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, integer, boolean, jsonb, uuid, index } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, integer, boolean, jsonb, uuid, index, uniqueIndex } from "drizzle-orm/pg-core";
 
 /**
  * HR Tools Catalog Table
@@ -53,7 +53,9 @@ export const leads = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (table) => [
-    index("leads_email_idx").on(table.email),
+    // Unique: one row per person. Emails are lowercased before insert, and
+    // repeat submissions upsert onto this row instead of creating duplicates.
+    uniqueIndex("leads_email_idx").on(table.email),
     index("leads_created_at_idx").on(table.createdAt),
   ]
 );

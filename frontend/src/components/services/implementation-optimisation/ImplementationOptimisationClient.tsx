@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -8,68 +8,27 @@ import {
   ArrowRight,
   Check,
   X,
-  Layers,
   Settings2,
   Users2,
   SearchCode,
-  ShieldCheck,
-  Quote,
-  CheckCircle2,
   ChevronDown,
-  Sparkles,
   Workflow,
-  HelpCircle,
 } from "lucide-react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { softwareList, ToolLogo } from "@/components/home/SoftwareStack";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
 
-function AnimatedStatCounter({
-  value,
-  duration = 1.8,
-  decimals = 0,
-  suffix = "",
-}: {
-  value: number;
-  duration?: number;
-  decimals?: number;
-  suffix?: string;
-}) {
-  const [displayValue, setDisplayValue] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
+type Pillar = {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  href?: string;
+  linkText?: string;
+};
 
-  useEffect(() => {
-    if (!isInView) return;
-    let startTime: number | null = null;
-    let animationFrameId: number;
-
-    const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = ease * value;
-      setDisplayValue(current);
-
-      if (progress < 1) {
-        animationFrameId = requestAnimationFrame(step);
-      }
-    };
-
-    animationFrameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isInView, value, duration]);
-
-  return (
-    <span ref={ref}>
-      {decimals > 0 ? displayValue.toFixed(decimals) : Math.round(displayValue)}
-      {suffix}
-    </span>
-  );
-}
-
-const pillarsEn = [
+const pillarsEn: Pillar[] = [
   {
     icon: Settings2,
     title: "Managing the Full Rollout",
@@ -94,7 +53,7 @@ const pillarsEn = [
   },
 ];
 
-const pillarsDe = [
+const pillarsDe: Pillar[] = [
   {
     icon: Settings2,
     title: "Den vollständigen Rollout managen",
@@ -350,20 +309,12 @@ export function ImplementationOptimisationClient() {
   const afterItems = isDe ? afterItemsDe : afterItemsEn;
   const implementationFaqs = isDe ? implementationFaqsDe : implementationFaqsEn;
 
-  const [emailInput, setEmailInput] = useState("");
-  const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setEmailSubmitted(true);
-    }
-  };
 
   return (
     <main className="w-full bg-white overflow-hidden text-black font-sans">
@@ -465,7 +416,7 @@ export function ImplementationOptimisationClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-8">
-            {pillars.map(({ icon: Icon, title, desc, href, linkText }: any) => (
+            {pillars.map(({ icon: Icon, title, desc, href, linkText }) => (
               <div key={title} className="flex flex-col items-center text-center gap-3 group h-full">
                 <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#5BC7BC] via-[#81D8D0] to-[#A8F5EE] text-[#05434B] flex items-center justify-center shrink-0 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.85),0_8px_20px_rgba(129,216,208,0.38)] border border-white/70 mb-1 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_12px_25px_rgba(129,216,208,0.55)] overflow-hidden">
                   <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/45 to-transparent pointer-events-none rounded-t-2xl" />
@@ -535,7 +486,6 @@ export function ImplementationOptimisationClient() {
                       src={card.image!}
                       alt={card.author!}
                       fill
-                      unoptimized
                       className="object-cover"
                       sizes="310px"
                     />

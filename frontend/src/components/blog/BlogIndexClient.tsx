@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { BLOG_POSTS, BLOG_CATEGORIES, BlogCategory } from "@/data/blogPosts";
+import { BLOG_POSTS, BlogCategory } from "@/data/blogPosts";
 import { BlogFilter } from "@/components/home/blog/BlogFilter";
 import { BlogCard } from "@/components/home/blog/BlogCard";
-import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { Search, X, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";

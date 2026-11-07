@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { directLeadBodySchema } from "@scaliify/shared";
 import { sendLeadNotificationEmail } from "@/lib/email";
+import { guardJsonRequest } from "@/lib/apiGuard";
 
 const BACKEND_URL =
   process.env.BACKEND_URL ??
@@ -9,19 +11,18 @@ const BACKEND_URL =
  * POST /api/proxy/leads
  * Server-side proxy for lead form submissions (contact, lets-talk pages).
  * Keeps the real backend URL server-side only — never in client JS bundles.
+ *
+ * Every request is rate-limited, size-capped and schema-validated before it
+ * reaches the upstream API or the email fallback. The handler never reports
+ * success unless the lead actually reached the backend or the notification
+ * inbox, so a visitor is never told "received" while the lead is dropped.
  */
 export async function POST(req: NextRequest) {
-  let body: any = null;
-  try {
-    body = await req.json();
-  } catch (parseErr) {
-    return NextResponse.json(
-      { success: false, error: "Invalid JSON request body." },
-      { status: 400 }
-    );
-  }
+  const guarded = await guardJsonRequest(req, directLeadBodySchema);
+  if (!guarded.ok) return guarded.response;
 
-  // If BACKEND_URL is configured, attempt forwarding to upstream Express backend
+  const lead = guarded.data;
+
   if (BACKEND_URL) {
     try {
       const controller = new AbortController();
@@ -30,21 +31,21 @@ export async function POST(req: NextRequest) {
       const upstream = await fetch(`${BACKEND_URL}/api/v1/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify(lead),
         signal: controller.signal,
       });
       clearTimeout(timeoutId);
 
       const data = await upstream.json().catch(() => null);
 
-      // Successful backend submission
       if (upstream.ok) {
-        return NextResponse.json(data || { success: true, message: "Lead received successfully" }, {
-          status: upstream.status,
-        });
+        return NextResponse.json(
+          data || { success: true, message: "Lead received successfully" },
+          { status: upstream.status }
+        );
       }
 
-      // If backend returned a 4xx validation error, pass it back so the client gets actionable feedback
+      // Pass 4xx straight back so the client gets actionable field-level feedback.
       if (upstream.status >= 400 && upstream.status < 500) {
         return NextResponse.json(
           data || { success: false, error: "Validation failed." },
@@ -52,52 +53,39 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      console.warn(`[Proxy] Backend returned HTTP ${upstream.status}, activating offline fallback.`);
-    } catch (err: any) {
-      console.warn(
-        `[Proxy] Upstream backend unreachable (${err?.cause?.code || err?.message || "error"}). Activating resilient fallback:`
-      );
+      console.warn(`[Proxy] Backend returned HTTP ${upstream.status}; trying email fallback.`);
+    } catch (err: unknown) {
+      const reason = err instanceof Error ? err.name : "error";
+      console.warn(`[Proxy] Upstream backend unreachable (${reason}); trying email fallback.`);
     }
   }
 
-  // Resilient Fallback / Direct Vercel Mode:
-  // Ensures leads are captured and email notifications are sent even when running serverless on Vercel without an external backend.
+  // Fallback for serverless deployments with no external backend. This is only
+  // a success if the notification actually goes out — otherwise the lead is
+  // lost and the visitor must be told, not shown a false confirmation.
   if (process.env.RESEND_API_KEY) {
     try {
-      await sendLeadNotificationEmail(body);
+      const sent = await sendLeadNotificationEmail(lead);
+      if (sent.success) {
+        return NextResponse.json(
+          { success: true, message: "Lead received successfully" },
+          { status: 201 }
+        );
+      }
+      console.error("[Proxy] Resend notification failed:", sent.error);
     } catch (emailErr) {
-      console.error("[Proxy] Resend notification failed in Vercel route handler:", emailErr);
+      console.error("[Proxy] Resend notification threw:", emailErr);
     }
+  } else {
+    console.error("[Proxy] No BACKEND_URL reachable and RESEND_API_KEY is unset — lead cannot be captured.");
   }
-
-  console.log("[Proxy] Lead safely captured:", {
-    timestamp: new Date().toISOString(),
-    email: body?.email,
-    name: `${body?.firstName || ""} ${body?.lastName || ""}`.trim(),
-    company: body?.companyName,
-    jobTitle: body?.jobTitle,
-    phone: body?.phone,
-    comments: body?.comments,
-    source: body?.source || "contact_page",
-  });
 
   return NextResponse.json(
     {
-      success: true,
-      message: "Lead received successfully",
-      data: {
-        id: `lead_offline_${Date.now()}`,
-        firstName: body?.firstName || "",
-        lastName: body?.lastName || "",
-        email: body?.email || "",
-        companyName: body?.companyName || "",
-        jobTitle: body?.jobTitle || "",
-        phone: body?.phone || null,
-        source: body?.source || "contact_page",
-        status: "new",
-        createdAt: new Date().toISOString(),
-      },
+      success: false,
+      error:
+        "We could not submit your request right now. Please try again shortly or email info@scaliify.com.",
     },
-    { status: 201 }
+    { status: 503 }
   );
 }

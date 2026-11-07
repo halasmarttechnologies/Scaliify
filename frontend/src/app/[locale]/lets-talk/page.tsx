@@ -12,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.letsTalk" });
-  return buildMetadata({ title: t("title"), description: t("description"), path: "/lets-talk" });
+  return buildMetadata({ title: t("title"), description: t("description"), path: "/lets-talk", locale });
 }
 
 export default async function LetsTalkPage({

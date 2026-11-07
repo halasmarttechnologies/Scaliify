@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
-import { ArrowRight, ShieldCheck, Mail, MapPin, Phone, FileText } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const navSections = [
   { id: "notice", number: "1", title: "Scaliify's Privacy Notice" },

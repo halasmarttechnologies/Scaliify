@@ -22,10 +22,17 @@ const upstashSensitiveLimiter = isUpstashConfigured && redis
     })
   : null;
 
+/**
+ * Resolves the client IP for rate-limit bucketing.
+ *
+ * Uses req.ip, which Express derives from x-forwarded-for according to the
+ * `trust proxy` setting in server.ts. Reading the header directly and taking
+ * its leftmost entry would be spoofable — any caller can send
+ * `X-Forwarded-For: <random>` and land in a fresh bucket on every request,
+ * defeating the limiter entirely.
+ */
 function getClientIdentifier(req: Request): string {
-  const forwarded = req.headers["x-forwarded-for"];
-  const ip = typeof forwarded === "string" ? forwarded.split(",")[0].trim() : req.socket.remoteAddress || "127.0.0.1";
-  return ip;
+  return req.ip || req.socket.remoteAddress || "unknown";
 }
 
 /**

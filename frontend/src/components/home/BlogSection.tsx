@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { BLOG_POSTS, BlogCategory } from "@/data/blogPosts";
 import { BlogCard, BlogFilter } from "./blog";
 

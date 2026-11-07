@@ -3,6 +3,15 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+/** Shape of the global injected by link.msgsndr.com/js/external-tracking.js. */
+interface GHLWindow extends Window {
+  _lcTracking?: {
+    tracker?: {
+      sendEvent?: (event: Record<string, unknown>) => void;
+    };
+  };
+}
+
 /**
  * Tracks route changes in Next.js SPA navigation for GoHighLevel (msgsndr) external tracking.
  * The external-tracking.js script natively tracks the initial page load.
@@ -20,7 +29,7 @@ export function GHLRouteTracker() {
     }
 
     if (typeof window !== "undefined") {
-      const ghl = (window as any)._lcTracking;
+      const ghl = (window as GHLWindow)._lcTracking;
       if (ghl?.tracker?.sendEvent) {
         try {
           ghl.tracker.sendEvent({

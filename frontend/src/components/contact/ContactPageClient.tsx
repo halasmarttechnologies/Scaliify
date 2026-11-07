@@ -8,8 +8,6 @@ import { useLocale } from "next-intl";
 import {
   Check,
   CheckCircle2,
-  Mail,
-  Copy,
 } from "lucide-react";
 import { companies } from "@/data/companies";
 import { SupportFromDayOne } from "@/components/common/SupportFromDayOne";
@@ -76,14 +74,7 @@ export function ContactPageClient() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText("info@scaliify.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const employeeRanges = isDe ? employeeRangesDe : employeeRangesEn;
   const countries = getCountries(isDe);
@@ -493,7 +484,7 @@ export function ContactPageClient() {
                 {/* Row: First / Last Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="contact_first_name" className="sr-only">First Name</label>
+                    <label htmlFor="contact_first_name" className="sr-only">{isDe ? "Vorname" : "First name"}</label>
                     <input
                       id="contact_first_name"
                       name="first_name"
@@ -503,12 +494,11 @@ export function ContactPageClient() {
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                       placeholder={isDe ? "Vorname *" : "First Name *"}
-                      aria-label={isDe ? "Vorname" : "First name"}
                       className="w-full bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact_last_name" className="sr-only">Last Name</label>
+                    <label htmlFor="contact_last_name" className="sr-only">{isDe ? "Nachname" : "Last name"}</label>
                     <input
                       id="contact_last_name"
                       name="last_name"
@@ -518,7 +508,6 @@ export function ContactPageClient() {
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                       placeholder={isDe ? "Nachname *" : "Last Name *"}
-                      aria-label={isDe ? "Nachname" : "Last name"}
                       className="w-full bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
@@ -526,7 +515,7 @@ export function ContactPageClient() {
 
                 {/* Business Email */}
                 <div>
-                  <label htmlFor="contact_email" className="sr-only">Email</label>
+                  <label htmlFor="contact_email" className="sr-only">{isDe ? "Geschäftliche E-Mail-Adresse" : "Business email address"}</label>
                   <input
                     id="contact_email"
                     name="email"
@@ -536,14 +525,13 @@ export function ContactPageClient() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder={isDe ? "Geschäftliche E-Mail-Adresse *" : "Business Email Address *"}
-                    aria-label={isDe ? "Geschäftliche E-Mail-Adresse" : "Business email address"}
                     className="w-full bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all"
                   />
                 </div>
 
                 {/* Company Name & GHL Mapping Aliases */}
                 <div>
-                  <label htmlFor="contact_company" className="sr-only">Company Name</label>
+                  <label htmlFor="contact_company" className="sr-only">{isDe ? "Unternehmen" : "Company name"}</label>
                   <input
                     id="contact_company"
                     name="company"
@@ -553,7 +541,6 @@ export function ContactPageClient() {
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     placeholder={isDe ? "Unternehmen *" : "Company Name *"}
-                    aria-label={isDe ? "Unternehmen" : "Company name"}
                     className="w-full bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all"
                   />
                   {/* Offscreen aliases for GHL built-in 'Business Name' and custom 'Company name' */}
@@ -638,14 +625,13 @@ export function ContactPageClient() {
                 {/* Desired Start Date for Interim and Outsourced HR */}
                 {(isInterim || isOutsourced) && (
                   <div className="relative">
-                    <label htmlFor="contact_start_date" className="sr-only">Target Start Date</label>
+                    <label htmlFor="contact_start_date" className="sr-only">{isDe ? "Gewünschter Starttermin" : "Target start date"}</label>
                     <select
                       id="contact_start_date"
                       name="start_date"
                       required
                       value={formData.startDate}
                       onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                      aria-label={isDe ? "Gewünschter Starttermin" : "Target start date"}
                       className="w-full appearance-none bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all cursor-pointer"
                     >
                       <option value="" disabled>
@@ -677,7 +663,7 @@ export function ContactPageClient() {
 
                 {/* Number of Employees & GHL Mapping Aliases */}
                 <div>
-                  <label htmlFor="contact_number_of_employees" className="sr-only">Number of employees</label>
+                  <label htmlFor="contact_number_of_employees" className="sr-only">{isDe ? "Anzahl der Mitarbeitenden" : "Number of employees"}</label>
                   <div className="relative">
                     <select
                       id="contact_number_of_employees"
@@ -685,7 +671,6 @@ export function ContactPageClient() {
                       required
                       value={formData.employees}
                       onChange={(e) => setFormData({ ...formData, employees: e.target.value })}
-                      aria-label={isDe ? "Anzahl der Mitarbeitenden" : "Number of employees"}
                       className="w-full appearance-none bg-white/80 border border-gray-200/70 rounded-2xl px-4 py-3 text-sm text-gray-800 focus:border-brand-teal/60 focus:bg-white focus:outline-none transition-all cursor-pointer"
                     >
                       <option value="" disabled>{isDe ? "Anzahl der Mitarbeitenden" : "Number of Employees"}</option>
@@ -978,7 +963,6 @@ export function ContactPageClient() {
                     src={company.logoUrl}
                     alt={`Partner logo ${company.id}`}
                     fill
-                    unoptimized
                     className="object-contain transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 45vw, 20vw"
                   />

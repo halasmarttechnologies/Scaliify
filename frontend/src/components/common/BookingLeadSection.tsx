@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Award,
   Users,
-  Zap,
   ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -402,7 +401,7 @@ export function BookingLeadSection({
                 </p>
 
                 {submitError && (
-                  <p className={formError}>{submitError}</p>
+                  <p className={formError} role="alert">{submitError}</p>
                 )}
 
                 <button
