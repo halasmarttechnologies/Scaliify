@@ -33,12 +33,6 @@ export const companies: Company[] = [
     websiteUrl: "https://www.symrise.com",
   },
   {
-    id: "5",
-    name: "Audi",
-    logoUrl: "/companies/logo-5.png",
-    websiteUrl: "https://www.audi.com",
-  },
-  {
     id: "6",
     name: "TSCNET Services",
     logoUrl: "/companies/logo-6.png",

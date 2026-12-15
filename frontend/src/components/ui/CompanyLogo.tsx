@@ -11,7 +11,6 @@ const REAL_COMPANY_LOGOS: Record<string, { src: string; alt: string }> = {
   krones: { src: "/companies/logo-2.png", alt: "KRONES" },
   westbridge: { src: "/companies/logo-3.png", alt: "Westbridge" },
   symrise: { src: "/companies/logo-4.png", alt: "Symrise" },
-  audi: { src: "/companies/logo-5.png", alt: "Audi" },
   tscnet: { src: "/companies/logo-6.png", alt: "TSCNET Services" },
   "think-cell": { src: "/companies/logo-7.png", alt: "think-cell" },
   thinkcell: { src: "/companies/logo-7.png", alt: "think-cell" },
