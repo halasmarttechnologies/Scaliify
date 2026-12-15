@@ -26,7 +26,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
-import { ToolLogo } from "@/components/home/SoftwareStack";
+import { ToolLogo } from "@/components/ui/ToolLogo";
 import { submitLead } from "@/lib/api";
 import {
   formInput,
@@ -990,8 +990,8 @@ export function PartnershipsClient() {
                     {/* Visual Asset */}
                     <div className="flex items-center gap-2">
                       {partner.toolLogoId ? (
-                        <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center shadow-2xs shrink-0">
-                          <ToolLogo id={partner.toolLogoId} />
+                        <div className="h-10 px-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center shadow-2xs shrink-0">
+                          <ToolLogo id={partner.toolLogoId} name={partner.name} className="h-5" sizes="120px" />
                         </div>
                       ) : partner.avatars ? (
                         <div className="flex items-center -space-x-2">
