@@ -84,17 +84,3 @@ scaliify/
 | Validation | Zod (shared schemas between frontend and backend) |
 | Testing | Vitest (unit), Playwright (e2e) |
 
-## Environment Variables
-
-### Frontend (`frontend/.env.local`)
-
-| Variable | Description | Default |
-|---|---|---|
-| `NEXT_PUBLIC_BACKEND_URL` | Backend API base URL | `http://localhost:5000` |
-
-### Backend (`backend/.env`)
-
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `PORT` | API server port (default: 5000) |
