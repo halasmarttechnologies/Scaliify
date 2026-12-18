@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, SITE_NAME_LOWERCASE, SITE_DESCRIPTION } from "@/lib/seo";
 
 /**
  * Security note: dangerouslySetInnerHTML is used here intentionally for JSON-LD
@@ -24,6 +24,7 @@ export function OrganizationJsonLd() {
         "@context": "https://schema.org",
         "@type": "Organization",
         name: SITE_NAME,
+        alternateName: SITE_NAME_LOWERCASE,
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         description: SITE_DESCRIPTION,
@@ -50,11 +51,13 @@ export function WebSiteJsonLd() {
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: SITE_NAME,
+        alternateName: SITE_NAME_LOWERCASE,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
         publisher: {
           "@type": "Organization",
           name: SITE_NAME,
+          alternateName: SITE_NAME_LOWERCASE,
           url: SITE_URL,
         },
       }}

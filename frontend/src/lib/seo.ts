@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.scaliify.com";
 export const SITE_NAME = "Scaliify";
+/**
+ * The brand is set lowercase in the logo and throughout the site copy.
+ * Declared as schema.org alternateName so search engines treat it as the
+ * same brand rather than a different word.
+ */
+export const SITE_NAME_LOWERCASE = "scaliify";
 export const SITE_DESCRIPTION =
-  "Independent HR technology consultancy: vendor-neutral software selection, implementation, integrations, and People Ops advisory for European businesses.";
+  "HR technology consultancy: vendor-neutral software selection, implementation, integrations, and People Ops advisory for European businesses.";
 
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 

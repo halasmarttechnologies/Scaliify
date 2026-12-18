@@ -5,7 +5,7 @@ import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Scaliify — Independent HR Technology Consultancy",
+    default: "Scaliify — HR Technology Consultancy",
     template: "%s | Scaliify",
   },
   description: SITE_DESCRIPTION,
@@ -29,20 +29,20 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Scaliify — Independent HR Technology Consultancy",
+    title: "Scaliify — HR Technology Consultancy",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Scaliify — Independent HR Technology Consultancy",
+        alt: "Scaliify — HR Technology Consultancy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scaliify — Independent HR Technology Consultancy",
+    title: "Scaliify — HR Technology Consultancy",
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
