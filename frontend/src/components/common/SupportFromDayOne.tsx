@@ -18,12 +18,6 @@ import {
   Layers,
   Sliders,
   FileText,
-  CalendarCheck,
-  Laptop,
-  MessageSquare,
-  ShieldCheck,
-  BarChart3,
-  Target,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { formInput, formStack, formSubmit } from "@/lib/formStyles";
@@ -178,17 +172,6 @@ const SEARCHABLE_PAGES: SearchablePage[] = [
     icon: ArrowRight,
     keywords: ["contact", "lets talk", "consultation", "call", "book", "meeting", "advisory", "demo"],
   },
-];
-
-const TOPIC_PILLS = [
-  { id: "p1", title: "Advance vacation allowance", titleDe: "Urlaubsanspruch berechnen", icon: CalendarCheck, query: "vacation" },
-  { id: "p2", title: "Reporting work from home", titleDe: "Homeoffice & Zeiterfassung", icon: Laptop, query: "work from home" },
-  { id: "p3", title: "Request absence from Slack", titleDe: "Abwesenheiten via Slack anfragen", icon: MessageSquare, query: "slack" },
-  { id: "p4", title: "Overtime & BAG compliance", titleDe: "Überstunden & BAG-Compliance", icon: ShieldCheck, query: "compliance" },
-  { id: "p5", title: "Timesheets for payroll sync", titleDe: "Stundenzettel für Lohnexport", icon: BarChart3, query: "payroll" },
-  { id: "p6", title: "360° review cycle templates", titleDe: "360°-Feedback Vorlagen", icon: Target, query: "review" },
-  { id: "p7", title: "DATEV LODAS cutover checklist", titleDe: "DATEV LODAS Checkliste", icon: FileText, query: "datev" },
-  { id: "p8", title: "Personio + contract automation", titleDe: "Personio + Vertragsautomatisierung", icon: Cpu, query: "personio" },
 ];
 
 export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
@@ -387,8 +370,8 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                 </button>
               </div>
 
-              {/* Dynamic Content: Filtered Pages OR 48h Custom Guide Request Prompt OR Topic Pills */}
-              {searchQuery.trim() ? (
+              {/* Matching pages + the 48h custom guide prompt, once something is typed */}
+              {searchQuery.trim() && (
                 <div className="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl border border-[#76D8C8]/60 shadow-lg p-2.5 sm:p-3 max-h-[250px] overflow-y-auto space-y-2 z-30 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between px-2 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100">
                     <span>{isDe ? "Passende Inhalte" : "Matching Resources"}</span>
@@ -443,27 +426,6 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                       {isDe ? "In 48h erhalten" : "Get in 48h"}
                     </button>
                   </div>
-                </div>
-              ) : (
-                /* Responsive Filterable Pill Cloud with Professional Vector Icons */
-                <div className="w-full flex flex-wrap items-center justify-center gap-2">
-                  {TOPIC_PILLS.map((pill) => {
-                    const PillIcon = pill.icon;
-                    return (
-                      <button
-                        key={pill.id}
-                        type="button"
-                        onClick={() => {
-                          const topicText = isDe ? pill.titleDe : pill.title;
-                          setSearchQuery(topicText);
-                        }}
-                        className="bg-white/85 hover:bg-white text-gray-800 border border-[#76D8C8]/40 hover:border-[#00D2C4] px-3 py-1.5 rounded-full text-xs font-semibold shadow-2xs transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 group"
-                      >
-                        <PillIcon className="w-3.5 h-3.5 text-[#05434B] group-hover:text-[#00D2C4] transition-colors shrink-0" />
-                        <span>{isDe ? pill.titleDe : pill.title}</span>
-                      </button>
-                    );
-                  })}
                 </div>
               )}
             </div>
