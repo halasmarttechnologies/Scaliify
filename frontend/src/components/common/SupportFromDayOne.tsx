@@ -290,7 +290,7 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
           email: communityEmail,
           company: communityCompany || "Scaliify HR Community",
           source: "home-hr-community-lead",
-          message: "Requested invitation to Scaliify Vibrant HR Community / Slack Circle",
+          message: "Early-access waitlist signup — Scaliify People Leaders Circle (community not yet live)",
         }),
       }).catch(() => null);
     } finally {
@@ -505,7 +505,7 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                     <span>{t("answered")}</span>
                   </div>
                   <span className="text-[10px] font-semibold text-gray-400">
-                    Live People Circle
+                    {isDe ? "Vorschau" : "Preview"}
                   </span>
                 </div>
 
@@ -616,12 +616,12 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                   <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                 </div>
                 <h4 className="text-xl font-bold text-gray-950">
-                  {isDe ? "Einladung verschickt!" : "Invitation on its way!"}
+                  {isDe ? "Sie stehen auf der Liste!" : "You’re on the list!"}
                 </h4>
                 <p className="text-xs sm:text-sm text-gray-600 max-w-xs mx-auto leading-relaxed">
                   {isDe
-                    ? "Wir haben Ihre Einladung zum Scaliify People Leaders Circle vorbereitet. Prüfen Sie in Kürze Ihr Postfach."
-                    : "We've registered your request to join the Scaliify People Leaders Circle. Check your inbox shortly for access details."}
+                    ? "Wir haben Sie für den Scaliify People Leaders Circle vorgemerkt und melden uns per E-Mail, sobald die Community startet."
+                    : "You’re on the list for the Scaliify People Leaders Circle. We’ll email you as soon as the community launches."}
                 </p>
                 <button
                   type="button"
@@ -643,12 +643,14 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
 
                 <div>
                   <h4 className="text-xl font-extrabold text-gray-950">
-                    {isDe ? "Werden Sie Teil unserer HR-Community" : "Join our Vibrant HR Community"}
+                    {isDe
+                      ? "Seien Sie von Anfang an dabei"
+                      : "Be the first to join our HR community"}
                   </h4>
                   <p className="text-xs text-gray-600 mt-1 leading-relaxed">
                     {isDe
-                      ? "Verbinden Sie sich mit People Leadern, tauschen Sie Best Practices aus und nehmen Sie an exklusiven Runden teil."
-                      : "Connect with People & HR executives, benchmark your software stack, and get peer-verified guidance."}
+                      ? "Nach dem Start vernetzen Sie sich mit People Leadern, tauschen Best Practices aus und nehmen an exklusiven Runden teil. Wir melden uns, sobald es losgeht."
+                      : "Once we launch you’ll connect with People & HR executives, benchmark your software stack, and get peer-verified guidance. We’ll email you when it goes live."}
                   </p>
                 </div>
 
@@ -712,8 +714,8 @@ export function SupportFromDayOne({ className = "" }: SupportFromDayOneProps) {
                   <Send className="w-4 h-4" />
                   <span>
                     {communitySubmitting
-                      ? isDe ? "Wird angemeldet..." : "Requesting Invite..."
-                      : isDe ? "Kostenlose Einladung anfordern" : "Request Community Invite"}
+                      ? isDe ? "Wird angemeldet..." : "Joining the list..."
+                      : isDe ? "Frühen Zugang anfragen" : "Request early access"}
                   </span>
                 </button>
               </form>
