@@ -32,7 +32,7 @@ export default async function HrItSelectionPage({
       />
       <ServiceJsonLd
         name="HR IT Selection"
-        description="Independent, vendor-neutral HR software selection service. Benchmarking 20+ platforms to build harmonious, silo-free HR IT architectures."
+        description="Vendor-neutral HR software selection service. Benchmarking 20+ platforms to build harmonious, silo-free HR IT architectures."
         path="/services/hr-it-selection"
       />
       <HrItSelectionClient />
