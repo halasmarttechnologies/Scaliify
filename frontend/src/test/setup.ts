@@ -18,6 +18,9 @@ Object.defineProperty(window, "matchMedia", {
 
 // Mock ResizeObserver
 global.ResizeObserver = class ResizeObserver {
+  constructor(callback?: ResizeObserverCallback) {
+    void callback;
+  }
   observe() {}
   unobserve() {}
   disconnect() {}

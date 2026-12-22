@@ -1,6 +1,9 @@
 import { Request, Response, NextFunction } from "express";
 import { CacheService } from "../services/cacheService.js";
 
+/** Request-derived text for a log line: quoted, newlines escaped, length capped. */
+const logSafe = (value: unknown): string => JSON.stringify(String(value)).slice(0, 200);
+
 /**
  * Route Caching Middleware using Upstash Redis
  * Caches JSON responses for GET endpoints by request URL.
@@ -55,7 +58,7 @@ export function cacheResponse(
         // Only cache successful status codes
         if (res.statusCode >= 200 && res.statusCode < 300) {
           CacheService.set(cacheKey, body, ttlSeconds).catch((err) => {
-            console.warn(`[Cache Middleware] Async set error for key ${cacheKey}:`, err);
+            console.warn("[Cache Middleware] Async set error for key %s:", logSafe(cacheKey), err);
           });
         }
         return originalJson(body);
@@ -63,7 +66,7 @@ export function cacheResponse(
 
       next();
     } catch (err) {
-      console.warn(`[Cache Middleware] Error accessing cache for ${cacheKey}:`, err);
+      console.warn("[Cache Middleware] Error accessing cache for %s:", logSafe(cacheKey), err);
       next();
     }
   };

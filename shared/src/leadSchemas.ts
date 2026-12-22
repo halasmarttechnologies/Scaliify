@@ -208,8 +208,9 @@ export const leadContactSchema = z.object({
     .string()
     .trim()
     .max(3000, "Your message must be under 3000 characters")
-    // Strip any HTML tags that might slip through sanitisation
-    .transform((val) => val.replace(/<[^>]*>/g, "").trim())
+    // Strip HTML tags, then any stray angle brackets, so nested input such as
+    // "<scr<script>ipt>" cannot reassemble into a tag.
+    .transform((val) => val.replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim())
     .optional()
     .or(z.literal("")),
 

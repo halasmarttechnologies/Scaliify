@@ -123,7 +123,7 @@ async function runSecurityAudit() {
       body: JSON.stringify(xssPayload),
     });
 
-    const data = (await res.json()) as any;
+    await res.json();
     assert(
       res.status === 200 || res.status === 422,
       "XSS payload processed with sanitization",

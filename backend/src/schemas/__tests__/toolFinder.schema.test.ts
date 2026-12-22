@@ -161,3 +161,10 @@ describe("leadContactSchema real-world input", () => {
     expect(leadContactSchema.safeParse({ ...validLead(), phone: "call me maybe" }).success).toBe(false);
   });
 });
+
+describe("leadContactSchema comment sanitising", () => {
+  it("cannot be tricked into reassembling a tag from nested input", () => {
+    const parsed = leadContactSchema.parse({ ...validLead(), comments: "Hi <scr<script>ipt>alert(1)</script> there" });
+    expect(parsed.comments).not.toMatch(/[<>]/);
+  });
+});

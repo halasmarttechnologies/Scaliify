@@ -1,5 +1,8 @@
 import { redis, isUpstashConfigured } from "../config/redis.js";
 
+/** Request-derived text for a log line: quoted, newlines escaped, length capped. */
+const logSafe = (value: unknown): string => JSON.stringify(String(value)).slice(0, 200);
+
 // In-Memory Fallback Cache for local development when Redis credentials are not provided
 const localMemoryCache = new Map<string, { value: unknown; expiresAt: number }>();
 
@@ -23,7 +26,7 @@ export class CacheService {
       }
       return entry.value as T;
     } catch (error) {
-      console.warn(`[CacheService] Failed to get key "${key}":`, error);
+      console.warn("[CacheService] Failed to get key %s:", logSafe(key), error);
       return null;
     }
   }
@@ -44,7 +47,7 @@ export class CacheService {
         expiresAt: Date.now() + ttlSeconds * 1000,
       });
     } catch (error) {
-      console.warn(`[CacheService] Failed to set key "${key}":`, error);
+      console.warn("[CacheService] Failed to set key %s:", logSafe(key), error);
     }
   }
 
@@ -59,7 +62,7 @@ export class CacheService {
       }
       localMemoryCache.delete(key);
     } catch (error) {
-      console.warn(`[CacheService] Failed to delete key "${key}":`, error);
+      console.warn("[CacheService] Failed to delete key %s:", logSafe(key), error);
     }
   }
 
