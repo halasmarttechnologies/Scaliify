@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { getSoftwareTool, LOGO_CANVAS, LOGO_CANVAS_SQUARE } from "@/data/softwareTools";
+import { LOGO_CANVAS, LOGO_CANVAS_SQUARE } from "@/data/softwareTools";
+import { getBrand } from "@/data/brands";
 
 interface ToolLogoProps {
-  /** A `softwareTools` id. */
+  /** A brand id from `softwareTools` or `integrationTools`. */
   id: string;
   /**
-   * Shown when the id is not in `softwareTools`, or the tool has no logo yet.
+   * Shown when the id is not a known brand, or the brand has no logo yet.
    * Lets callers outside that list (the partnership cards) still render a name
    * instead of an empty slot.
    */
@@ -21,7 +22,7 @@ interface ToolLogoProps {
  * brand asset has been supplied, so the grid never shows an invented mark.
  */
 export function ToolLogo({ id, name, className = "h-7", sizes = "160px" }: ToolLogoProps) {
-  const tool = getSoftwareTool(id);
+  const tool = getBrand(id);
   const label = tool?.name ?? name;
 
   if (!tool?.logo) {

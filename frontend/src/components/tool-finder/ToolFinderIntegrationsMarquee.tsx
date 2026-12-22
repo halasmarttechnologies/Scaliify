@@ -2,15 +2,15 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { softwareTools } from "@/data/softwareTools";
+import { integrationTools } from "@/data/integrationTools";
 import { LogoMarqueeRow } from "@/components/common/LogoMarqueeRow";
 
 const CHIP =
   "h-12 sm:h-14 px-4 sm:px-5 rounded-xl sm:rounded-2xl bg-white border border-gray-200/80 shadow-xs";
 
-/** Two opposing rows of real brand logos under the Tool Finder. */
+/** Integrations (top row) and the HR software we work with (bottom row), as real brand logos. */
 export async function ToolFinderIntegrationsMarquee() {
   const t = await getTranslations("toolFinder.integrations");
-  const half = Math.ceil(softwareTools.length / 2);
 
   return (
     <section className="w-full bg-white py-16 sm:py-20 overflow-hidden flex flex-col items-center justify-center">
@@ -29,9 +29,9 @@ export async function ToolFinderIntegrationsMarquee() {
       </div>
 
       <div className="w-full overflow-hidden flex flex-col gap-3.5 select-none">
-        <LogoMarqueeRow tools={softwareTools.slice(0, half)} chipClassName={CHIP} logoClassName="h-6 sm:h-7" sizes="160px" />
+        <LogoMarqueeRow tools={integrationTools} chipClassName={CHIP} logoClassName="h-6 sm:h-7" sizes="160px" />
         <LogoMarqueeRow
-          tools={softwareTools.slice(half)}
+          tools={softwareTools}
           direction="right"
           chipClassName={CHIP}
           logoClassName="h-6 sm:h-7"
