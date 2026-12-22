@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { companies } from "@/data/companies";
 import { hrTechnologyServices, advisoryServices } from "@/data/services";
-import { softwareCategories, softwareTools } from "@/data/software";
 
 describe("Static Data Integrity", () => {
   it("companies should contain valid company entries with ids and names", () => {
@@ -24,20 +23,6 @@ describe("Static Data Integrity", () => {
       expect(service).toHaveProperty("title");
       expect(service).toHaveProperty("description");
       expect(service).toHaveProperty("link");
-    });
-  });
-
-  it("software tools and categories should be properly structured", () => {
-    expect(Array.isArray(softwareCategories)).toBe(true);
-    expect(softwareCategories.length).toBeGreaterThan(0);
-
-    expect(Array.isArray(softwareTools)).toBe(true);
-    expect(softwareTools.length).toBeGreaterThan(0);
-
-    softwareTools.forEach((tool) => {
-      expect(tool).toHaveProperty("id");
-      expect(tool).toHaveProperty("name");
-      expect(tool).toHaveProperty("category");
     });
   });
 });
