@@ -159,8 +159,10 @@ jobs:
           fi
           echo "No secrets detected"
 
+  # Single gate for Vercel Deployment Checks and branch protection: passes
+  # only when every stage above passed. Vercel matches checks by this name.
   notify:
-    name: Notify pipeline outcome
+    name: Pipeline result
     runs-on: ubuntu-latest
     if: always()
     needs: [build, unit-tests, e2e-tests, security]
