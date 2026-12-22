@@ -1,0 +1,82 @@
+# Continuous integration: every push to main and every pull request must
+# pass lint, type-check, unit tests, the dependency/secret audit and a full
+# production build. The deploy workflow only runs after this one succeeds.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 22
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  quality:
+    name: Lint, type-check & unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type-check (shared, backend, frontend)
+        run: npm run typecheck
+      - name: Unit tests (backend, frontend)
+        run: npm run test:unit
+
+  security:
+    name: Dependency & secret audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # Fails on critical advisories in production dependencies. Lower
+      # severities are reported in the log for review.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=critical
+      - name: Check for committed secrets
+        run: |
+          if grep -rnE '(sk-[A-Za-z0-9]{20,}|re_[A-Za-z0-9]{20,}|postgres(ql)?://[^:@/ ]+:[^@/ ]+@|AKIA[0-9A-Z]{16})' \
+            --include='*.ts' --include='*.tsx' --include='*.js' --include='*.mjs' --include='*.json' --include='*.yml' \
+            --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=dist \
+            --exclude='package-lock.json' --exclude='*.example' .; then
+            echo "::error::Potential secret found in source code"
+            exit 1
+          fi
+          echo "No secrets detected"
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [quality, security]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Build frontend (Next.js)
+        run: npm run build:frontend
+      - name: Build backend (TypeScript)
+        run: npm run build:backend
