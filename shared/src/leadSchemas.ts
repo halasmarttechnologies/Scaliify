@@ -10,6 +10,21 @@ const namePattern = /^[\p{L}\p{M}\s'’.-]+$/u;
 /** Phone: optional leading +, then digits, spaces, dashes, dots, slashes and brackets anywhere, e.g. "+49 (0)30 1234567" */
 const phonePattern = /^\+?[0-9\s().\/-]+$/;
 
+/**
+ * Removes HTML from free text. Repeats until nothing changes, so nested input
+ * such as "<scr<script>ipt>" cannot reassemble into a tag, then drops any
+ * stray angle brackets.
+ */
+function stripTags(value: string): string {
+  let previous: string;
+  let current = value;
+  do {
+    previous = current;
+    current = current.replace(/<[^>]*>/g, "");
+  } while (current !== previous);
+  return current.replace(/[<>]/g, "").trim();
+}
+
 // ─────────────────────────────────────────────────────────────
 // Strict enum sets — MUST exactly match the frontend wizard option IDs
 // in frontend/src/data/toolFinderQuestions.ts
@@ -208,9 +223,7 @@ export const leadContactSchema = z.object({
     .string()
     .trim()
     .max(3000, "Your message must be under 3000 characters")
-    // Strip HTML tags, then any stray angle brackets, so nested input such as
-    // "<scr<script>ipt>" cannot reassemble into a tag.
-    .transform((val) => val.replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim())
+    .transform(stripTags)
     .optional()
     .or(z.literal("")),
 

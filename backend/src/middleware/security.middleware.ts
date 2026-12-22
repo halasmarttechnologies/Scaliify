@@ -69,16 +69,14 @@ function sanitizeObject(obj: any, depth = 0): any {
     return obj.map((item) => sanitizeObject(item, depth + 1));
   }
   if (typeof obj === "object" && obj !== null) {
-    // No prototype: request-supplied keys can never reach Object.prototype.
-    const cleaned: Record<string, any> = Object.create(null);
-    for (const [key, value] of Object.entries(obj)) {
-      // Block prototype pollution attack vectors
-      if (key === "__proto__" || key === "constructor" || key === "prototype") {
-        continue;
-      }
-      cleaned[key] = sanitizeObject(value, depth + 1);
-    }
-    return cleaned;
+    // Built with Object.fromEntries (own data properties only), so request
+    // keys can never write to Object.prototype; known pollution keys are dropped.
+    const blocked = new Set(["__proto__", "constructor", "prototype"]);
+    return Object.fromEntries(
+      Object.entries(obj)
+        .filter(([key]) => !blocked.has(key))
+        .map(([key, value]) => [key, sanitizeObject(value, depth + 1)])
+    );
   }
   return obj;
 }
