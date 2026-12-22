@@ -1,7 +1,11 @@
+import type { CSSProperties } from "react";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
   BarChart3,
   Clock,
   CreditCard,
@@ -12,7 +16,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
-import { DIAGRAM, HR_MODULES, type HrModuleFlow, type HrModuleId } from "@/data/hrModules";
+import { DIAGRAM, HR_MODULES, type HrModule, type HrModuleFlow, type HrModuleId } from "@/data/hrModules";
 
 export const MODULE_ICONS: Record<HrModuleId | "core", LucideIcon> = {
   core: Database,
@@ -25,176 +29,232 @@ export const MODULE_ICONS: Record<HrModuleId | "core", LucideIcon> = {
   learning: GraduationCap,
 };
 
-/** Read as "this module → HR Core", next to the module name. */
-const FLOW_ICONS: Record<HrModuleFlow, LucideIcon> = { in: ArrowRight, out: ArrowLeft, both: ArrowLeftRight };
-
 export interface HrSetupLabels {
   ariaLabel: string;
   core: { title: string; desc: string; kicker: string };
   modules: Record<HrModuleId, string>;
   flows: Record<HrModuleFlow, string>;
+  legend: Record<HrModuleFlow, string>;
 }
+
+/** Into HR Core = teal, out of HR Core = brand dark; a two-way module gets one lane of each. */
+const COLOR = { in: "#0FA597", out: "#05434B" } as const;
 
 type Point = [number, number];
+type Lane = { from: Point; to: Point; color: keyof typeof COLOR };
 
-/** Point where the line from a box's centre towards `target` leaves the box, plus a small gap. */
-function edgePoint(cx: number, cy: number, w: number, h: number, target: Point, gap = 8): Point {
-  const dx = target[0] - cx;
-  const dy = target[1] - cy;
-  const scale = Math.min(dx ? w / 2 / Math.abs(dx) : Infinity, dy ? h / 2 / Math.abs(dy) : Infinity);
-  const len = Math.hypot(dx, dy) || 1;
-  return [cx + dx * scale + (dx / len) * gap, cy + dy * scale + (dy / len) * gap];
+const { width: W, height: H, core, module: card, columnX, rowGap } = DIAGRAM;
+
+/** Card centre for the i-th of n cards in a column. */
+const rowY = (i: number, n: number) => H / 2 + (i - (n - 1) / 2) * rowGap;
+/** Where the i-th of n lanes meets HR Core's edge (spread so lines don't bunch). */
+const coreY = (i: number, n: number) => H / 2 + (i - (n - 1) / 2) * 44;
+
+interface PlacedModule extends HrModule {
+  x: number;
+  y: number;
+  /** Point on the card edge facing HR Core, and the matching point on HR Core. */
+  cardEdge: Point;
+  coreEdge: Point;
 }
 
-/** Offsets a segment sideways, so two-way flows render as two parallel lanes. */
-function offset([a, b]: [Point, Point], by: number): [Point, Point] {
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const nx = (-(b[1] - a[1]) / len) * by;
-  const ny = ((b[0] - a[0]) / len) * by;
+function place(): PlacedModule[] {
+  const columns = { left: HR_MODULES.filter((m) => m.side === "left"), right: HR_MODULES.filter((m) => m.side === "right") };
+  return (["left", "right"] as const).flatMap((side) =>
+    columns[side].map((m, i, list) => {
+      const y = rowY(i, list.length);
+      const yc = coreY(i, list.length);
+      const sign = side === "left" ? 1 : -1;
+      const x = columnX[side];
+      return {
+        ...m,
+        x,
+        y,
+        cardEdge: [x + sign * (card.width / 2 + 6), y] as Point,
+        coreEdge: [core.x - sign * (core.width / 2 + 10), yc] as Point,
+      };
+    })
+  );
+}
+
+function lanes(m: PlacedModule): Lane[] {
+  const shift = (p: Point, dy: number): Point => [p[0], p[1] + dy];
+  if (m.flow === "in") return [{ from: m.cardEdge, to: m.coreEdge, color: "in" }];
+  if (m.flow === "out") return [{ from: m.coreEdge, to: m.cardEdge, color: "out" }];
   return [
-    [a[0] + nx, a[1] + ny],
-    [b[0] + nx, b[1] + ny],
+    { from: shift(m.cardEdge, -8), to: shift(m.coreEdge, -8), color: "in" },
+    { from: shift(m.coreEdge, 8), to: shift(m.cardEdge, 8), color: "out" },
   ];
 }
 
-/** Places a box (centre + size in canvas units) as percentages of the canvas. */
-const box = (cx: number, cy: number, w: number, h: number) => ({
-  left: `${((cx - w / 2) / DIAGRAM.width) * 100}%`,
-  top: `${((cy - h / 2) / DIAGRAM.height) * 100}%`,
-  width: `${(w / DIAGRAM.width) * 100}%`,
-  height: `${(h / DIAGRAM.height) * 100}%`,
+/** Smooth S-curve, the same shape as the original "circuit" connectors. */
+function curve([x1, y1]: Point, [x2, y2]: Point): string {
+  const mx = (x1 + x2) / 2;
+  return `M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+}
+
+/** Places an element by its centre, in % of the canvas, so it scales with the SVG. */
+const centred = (x: number, y: number, w: number): CSSProperties => ({
+  left: `${(x / W) * 100}%`,
+  top: `${(y / H) * 100}%`,
+  width: `${(w / W) * 100}%`,
+  transform: "translate(-50%, -50%)",
 });
 
-const d = ([a, b]: [Point, Point]) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+/** Arrow on a card's flow badge, pointing the way data moves relative to HR Core. */
+function flowIcon(m: HrModule): LucideIcon {
+  if (m.flow === "both") return ArrowLeftRight;
+  const towardsCore = m.side === "left" ? ArrowRight : ArrowLeft;
+  const awayFromCore = m.side === "left" ? ArrowLeft : ArrowRight;
+  return m.flow === "in" ? towardsCore : awayFromCore;
+}
 
-/** Animated lanes for one module; dashes and arrowheads point the way data moves. */
-function FlowLines({ flow, moduleEdge, coreEdge }: { flow: HrModuleFlow; moduleEdge: Point; coreEdge: Point }) {
-  const intoCore: [Point, Point] = [moduleEdge, coreEdge];
-  const outOfCore: [Point, Point] = [coreEdge, moduleEdge];
-  const lanes = flow === "both" ? [offset(intoCore, 4), offset(outOfCore, 4)] : [flow === "in" ? intoCore : outOfCore];
+const MOBILE_FLOW_ICON: Record<HrModuleFlow, LucideIcon> = { in: ArrowUp, out: ArrowDown, both: ArrowUpDown };
 
+const CARD =
+  "rounded-2xl bg-gradient-to-br from-brand-dark to-[#032d32] text-white border border-white/10 shadow-[0_14px_34px_rgba(5,67,75,0.32)] p-3 flex flex-col items-start gap-2 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(5,67,75,0.42)]";
+
+const DOT_GRID: CSSProperties = {
+  backgroundImage: "radial-gradient(circle, rgba(5,67,75,0.10) 1px, transparent 1.2px)",
+  backgroundSize: "20px 20px",
+};
+
+function CoreCard({ labels }: { labels: HrSetupLabels }) {
+  const Icon = MODULE_ICONS.core;
   return (
-    <>
-      {lanes.map((lane, i) => (
-        <g key={i}>
-          <path d={d(lane)} stroke="#05434B" strokeOpacity="0.18" strokeWidth="1.5" fill="none" />
-          <path
-            d={d(lane)}
-            stroke="#05434B"
-            strokeWidth="2"
-            fill="none"
-            className="hr-flow-dash"
-            markerEnd="url(#hr-flow-arrow)"
-          />
-        </g>
-      ))}
-    </>
+    <div className="relative">
+      <div aria-hidden="true" className="absolute -inset-5 rounded-[2rem] bg-[#81D8D0]/40 blur-2xl animate-pulse" />
+      <div className="relative rounded-3xl bg-white border-2 border-brand-teal shadow-[0_24px_60px_rgba(5,67,75,0.25)] p-5 sm:p-6 text-left">
+        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#0FA597]">{labels.core.kicker}</span>
+        <span className="flex items-center gap-3 mt-2 mb-2.5">
+          <span className="w-11 h-11 rounded-2xl bg-brand-dark text-brand-teal flex items-center justify-center shrink-0 shadow-md">
+            <Icon className="w-5.5 h-5.5" aria-hidden="true" />
+          </span>
+          <span className="text-2xl font-extrabold text-gray-950 tracking-tight">{labels.core.title}</span>
+        </span>
+        <span className="block text-xs sm:text-[13px] text-gray-600 leading-relaxed">{labels.core.desc}</span>
+      </div>
+    </div>
+  );
+}
+
+function ModuleCard({ m, labels, icon: FlowIcon }: { m: HrModule; labels: HrSetupLabels; icon: LucideIcon }) {
+  const Icon = MODULE_ICONS[m.id];
+  return (
+    <div className={CARD}>
+      <span className="flex items-center gap-2.5 min-w-0">
+        <span className="w-8 h-8 rounded-xl bg-white/10 ring-1 ring-white/15 text-brand-teal flex items-center justify-center shrink-0">
+          <Icon className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <span className="text-sm font-bold leading-tight">{labels.modules[m.id]}</span>
+      </span>
+      <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#81D8D0] whitespace-nowrap overflow-hidden text-ellipsis">
+        <FlowIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
+        {labels.flows[m.flow]}
+      </span>
+    </div>
+  );
+}
+
+function Legend({ labels }: { labels: HrSetupLabels }) {
+  const sample = (color: string, two?: boolean) => (
+    <svg width="48" height="18" viewBox="0 0 48 18" aria-hidden="true">
+      {two ? (
+        <>
+          <path d="M2 4H40" stroke={COLOR.in} strokeWidth="2" strokeDasharray="5 4" markerEnd="url(#hr-arrow-in)" />
+          <path d="M46 14H8" stroke={COLOR.out} strokeWidth="2" strokeDasharray="5 4" markerEnd="url(#hr-arrow-out)" />
+        </>
+      ) : (
+        <path d="M2 9H40" stroke={color} strokeWidth="2" strokeDasharray="5 4" markerEnd={`url(#hr-arrow-${color === COLOR.in ? "in" : "out"})`} />
+      )}
+    </svg>
+  );
+  return (
+    <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-xs font-semibold text-gray-700">
+      <li className="flex items-center gap-2">{sample(COLOR.in)}{labels.legend.in}</li>
+      <li className="flex items-center gap-2">{sample(COLOR.out)}{labels.legend.out}</li>
+      <li className="flex items-center gap-2">{sample("", true)}{labels.legend.both}</li>
+    </ul>
   );
 }
 
 /**
- * Desktop: HR Core in the centre with every module around it on a 960×600
- * canvas that scales to the available width; cards are placed in % of it.
- * Mobile: HR Core first, then a list of modules with their flow direction.
+ * Recommended HR IT setup. Desktop: HR Core in the centre, modules in two
+ * columns either side, joined by animated S-curve flow lines — dashes and a
+ * glowing dot travel the way data moves; two-way modules get two lanes.
+ * The SVG and the %-placed cards share one aspect ratio, so they scale
+ * together. Mobile: HR Core on top, modules down a dashed spine.
+ * Motion stops for visitors who prefer reduced motion (globals.css).
  */
 export function HrSetupDiagram({ labels }: { labels: HrSetupLabels }) {
-  const { core, module } = DIAGRAM;
-  const CoreIcon = MODULE_ICONS.core;
+  const placed = place();
 
   return (
     <figure aria-label={labels.ariaLabel} className="w-full">
-      {/* Desktop hub-and-spoke */}
       <div
-        className="hidden lg:block relative mx-auto w-full rounded-[2rem] bg-white/70 backdrop-blur-sm border border-white shadow-[0_30px_80px_rgba(5,67,75,0.18)]"
-        style={{ maxWidth: DIAGRAM.width, aspectRatio: `${DIAGRAM.width} / ${DIAGRAM.height}` }}
+        className="hidden lg:block mx-auto w-full max-w-[1040px] rounded-[2rem] bg-white/75 backdrop-blur-sm border border-white shadow-[0_30px_80px_rgba(5,67,75,0.18)] px-5 pt-5 pb-6"
+        style={DOT_GRID}
       >
-        {/* Container and viewBox share one aspect ratio, so the SVG scales
-            uniformly and stays aligned with the %-positioned cards. */}
-        <svg
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          viewBox={`0 0 ${DIAGRAM.width} ${DIAGRAM.height}`}
-          aria-hidden="true"
-        >
-          <defs>
-            <marker id="hr-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0 0 L10 5 L0 10 z" fill="#05434B" />
-            </marker>
-          </defs>
-          {HR_MODULES.map((m) => {
-            const target: Point = [m.position.x, m.position.y];
-            const coreEdge = edgePoint(core.x, core.y, core.width, core.height, target);
-            const moduleEdge = edgePoint(m.position.x, m.position.y, module.width, module.height, [core.x, core.y]);
-            return <FlowLines key={m.id} flow={m.flow} moduleEdge={moduleEdge} coreEdge={coreEdge} />;
-          })}
-        </svg>
+        <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
+          <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            <defs>
+              {(["in", "out"] as const).map((k) => (
+                <marker key={k} id={`hr-arrow-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0L10 5L0 10z" fill={COLOR[k]} />
+                </marker>
+              ))}
+              <filter id="hr-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-        <div
-          className="absolute rounded-3xl bg-white border-2 border-brand-teal shadow-[0_20px_50px_rgba(5,67,75,0.25)] p-5 flex flex-col justify-center text-left"
-          style={box(core.x, core.y, core.width, core.height)}
-        >
-          <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#4FB8AA] mb-1.5">{labels.core.kicker}</span>
-          <span className="flex items-center gap-2.5 mb-2">
-            <span className="w-9 h-9 rounded-xl bg-brand-dark text-brand-teal flex items-center justify-center shrink-0">
-              <CoreIcon className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <span className="text-xl font-extrabold text-gray-950 tracking-tight">{labels.core.title}</span>
-          </span>
-          <span className="text-xs text-gray-600 leading-relaxed">{labels.core.desc}</span>
+            {placed.flatMap((m, i) =>
+              lanes(m).map((lane, j) => {
+                const d = curve(lane.from, lane.to);
+                const color = COLOR[lane.color];
+                return (
+                  <g key={`${m.id}-${j}`}>
+                    <path d={d} fill="none" stroke={color} strokeOpacity="0.14" strokeWidth="5" strokeLinecap="round" />
+                    <path d={d} fill="none" stroke={color} strokeWidth="2" className="hr-flow-dash" markerEnd={`url(#hr-arrow-${lane.color})`} />
+                    <circle r="4.5" fill={color} filter="url(#hr-glow)" className="hr-flow-dot">
+                      <animateMotion dur="2.6s" repeatCount="indefinite" begin={`-${(i * 0.35 + j * 1.3).toFixed(2)}s`} path={d} />
+                    </circle>
+                  </g>
+                );
+              })
+            )}
+          </svg>
+
+          <div className="absolute" style={centred(core.x, core.y, core.width)}>
+            <CoreCard labels={labels} />
+          </div>
+
+          {placed.map((m) => (
+            <div key={m.id} className="absolute" style={centred(m.x, m.y, card.width)}>
+              <ModuleCard m={m} labels={labels} icon={flowIcon(m)} />
+            </div>
+          ))}
         </div>
 
-        {HR_MODULES.map((m) => {
-          const Icon = MODULE_ICONS[m.id];
-          const FlowIcon = FLOW_ICONS[m.flow];
-          return (
-            <div
-              key={m.id}
-              className="absolute rounded-2xl bg-brand-dark text-white border border-white/20 shadow-lg px-4 flex items-center gap-3"
-              style={box(m.position.x, m.position.y, module.width, module.height)}
-            >
-              <span className="w-8 h-8 rounded-lg bg-white/10 text-brand-teal flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-bold leading-tight">{labels.modules[m.id]}</span>
-                <span className="mt-0.5 flex items-center gap-1 text-[11px] text-gray-300 font-medium">
-                  <FlowIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  {labels.flows[m.flow]}
-                </span>
-              </span>
-            </div>
-          );
-        })}
+        <div className="mt-2">
+          <Legend labels={labels} />
+        </div>
       </div>
 
-      {/* Mobile / tablet list */}
-      <div className="lg:hidden flex flex-col items-stretch gap-3 max-w-xl mx-auto">
-        <div className="rounded-3xl bg-white border-2 border-brand-teal shadow-lg p-5">
-          <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#4FB8AA]">{labels.core.kicker}</span>
-          <span className="flex items-center gap-2.5 mt-1.5 mb-1.5">
-            <span className="w-9 h-9 rounded-xl bg-brand-dark text-brand-teal flex items-center justify-center shrink-0">
-              <CoreIcon className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <span className="text-lg font-extrabold text-gray-950">{labels.core.title}</span>
-          </span>
-          <p className="text-xs text-gray-600 leading-relaxed">{labels.core.desc}</p>
-        </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {HR_MODULES.map((m) => {
-            const Icon = MODULE_ICONS[m.id];
-            const FlowIcon = FLOW_ICONS[m.flow];
-            return (
-              <li key={m.id} className="rounded-2xl bg-brand-dark text-white border border-white/20 px-4 py-3 flex items-center gap-3">
-                <Icon className="w-4 h-4 text-brand-teal shrink-0" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold">{labels.modules[m.id]}</span>
-                  <span className="flex items-center gap-1 text-[11px] text-gray-300">
-                    <FlowIcon className="w-3 h-3" aria-hidden="true" />
-                    {labels.flows[m.flow]}
-                  </span>
-                </span>
-              </li>
-            );
-          })}
+      {/* Mobile / tablet: HR Core, then the modules down a dashed spine */}
+      <div className="lg:hidden max-w-xl mx-auto">
+        <CoreCard labels={labels} />
+        <ul className="relative mt-6 ml-5 pl-7 border-l-2 border-dashed border-brand-dark/30 space-y-3">
+          {HR_MODULES.map((m) => (
+            <li key={m.id} className="relative">
+              <span aria-hidden="true" className="absolute -left-[37px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-brand-teal ring-4 ring-white shadow" />
+              <ModuleCard m={m} labels={labels} icon={MOBILE_FLOW_ICON[m.flow]} />
+            </li>
+          ))}
         </ul>
       </div>
     </figure>

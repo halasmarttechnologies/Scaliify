@@ -1263,6 +1263,11 @@
           "title": "Learning & Development",
           "desc": "Training catalogues, learning paths and certifications linked to roles and reviews."
         }
+      },
+      "legend": {
+        "in": "Data flows into HR Core",
+        "out": "Data flows out of HR Core",
+        "both": "Two-way sync"
       }
     }
   },

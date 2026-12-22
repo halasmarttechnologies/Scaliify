@@ -1,6 +1,6 @@
 /**
  * The recommended HR IT setup shown on the Tool Finder page: HR Core in the
- * middle, every other module connected to it.
+ * middle, every other module connected to it by a flow line.
  *
  * `flow` is the direction data moves between a module and HR Core:
  *   "in"   module → HR Core   (e.g. a hired candidate becomes an employee)
@@ -25,24 +25,29 @@ export type HrModuleId =
 export interface HrModule {
   id: HrModuleId;
   flow: HrModuleFlow;
-  /** Card centre on the 960×600 desktop diagram canvas. */
-  position: { x: number; y: number };
+  /** Which column of the desktop diagram the module sits in. */
+  side: "left" | "right";
 }
 
-/** Clockwise from the top, around an ellipse centred on HR Core. */
+/** Top to bottom within each column. */
 export const HR_MODULES: HrModule[] = [
-  { id: "recruiting", flow: "in", position: { x: 480, y: 80 } },
-  { id: "performance", flow: "both", position: { x: 764, y: 165 } },
-  { id: "time", flow: "both", position: { x: 829, y: 353 } },
-  { id: "payroll", flow: "both", position: { x: 626, y: 506 } },
-  { id: "workforce", flow: "both", position: { x: 334, y: 506 } },
-  { id: "analytics", flow: "out", position: { x: 131, y: 353 } },
-  { id: "learning", flow: "both", position: { x: 196, y: 165 } },
+  { id: "recruiting", flow: "in", side: "left" },
+  { id: "performance", flow: "both", side: "left" },
+  { id: "time", flow: "both", side: "left" },
+  { id: "payroll", flow: "both", side: "left" },
+  { id: "workforce", flow: "both", side: "right" },
+  { id: "analytics", flow: "out", side: "right" },
+  { id: "learning", flow: "both", side: "right" },
 ];
 
+/** Desktop canvas (SVG units). Cards are placed in % of it, so lines and cards scale together. */
 export const DIAGRAM = {
-  width: 960,
-  height: 600,
-  core: { x: 480, y: 300, width: 290, height: 176 },
-  module: { width: 206, height: 76 },
+  width: 1000,
+  height: 560,
+  core: { x: 500, y: 280, width: 290 },
+  module: { width: 204 },
+  /** Card centres of the two columns; the wide gaps leave room for long, sweeping flow lines. */
+  columnX: { left: 112, right: 888 },
+  /** Vertical gap between card centres in a column. */
+  rowGap: 132,
 } as const;

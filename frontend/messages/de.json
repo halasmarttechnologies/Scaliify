@@ -1228,7 +1228,7 @@
       "flows": {
         "in": "Liefert an HR Core",
         "out": "Liest aus HR Core",
-        "both": "Synchronisiert mit HR Core"
+        "both": "Sync mit HR Core"
       },
       "modules": {
         "core": {
@@ -1263,6 +1263,11 @@
           "title": "Lernen & Entwicklung",
           "desc": "Schulungskataloge, Lernpfade und Zertifizierungen, verknüpft mit Rollen und Reviews."
         }
+      },
+      "legend": {
+        "in": "Daten fließen in HR Core",
+        "out": "Daten fließen aus HR Core",
+        "both": "Synchronisation in beide Richtungen"
       }
     }
   },

@@ -334,4 +334,7 @@ body {
   .hr-flow-dash {
     animation: none;
   }
+  .hr-flow-dot {
+    display: none;
+  }
 }

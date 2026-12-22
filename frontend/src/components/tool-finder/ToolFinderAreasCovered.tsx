@@ -19,6 +19,7 @@ export async function ToolFinderAreasCovered() {
     core: { title: t("modules.core.title"), desc: t("modules.core.desc"), kicker: t("coreKicker") },
     modules: Object.fromEntries(MODULE_IDS.map((id) => [id, t(`modules.${id}.title`)])) as Record<HrModuleId, string>,
     flows: Object.fromEntries(FLOWS.map((f) => [f, t(`flows.${f}`)])) as Record<HrModuleFlow, string>,
+    legend: Object.fromEntries(FLOWS.map((f) => [f, t(`legend.${f}`)])) as Record<HrModuleFlow, string>,
   };
 
   const cards: (HrModuleId | "core")[] = ["core", ...MODULE_IDS];
