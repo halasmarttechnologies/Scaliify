@@ -55,7 +55,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - run: npm install --global vercel@latest
@@ -99,7 +99,7 @@ jobs:
         with:
           # Deploy exactly the commit CI verified (or the ref chosen by hand).
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - run: npm install --global vercel@latest
