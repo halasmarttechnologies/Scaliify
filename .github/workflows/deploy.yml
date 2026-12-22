@@ -1,52 +1,124 @@
-# Production deployment, gated on CI.
+# Stages 7–8 of the pipeline (see docs/CI-CD.md).
 #
-# Runs only after the CI workflow has passed on a push to main. Disabled
-# until it is switched on: set the repository variable DEPLOY_VIA_ACTIONS to
-# "true" and add the VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID
-# secrets (see docs/CI-CD.md). Until then Vercel's own Git integration keeps
-# deploying as before, so nothing changes for production.
-name: Deploy to production
+#   7 Deliver build to environment   pull requests → a Vercel preview URL,
+#                                    posted on the pull request
+#   8 Deploy where necessary         main → production, only after CI passed,
+#                                    optionally after a reviewer approves the
+#                                    "Production" environment; then smoke test
+#                                    + notification
+#
+# Switched off until the repository variable DEPLOY_VIA_ACTIONS is "true" and
+# the VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID secrets exist. Until
+# then Vercel's own Git integration keeps deploying (and smoke-test.yml checks
+# each production deployment), so nothing changes for the live site.
+name: Deploy
 
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit, tag or branch to deploy to production (e.g. to roll back)"
+        required: true
+        default: main
 
 permissions:
   contents: read
 
-concurrency:
-  group: production-deploy
-  cancel-in-progress: false
+env:
+  NODE_VERSION: 22
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 jobs:
-  deploy:
-    name: Deploy to Vercel (production)
+  preview:
+    name: Deliver preview build
+    # Only for pull requests from this repository: workflow_run has access to
+    # secrets, so code from forks is never built here.
     if: >-
+      vars.DEPLOY_VIA_ACTIONS == 'true' &&
+      github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push' &&
-      vars.DEPLOY_VIA_ACTIONS == 'true'
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
     environment:
-      name: production
-      url: https://www.scaliify.com
-    env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      name: Preview
+      url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v4
         with:
-          # Deploy exactly the commit CI verified.
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
       - run: npm install --global vercel@latest
-      - name: Pull production settings
-        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
-      - name: Build
-        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+      - run: vercel pull --yes --environment=preview --token="${{ secrets.VERCEL_TOKEN }}"
+      - run: vercel build --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy preview
+        id: deploy
+        run: echo "url=$(vercel deploy --prebuilt --token="${{ secrets.VERCEL_TOKEN }}")" >> "$GITHUB_OUTPUT"
+      - name: Smoke-test the preview
+        run: bash scripts/ci/smoke-test.sh "${{ steps.deploy.outputs.url }}"
+      - name: Post the preview link on the pull request
+        if: github.event.workflow_run.pull_requests[0].number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment "${{ github.event.workflow_run.pull_requests[0].number }}" --repo "$GITHUB_REPOSITORY" \
+            --body "Preview for \`$(git rev-parse --short HEAD)\` is ready: ${{ steps.deploy.outputs.url }} (smoke test passed)"
+
+  production:
+    name: Deploy to production
+    if: >-
+      vars.DEPLOY_VIA_ACTIONS == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    # Add required reviewers to this environment (Settings → Environments →
+    # Production) to make every production deploy wait for an approval.
+    environment:
+      name: Production
+      url: https://www.scaliify.com
+    env:
+      WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Deploy exactly the commit CI verified (or the ref chosen by hand).
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+      - run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
       - name: Deploy
         run: vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Smoke-test production
+        run: bash scripts/ci/smoke-test.sh https://www.scaliify.com
+      - name: Notify deploy outcome
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            msg="Scaliify deployed to production: $(git rev-parse --short HEAD), smoke test passed."
+          else
+            msg="Scaliify production deploy FAILED for $(git rev-parse --short HEAD). Roll back from the Vercel dashboard (Deployments → Instant Rollback) or rerun this workflow with an earlier ref."
+          fi
+          echo "### Production deploy" >> "$GITHUB_STEP_SUMMARY"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$WEBHOOK" ]; then
+            curl -fsS -X POST -H 'Content-Type: application/json' -d "{\"text\": \"${msg}\"}" "$WEBHOOK" || true
+          fi

@@ -1,6 +1,14 @@
-# Continuous integration: every push to main and every pull request must
-# pass lint, type-check, unit tests, the dependency/secret audit and a full
-# production build. The deploy workflow only runs after this one succeeds.
+# CI: stages 2–6 of the pipeline (see docs/CI-CD.md).
+#
+#   2 Trigger build   every push to main, every pull request, or by hand
+#   3 Build           install, lint, type-check, production build
+#   4 Notify (build)  build result in the job summary
+#   5 Run tests       unit tests, end-to-end tests on the built site, security audit
+#   6 Notify (tests)  results table in the summary, on the pull request and
+#                     (optional) in Slack / Teams / Google Chat
+#
+# Stages 7–8 (deliver + deploy) live in deploy.yml and run only after this
+# workflow passes.
 name: CI
 
 on:
@@ -22,10 +30,10 @@ env:
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
-  quality:
-    name: Lint, type-check & unit tests
+  build:
+    name: Build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,11 +45,98 @@ jobs:
         run: npm run lint
       - name: Type-check (shared, backend, frontend)
         run: npm run typecheck
-      - name: Unit tests (backend, frontend)
-        run: npm run test:unit
+      - name: Build frontend (Next.js)
+        run: npm run build:frontend
+      - name: Build backend (TypeScript)
+        run: npm run build:backend
+      - name: Package the frontend build for the test stage
+        run: tar -czf frontend-build.tgz --exclude=frontend/.next/cache frontend/.next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-build
+          path: frontend-build.tgz
+          retention-days: 3
+      - name: Notify build outcome
+        if: always()
+        run: |
+          {
+            echo "### Build"
+            echo ""
+            if [ "${{ job.status }}" = "success" ]; then
+              echo "**Result: build passed** (lint, type-check, frontend and backend build)."
+              echo ""
+              echo "Build size: $(du -sh frontend/.next --exclude=cache 2>/dev/null | cut -f1)"
+            else
+              echo "**Result: build failed** — open the failed step above for the error."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Backend unit tests
+        run: npm test --prefix backend -- --reporter=default --reporter=junit --outputFile.junit=reports/unit-junit.xml
+      - name: Frontend unit tests
+        if: success() || failure()
+        run: npm test --prefix frontend -- --reporter=default --reporter=junit --outputFile.junit=reports/unit-junit.xml
+      - name: Notify test outcome
+        if: always()
+        run: node scripts/ci/test-summary.mjs "Unit tests" backend/reports/unit-junit.xml frontend/reports/unit-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-reports
+          path: |
+            backend/reports/
+            frontend/reports/
+          retention-days: 14
+
+  e2e-tests:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-build
+      - name: Unpack the build from the build stage
+        run: tar -xzf frontend-build.tgz
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright against the production build
+        working-directory: frontend
+        run: npx playwright test
+      - name: Notify test outcome
+        if: always()
+        run: node scripts/ci/test-summary.mjs "End-to-end tests (desktop + mobile Chrome)" frontend/reports/e2e-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 14
 
   security:
-    name: Dependency & secret audit
+    name: Security audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -49,8 +144,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-      # Fails on critical advisories in production dependencies. Lower
-      # severities are reported in the log for review.
+      # Fails on critical advisories in production dependencies; lower
+      # severities are listed in the log for review.
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=critical
       - name: Check for committed secrets
@@ -64,19 +159,66 @@ jobs:
           fi
           echo "No secrets detected"
 
-  build:
-    name: Production build
+  notify:
+    name: Notify pipeline outcome
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    needs: [quality, security]
+    if: always()
+    needs: [build, unit-tests, e2e-tests, security]
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      # Optional: a Slack, Microsoft Teams or Google Chat incoming-webhook URL.
+      WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-      - run: npm ci
-      - name: Build frontend (Next.js)
-        run: npm run build:frontend
-      - name: Build backend (TypeScript)
-        run: npm run build:backend
+      - name: Summarise
+        id: summary
+        run: |
+          icon() { case "$1" in success) echo "✅ passed";; skipped) echo "⏭️ skipped";; cancelled) echo "⏹️ cancelled";; *) echo "❌ failed";; esac; }
+          body=$(cat <<EOF
+          ## Pipeline result for \`${GITHUB_SHA::7}\`
+
+          | Stage | Result |
+          | --- | --- |
+          | Build (lint, type-check, build) | $(icon "${{ needs.build.result }}") |
+          | Unit tests | $(icon "${{ needs.unit-tests.result }}") |
+          | End-to-end tests | $(icon "${{ needs.e2e-tests.result }}") |
+          | Security audit | $(icon "${{ needs.security.result }}") |
+
+          [Open the run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
+          EOF
+          )
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "body<<BODY_EOF"
+            echo "$body"
+            echo "BODY_EOF"
+          } >> "$GITHUB_OUTPUT"
+          ok=true
+          for r in "${{ needs.build.result }}" "${{ needs.unit-tests.result }}" "${{ needs.e2e-tests.result }}" "${{ needs.security.result }}"; do
+            [ "$r" = "success" ] || ok=false
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true # read-only token on pull requests from forks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ steps.summary.outputs.body }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --edit-last --body "$BODY" \
+            || gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+
+      # Set the repository secret CI_NOTIFY_WEBHOOK to get a chat message for
+      # every run on main and for every failure.
+      - name: Send chat notification
+        if: env.WEBHOOK != '' && (github.ref == 'refs/heads/main' || steps.summary.outputs.ok != 'true')
+        run: |
+          status=$([ "${{ steps.summary.outputs.ok }}" = "true" ] && echo "passed" || echo "FAILED")
+          text="Scaliify CI ${status}: ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7} — ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl -fsS -X POST -H 'Content-Type: application/json' -d "{\"text\": \"${text}\"}" "$WEBHOOK"
+
+      - name: Fail if any stage failed
+        if: steps.summary.outputs.ok != 'true'
+        run: exit 1

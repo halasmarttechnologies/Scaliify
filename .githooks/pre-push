@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stage 1 of the pipeline (commit change): run the checks CI runs, before
+# anything leaves this machine. A failing check stops the push.
+# Skip once in an emergency with: git push --no-verify
+set -e
+echo "pre-push: lint, type-check and unit tests (same as CI)..."
+npm run lint --silent
+npm run typecheck --silent
+npm run test:unit --silent
+echo "pre-push: all checks passed."

@@ -22,3 +22,9 @@ node_modules/
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
+
+# Test reports (unit + Playwright)
+/reports/
+/test-results/
+/playwright-report/
+/blob-report/

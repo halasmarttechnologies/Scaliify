@@ -1,6 +1,7 @@
-# Post-deploy smoke test: after every successful production deployment
-# (from Vercel's Git integration or the deploy workflow), check that the key
-# pages, SEO files and form endpoints of the live site respond correctly.
+# Post-deploy check for deployments made by Vercel's Git integration: after
+# every successful production deployment, scripts/ci/smoke-test.sh checks the
+# key pages, SEO files and form endpoints of the live site. (Deployments made
+# by deploy.yml run the same script themselves.) Can also be run by hand.
 name: Production smoke test
 
 on:
@@ -20,28 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BASE_URL: https://www.scaliify.com
+      WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}
     steps:
-      - name: Pages and SEO files return 200
+      - uses: actions/checkout@v4
+      - name: Smoke-test production
+        run: bash scripts/ci/smoke-test.sh https://www.scaliify.com
+      - name: Notify on failure
+        if: failure() && env.WEBHOOK != ''
         run: |
-          set -euo pipefail
-          for path in /en /de /en/tool-finder /de/tool-finder /en/contact /en/lets-talk /en/partnerships /en/privacy /sitemap.xml /robots.txt; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "$BASE_URL$path")
-            echo "$code $path"
-            [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
-          done
-      - name: Form endpoints validate input (no email is sent)
-        run: |
-          set -euo pipefail
-          # An empty body must be rejected by validation (422), proving the
-          # route is deployed and guarded without capturing a fake lead.
-          for path in /api/proxy/leads /api/proxy/assess /api/proxy/newsletter; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{}' "$BASE_URL$path")
-            echo "$code $path"
-            case "$code" in 422|429) ;; *) echo "::error::$path returned $code (expected 422)"; exit 1 ;; esac
-          done
-      - name: robots.txt lets crawlers fetch assets
-        run: |
-          if curl -s "$BASE_URL/robots.txt" | grep -q "Disallow: /_next/"; then
-            echo "::error::robots.txt blocks /_next/"; exit 1
-          fi
+          text="Scaliify production smoke test FAILED after a deployment — ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl -fsS -X POST -H 'Content-Type: application/json' -d "{\"text\": \"${text}\"}" "$WEBHOOK"
