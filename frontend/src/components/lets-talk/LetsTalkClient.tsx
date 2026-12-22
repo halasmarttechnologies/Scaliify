@@ -1,18 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { submitLead } from "@/lib/api";
-import { Link } from "@/i18n/navigation";
+import { ConsentFields } from "@/components/forms/ConsentFields";
+import { splitFullName } from "@/lib/names";
+import { takePrefillEmail } from "@/lib/prefill";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import {
   formInput,
   formStack,
   formSubmit,
-  formCheckbox,
-  formCheckboxLabel,
   formError,
 } from "@/lib/formStyles";
 
@@ -88,6 +88,7 @@ export function LetsTalkClient() {
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [consentChecked, setConsentChecked] = useState(false);
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -106,6 +107,16 @@ export function LetsTalkClient() {
       }
     }
   }
+
+  // Email typed into the home page hero (handed over via sessionStorage, not
+  // the URL). Read after mount: the page is prerendered without it.
+  useEffect(() => {
+    const stashed = takePrefillEmail()?.trim();
+    if (!stashed) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only storage
+    setEmail(stashed);
+    if (stashed.includes("@")) setStep(2);
+  }, []);
 
   const handleStep1 = (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,9 +143,7 @@ export function LetsTalkClient() {
     setIsSubmitting(true);
     setSubmitError(null);
 
-    const parts = name.trim().split(/\s+/);
-    const firstName = parts[0] || "";
-    const lastName = parts.length > 1 ? parts.slice(1).join(" ") : firstName;
+    const { firstName, lastName } = splitFullName(name);
 
     const result = await submitLead({
       firstName,
@@ -143,6 +152,8 @@ export function LetsTalkClient() {
       companyName: company,
       source: "lets_talk",
       comments: "[Consultation Request via Let's Talk]",
+      privacyConsent: consentChecked,
+      newsletterOptIn,
     });
 
     setIsSubmitting(false);
@@ -231,19 +242,6 @@ export function LetsTalkClient() {
                     >
                       {t("continue")}
                     </button>
-                    <p className="text-[10px] text-gray-600 text-center leading-relaxed">
-                      {isDe ? (
-                        <>Diese Website wird durch reCAPTCHA geschützt. Es gelten die Google-{" "}
-                          <Link href="/privacy" className="underline font-medium text-black">Datenschutzerklärung</Link> und{" "}
-                          <Link href="/terms" className="underline font-medium text-black">Nutzungsbedingungen</Link>.
-                        </>
-                      ) : (
-                        <>This site is protected by reCAPTCHA and the Google{" "}
-                          <Link href="/privacy" className="underline font-medium text-black">Privacy Policy</Link> and{" "}
-                          <Link href="/terms" className="underline font-medium text-black">Terms of Service</Link> apply.
-                        </>
-                      )}
-                    </p>
                   </form>
                 )}
 
@@ -392,37 +390,13 @@ export function LetsTalkClient() {
                       disabled={isSubmitting}
                       className={formInput}
                     />
-                    {/* Consent Tick Checkbox */}
-                    <div className="flex items-start gap-2.5 pt-1 text-left">
-                      <input
-                        type="checkbox"
-                        id="lets_talk_consent"
-                        name="consent"
-                        required
-                        checked={consentChecked}
-                        onChange={(e) => setConsentChecked(e.target.checked)}
-                        className={formCheckbox}
-                      />
-                      <label htmlFor="lets_talk_consent" className={formCheckboxLabel}>
-                        {isDe ? (
-                          <>
-                            Ich stimme der Kontaktaufnahme und Verarbeitung meiner Angaben gemäß der{" "}
-                            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
-                              Datenschutzerklärung
-                            </Link>{" "}
-                            zu. *
-                          </>
-                        ) : (
-                          <>
-                            I agree to the processing of my details and contact in accordance with the{" "}
-                            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-black hover:text-gray-700">
-                              privacy policy
-                            </Link>
-                            . *
-                          </>
-                        )}
-                      </label>
-                    </div>
+                    <ConsentFields
+                      idPrefix="lets-talk"
+                      privacy={consentChecked}
+                      onPrivacyChange={setConsentChecked}
+                      newsletter={newsletterOptIn}
+                      onNewsletterChange={setNewsletterOptIn}
+                    />
 
                     {submitError && (
                       <p className={formError} role="alert">

@@ -311,7 +311,7 @@ export const TOOL_CATALOG: ToolData[] = [
     badge: "Best for Project Time & Client Billing",
     pricingTier: "starter",
     regions: ["region_dach"],
-    features: ["time_bag_compliant", "time_absence", "time_project_billing", "int_datev", "int_api"],
+    features: ["time_bag_compliant", "time_absence", "time_project_tracking", "int_datev", "int_api"],
     integrations: ["int_datev", "int_api"],
     strengths: ["German project accounting", "Reisekostenabrechnung compliant with German tax laws", "DATEV billing export"],
     limitations: ["Traditional agency UI"],

@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HeroDashboardPreview } from "@/components/home/HeroDashboardPreview";
 import { HeroAuraWaves } from "@/components/ui/HeroAuraWaves";
 import { ROTATING_COMPANIES, COMPANY_ROTATION_INTERVAL_MS } from "@/lib/constants";
+import { stashPrefillEmail } from "@/lib/prefill";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -59,7 +60,8 @@ export function Hero() {
             onSubmit={(e) => {
               e.preventDefault();
               if (email.trim()) {
-                router.push(`/lets-talk?email=${encodeURIComponent(email.trim())}`);
+                stashPrefillEmail(email.trim());
+                router.push("/lets-talk");
               }
             }}
             className="relative z-10 bg-white rounded-[15px] p-1.5 pl-4 sm:pl-5 flex items-center justify-between transition-all"

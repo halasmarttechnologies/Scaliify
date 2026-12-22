@@ -17,6 +17,7 @@ function validLead() {
     email: "Jane.Doe@Example.com",
     companyName: "Scaliify GmbH",
     jobTitle: "Head of HR",
+    privacyConsent: true as const,
   };
 }
 
@@ -108,8 +109,8 @@ describe("leadContactSchema", () => {
     expect(result.success).toBe(true);
   });
 
-  it("rejects comments longer than 1000 characters", () => {
-    const result = leadContactSchema.safeParse({ ...validLead(), comments: "x".repeat(1001) });
+  it("rejects comments longer than 3000 characters", () => {
+    const result = leadContactSchema.safeParse({ ...validLead(), comments: "x".repeat(3001) });
     expect(result.success).toBe(false);
   });
 });
@@ -126,5 +127,37 @@ describe("toolFinderAssessmentSubmissionSchema", () => {
       lead: validLead(),
     });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("leadContactSchema consent", () => {
+  it("rejects a lead without the privacy tick", () => {
+    expect(leadContactSchema.safeParse({ ...validLead(), privacyConsent: undefined }).success).toBe(false);
+    expect(leadContactSchema.safeParse({ ...validLead(), privacyConsent: false }).success).toBe(false);
+  });
+
+  it("keeps the optional newsletter tick separate from the privacy tick", () => {
+    const parsed = leadContactSchema.parse({ ...validLead(), newsletterOptIn: true });
+    expect(parsed.privacyConsent).toBe(true);
+    expect(parsed.newsletterOptIn).toBe(true);
+    expect(leadContactSchema.parse(validLead()).newsletterOptIn).toBeUndefined();
+  });
+});
+
+describe("leadContactSchema real-world input", () => {
+  it.each(["O’Brien", "O'Brien", "Zoë Müller-Lüdenscheidt", "محمد", "Jean-Luc St. Pierre"])("accepts the name %s", (name) => {
+    expect(leadContactSchema.safeParse({ ...validLead(), firstName: name, lastName: name }).success).toBe(true);
+  });
+
+  it.each(["+49 (0)30 1234567", "+1 (555) 123-4567", "030/1234567", "+971 50 123 4567"])("accepts the phone %s", (phone) => {
+    expect(leadContactSchema.safeParse({ ...validLead(), phone }).success).toBe(true);
+  });
+
+  it.each(["<script>", "Robert'); DROP TABLE", "a@b"])("still rejects the name %s", (name) => {
+    expect(leadContactSchema.safeParse({ ...validLead(), firstName: name }).success).toBe(false);
+  });
+
+  it("rejects letters in a phone number", () => {
+    expect(leadContactSchema.safeParse({ ...validLead(), phone: "call me maybe" }).success).toBe(false);
   });
 });

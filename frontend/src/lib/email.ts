@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-function escapeHtml(text?: string | null): string {
+export function escapeHtml(text?: string | null): string {
   if (!text) return "";
   return String(text)
     .replace(/&/g, "&amp;")
@@ -8,6 +8,37 @@ function escapeHtml(text?: string | null): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+/** One line recording what the visitor ticked, for the team's records. */
+export function describeConsent(lead: { privacyConsent?: boolean; newsletterOptIn?: boolean }): string {
+  const privacy = lead.privacyConsent ? "Privacy policy accepted" : "Privacy policy NOT accepted";
+  const newsletter = lead.newsletterOptIn ? "newsletter: yes (send double opt-in)" : "newsletter: no";
+  return `${privacy} · ${newsletter}`;
+}
+
+export interface EmailConfig {
+  apiKey: string;
+  recipients: string[];
+  fromEmail: string;
+}
+
+/** Resend settings shared by every notification email; null when no API key is set. */
+export function getEmailConfig(): EmailConfig | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn("[Email] RESEND_API_KEY is not configured in environment variables.");
+    return null;
+  }
+
+  const recipients = (process.env.NOTIFICATION_EMAIL || "info@scaliify.com")
+    .split(",")
+    .map((e) => e.trim())
+    .filter((e) => e.includes("@"));
+  if (recipients.length === 0) recipients.push("info@scaliify.com");
+
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "Scaliify Notifications <notifications@scaliify.com>";
+  return { apiKey, recipients, fromEmail };
 }
 
 export async function sendLeadNotificationEmail(lead: {
@@ -19,24 +50,12 @@ export async function sendLeadNotificationEmail(lead: {
   phone?: string;
   comments?: string;
   source?: string;
+  privacyConsent?: boolean;
+  newsletterOptIn?: boolean;
 }): Promise<{ success: boolean; id?: string; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.warn("[Email] RESEND_API_KEY is not configured in environment variables.");
-    return { success: false, error: "RESEND_API_KEY missing" };
-  }
-
-  const rawRecipients = process.env.NOTIFICATION_EMAIL || "info@scaliify.com";
-  const recipients = rawRecipients
-    .split(",")
-    .map((e) => e.trim())
-    .filter((e) => e.includes("@"));
-
-  if (recipients.length === 0) {
-    recipients.push("info@scaliify.com");
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL || "Scaliify Notifications <notifications@scaliify.com>";
+  const config = getEmailConfig();
+  if (!config) return { success: false, error: "RESEND_API_KEY missing" };
+  const { apiKey, recipients, fromEmail } = config;
 
   const fullName = `${lead.firstName || ""} ${lead.lastName || ""}`.trim() || "Website Visitor";
   const sourceLabel = lead.source?.replace(/_/g, " ").toUpperCase() || "WEBSITE INQUIRY";
@@ -49,6 +68,7 @@ export async function sendLeadNotificationEmail(lead: {
   const safePhone = escapeHtml(lead.phone || "Not specified");
   const safeComments = lead.comments ? escapeHtml(lead.comments).replace(/\n/g, "<br/>") : "No additional comments provided.";
   const safeSource = escapeHtml(lead.source || "contact_page");
+  const consentLine = describeConsent(lead);
 
   const html = `
 <!DOCTYPE html>
@@ -108,6 +128,10 @@ export async function sendLeadNotificationEmail(lead: {
                   <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${safePhone}</td>
                 </tr>
                 <tr>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #64748b;">Consent</td>
+                  <td style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a;">${escapeHtml(consentLine)}</td>
+                </tr>
+                <tr>
                   <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b;">Inquiry Source</td>
                   <td style="padding: 12px 16px; font-size: 14px; color: #0f172a;">${safeSource}</td>
                 </tr>
@@ -159,6 +183,7 @@ Work Email: ${lead.email || "Not provided"}
 Company: ${lead.companyName || "Not provided"}
 Job Title: ${lead.jobTitle || "Not specified"}
 Phone: ${lead.phone || "Not specified"}
+Consent: ${consentLine}
 
 Message / Requirements:
 ${lead.comments || "No additional comments provided."}

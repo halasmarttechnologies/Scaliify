@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import {
@@ -12,6 +11,7 @@ import {
 import { companies } from "@/data/companies";
 import { SupportFromDayOne } from "@/components/common/SupportFromDayOne";
 import { submitLead } from "@/lib/api";
+import { ConsentFields } from "@/components/forms/ConsentFields";
 import { getCountries } from "@/data/countries";
 
 const employeeRangesEn = [
@@ -69,6 +69,7 @@ export function ContactPageClient() {
     phone: "",
     message: "",
     consentUpdates: false,
+    newsletterOptIn: false,
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -148,6 +149,8 @@ export function ContactPageClient() {
       phone,
       comments,
       source: leadSource,
+      privacyConsent: formData.consentUpdates,
+      newsletterOptIn: formData.newsletterOptIn,
     });
 
     setIsSubmitting(false);
@@ -472,6 +475,7 @@ export function ContactPageClient() {
                       phone: "",
                       message: "",
                       consentUpdates: false,
+                      newsletterOptIn: false,
                     });
                   }}
                   className="text-xs font-bold bg-gray-950 text-white px-6 py-2.5 rounded-full hover:bg-brand-dark transition-colors cursor-pointer"
@@ -856,32 +860,13 @@ export function ContactPageClient() {
                   />
                 </div>
 
-                {/* Consent */}
-                <div className="flex items-start gap-2.5 pt-1">
-                  <input
-                    type="checkbox"
-                    id="consent"
-                    name="consent"
-                    required
-                    checked={formData.consentUpdates}
-                    onChange={(e) => setFormData({ ...formData, consentUpdates: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 rounded border-gray-300 accent-brand-dark cursor-pointer"
-                  />
-                  <label htmlFor="consent" className="text-xs text-gray-600 leading-relaxed cursor-pointer select-none">
-                    {isDe
-                      ? "Ich möchte Insights zu HR-Technologien, Updates und strategische Ressourcen von scaliify erhalten. *"
-                      : "I'd like to receive scaliify's HR tech insights, product updates, and strategic resources. *"}
-                  </label>
-                </div>
-
-                {/* Privacy Link */}
-                <p className="text-xs text-gray-500">
-                  {isDe ? "Details finden Sie in unserer " : "See the "}
-                  <Link href="/privacy" className="underline underline-offset-2 hover:text-gray-900 transition-colors">
-                    {isDe ? "Datenschutzerklärung" : "privacy policy"}
-                  </Link>
-                  {isDe ? "." : " for more details."}
-                </p>
+                <ConsentFields
+                  idPrefix="contact"
+                  privacy={formData.consentUpdates}
+                  onPrivacyChange={(consentUpdates) => setFormData({ ...formData, consentUpdates })}
+                  newsletter={formData.newsletterOptIn}
+                  onNewsletterChange={(newsletterOptIn) => setFormData({ ...formData, newsletterOptIn })}
+                />
 
                 {/* Submit CTA Button */}
                 <button
@@ -932,12 +917,6 @@ export function ContactPageClient() {
                   </p>
                 )}
 
-                {/* reCAPTCHA Notice */}
-                <p className="text-[11px] text-gray-500 text-center leading-relaxed">
-                  {isDe
-                    ? "Diese Website wird durch reCAPTCHA geschützt. Es gelten die Google-Datenschutzerklärung und Nutzungsbedingungen."
-                    : "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply."}
-                </p>
               </form>
             )}
           </div>

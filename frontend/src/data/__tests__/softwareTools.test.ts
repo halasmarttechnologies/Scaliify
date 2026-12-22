@@ -51,7 +51,18 @@ describe("softwareTools", () => {
     expect(symbolOnly).toEqual(["greenhouse"]);
   });
 
-  it("reuses one asset for the two Tellent products", () => {
-    expect(getSoftwareTool("tellent-manage")?.logo).toBe(getSoftwareTool("tellent-grow")?.logo);
+  it("shows each logo file once, so no brand appears twice in the grid", () => {
+    const logos = softwareTools.map((t) => t.logo).filter(Boolean);
+    expect(new Set(logos).size).toBe(logos.length);
+  });
+
+  it("leads with Personio, the main partner", () => {
+    expect(softwareTools[0].id).toBe("personio");
+  });
+
+  it("only links to https vendor sites", () => {
+    for (const tool of softwareTools) {
+      if (tool.websiteUrl) expect(tool.websiteUrl, tool.id).toMatch(/^https:\/\/[^\s]+$/);
+    }
   });
 });

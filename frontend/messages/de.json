@@ -236,23 +236,6 @@
     "bannerText": "Sie brauchen zuverlässige HR-Technologie oder strategische Beratung? Hier sind Sie richtig.",
     "bookACall": "TERMIN VEREINBAREN"
   },
-  "coreFeatures": {
-    "kicker": "Full-Service HR-Beratung",
-    "headingPart1": "Die All-in-One HR-Beratung",
-    "headingPart2": "für jedes Unternehmen",
-    "card1Heading": "HR-Technologie und Digitalisierung",
-    "card1Desc": "Software allein löst keine HR-Probleme. Wir helfen Unternehmen, die richtigen Tools auszuwählen, sie sauber zu implementieren und sicherzustellen, dass sie sich in den bestehenden Tech-Stack integrieren. Da wir herstellerunabhängig bleiben, basieren unsere Empfehlungen rein auf den Bedürfnissen unserer Kunden.",
-    "projectsStat": "100+",
-    "projectsLabel": "HR-Transformationsprojekte umgesetzt",
-    "efficiencyLabel": "HR-Betriebseffizienz",
-    "efficiencyStat": "94 %",
-    "efficiencyStatLabel": "Effizienz & Zufriedenheit",
-    "ratingStat": "4,9/5",
-    "adminBadge": "Durchschnittlich 40 % Reduktion des Verwaltungsaufwands",
-    "testimonialQuote": "Scaliify ist wirklich unser zentraler Ansprechpartner für alle HR-Themen. Von der Digitalisierung unseres HR-Tech-Stacks über Interimsführung bis hin zur strategischen Beratung – sie haben uns Klarheit verschafft und unser Wachstum beschleunigt.",
-    "testimonialAuthor": "Kathryn Murphy",
-    "testimonialTitle": "CEO, Pollinate Ltd."
-  },
   "fastTimeToValue": {
     "kicker": "UNSERE END-TO-END-LÖSUNGEN",
     "headingPart1": "Maßgeschneiderte HR-Lösungen und Expertenberatung,",
@@ -291,7 +274,8 @@
       "recruiting": "Recruiting & ATS",
       "performance": "Performance & Entwicklung",
       "other": "Weitere Systeme"
-    }
+    },
+    "visitPartner": "Website von {name} besuchen (öffnet in neuem Tab)"
   },
   "testimonials": {
     "heading": "Von führenden Teams geschätzt",
@@ -342,13 +326,6 @@
       }
     ]
   },
-  "cta": {
-    "headingPart1": "Bereit, Ihre",
-    "headingPart2": " ",
-    "headingPart3": "HR-Strategie zu transformieren?",
-    "subtitle": "Kontaktieren Sie uns noch heute und erfahren Sie, wie Scaliify Ihre Geschäftsprozesse und Ihren Tech-Stack optimieren kann.",
-    "button": "Jetzt Kontakt aufnehmen"
-  },
   "blogSection": {
     "heading": "Blog",
     "subtitle": "Bleiben Sie informiert und inspiriert mit dem HR-Blog von Scaliify — Ihre Quelle für aktuelle Trends, strategische Einblicke und hilfreiche Ressourcen.",
@@ -358,7 +335,7 @@
   "supportFromDayOne": {
     "kicker": "NAHTLOSE UNTERSTÜTZUNG",
     "heading": "Unterstützung vom ersten Tag an.",
-    "subtitle": "Erhalten Sie Hilfe während der gesamten Implementierung und darüber hinaus. Von Onboarding-Ressourcen und Self-Service-Diagnose-Toolkits bis hin zu Senior-HR-Beratung und einer aktiven Community von People-Führungskräften – Scaliify hilft Ihnen beim schnellen Start und der optimalen Nutzung Ihrer HR-Systemlandschaft.",
+    "subtitle": "Erhalten Sie Hilfe während der gesamten Implementierung und darüber hinaus. Von Onboarding-Ressourcen und individuellen Leitfäden bis hin zu Senior-HR-Beratung und unseren monatlichen HR-Insights – Scaliify hilft Ihnen beim schnellen Start und der optimalen Nutzung Ihrer HR-Systemlandschaft.",
     "bookConsultation": "Beratungsgespräch anfragen",
     "card1Kicker": "HR-LEITFÄDEN AUF ABRUF",
     "card1Heading": "Brauchen Sie einen HR-Leitfaden? Sagen Sie uns, was Sie brauchen – wir liefern in 48 Stunden.",
@@ -367,29 +344,40 @@
     "requestGuideBtn": "Leitfaden anfordern (48h)",
     "browseKnowledgeBase": "Verfügbare Leitfäden ansehen",
     "deliveryBadge": "Schnelle 48h-Lieferung · Von Senior-HR-Experten erstellt",
-    "card2Kicker": "+50 SENIOR-BERATER:INNEN",
-    "card2Heading": "90 % der Nutzer:innen sind mit unserem Support zufrieden – erreichbar per Telefon und E-Mail in Ihrer Sprache während der Geschäftszeiten.",
-    "contactUs": "Kontaktieren Sie uns",
-    "topicOfConcern": "Anliegen",
-    "topicValue": "Reporting & Zeitmanagement",
-    "contactOptions": "Kontaktmöglichkeiten",
-    "requestCallback": "Rückruf anfordern",
-    "callbackTime": "Morgen, 09:30",
-    "sendMessage": "Nachricht senden",
-    "responseTime": "2 Werktage",
-    "scheduleAdvisory": "Beratungsgespräch vereinbaren",
-    "card3Kicker": "EINE GLEICHGESINNTE COMMUNITY — BALD VERFÜGBAR",
-    "card3Heading": "Unsere HR-Community startet bald — seien Sie von Anfang an dabei und gestalten Sie sie mit.",
-    "answered": "Beantwortet",
-    "forumTitle": "Personio + Vertragsmanagement: Best Practice?",
-    "forumUser": "HR Community Lead",
-    "forumQuestion": "Mich interessiert, wie Sie die Vertragserstellung und E-Signaturen mit Personio-Vorlagen handhaben.",
-    "forumReplyUser": "Scaliify Advisory",
-    "verified": "Verifiziert",
-    "forumReply": "Generell empfehlen wir, variable Platzhalter-Schemata und automatisierte Workflows vor dem Rollout einzurichten...",
-    "joinCommunity": "Frühen Zugang sichern",
     "dedicatedTeam": "Dediziertes Implementierungsteam",
-    "prioritySupport": "Prioritäts-Support verfügbar"
+    "prioritySupport": "Prioritäts-Support verfügbar",
+    "newsletterKicker": "MONATLICHE HR-INSIGHTS",
+    "newsletterHeading": "Ein praxisnaher HR-Impuls pro Monat – direkt in Ihr Postfach.",
+    "newsletterSubtext": "Kurze, anbieterneutrale Leitfäden zu HR-Softwareauswahl, Implementierung und People Ops – von unserem Team. Kein Spam, jederzeit abbestellbar.",
+    "newsletterPoint1": "HR-Software-News und was sie für Sie bedeuten",
+    "newsletterPoint2": "Checklisten für Auswahl und Implementierung",
+    "newsletterPoint3": "Erkenntnisse aus echten DACH- & EU-Rollouts",
+    "newsletterFirstName": "Vorname *",
+    "newsletterEmail": "Geschäftliche E-Mail *",
+    "newsletterSubmit": "Abonnieren",
+    "newsletterSubmitting": "Wird angemeldet…",
+    "newsletterSuccessTitle": "Danke für Ihre Anmeldung!",
+    "newsletterSuccessText": "Sie erhalten unsere nächste monatliche Ausgabe per E-Mail.",
+    "formError": "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@scaliify.com.",
+    "searchLabel": "HR-Leitfäden durchsuchen",
+    "clearSearch": "Suche löschen",
+    "matchingResources": "Passende Inhalte",
+    "resultCount": "{count} Treffer",
+    "requestCustomGuide": "Individuellen Leitfaden anfordern",
+    "getIn48h": "In 48h erhalten",
+    "defaultGuideTopic": "Individueller HR-Leitfaden",
+    "guideBadge": "48h-HR-Leitfaden-Service",
+    "guideTitle": "Individuellen Leitfaden anfordern",
+    "guideIntro": "Nennen Sie uns Ihre Kontaktdaten – unsere Senior-HR-Experten erstellen innerhalb von 48 Stunden einen praxiserprobten Leitfaden für Ihr Setup:",
+    "guideName": "Vor- und Nachname *",
+    "guideEmail": "Geschäftliche E-Mail-Adresse *",
+    "guideCompany": "Unternehmen *",
+    "guideSubmit": "Leitfaden in 48h anfordern",
+    "guideSubmitting": "Wird gesendet…",
+    "guideSuccessTitle": "Leitfaden-Anfrage erhalten!",
+    "guideSuccessText": "Unsere Senior-HR-Experten erstellen Ihren maßgeschneiderten Leitfaden für „{topic}“. Sie erhalten ihn innerhalb von 48 Stunden per E-Mail an {email}.",
+    "done": "Fertig",
+    "close": "Schließen"
   },
   "bookingLead": {
     "defaultTitle": "Kostenlose Beratung buchen",
@@ -462,7 +450,6 @@
     "privacyEnd": ".",
     "submitButton": "Anfrage absenden",
     "submitting": "Wird gesendet…",
-    "recaptchaNotice": "Diese Website wird durch reCAPTCHA geschützt. Es gelten die Google-Datenschutzerklärung und Nutzungsbedingungen.",
     "trustedBy": "Diesen Unternehmen vertraut",
     "errorFallback": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "employeeRanges": [
@@ -504,7 +491,6 @@
     "bookMyDemo": "Beratungsgespräch anfragen",
     "submitting": "Wird gesendet…",
     "back": "← Zurück",
-    "recaptchaNotice": "Diese Website wird durch reCAPTCHA geschützt. Es gelten die Google-{privacyLink} und {termsLink}.",
     "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
     "trustedBy": "Vertraut von über 16.000 Unternehmen, darunter",
@@ -1176,7 +1162,7 @@
     },
     "wizardLead": {
       "heading": "Ihre Empfehlungen sind bereit!",
-      "subtitle": "Geben Sie unten Ihre Kontaktdaten ein, um Ihre Scorecard einzusehen und eine Kopie per E-Mail zu erhalten.",
+      "subtitle": "Geben Sie unten Ihre Kontaktdaten ein, um Ihre Scorecard einzusehen.",
       "firstNameLabel": "Vorname",
       "lastNameLabel": "Nachname",
       "emailLabel": "Geschäftliche E-Mail",
@@ -1184,8 +1170,7 @@
       "jobTitleLabel": "Position (optional)",
       "phoneLabel": "Telefon (optional)",
       "submitButton": "Scorecard freischalten",
-      "submitting": "Ergebnisse werden geladen…",
-      "consent": "Mit dem Absenden stimmen Sie unserer Datenschutzerklärung zu. Ihre Daten werden streng vertraulich behandelt."
+      "submitting": "Ergebnisse werden geladen…"
     },
     "wizardResults": {
       "heading": "Ihr personalisierter HR-Tech-Stack",
@@ -1195,7 +1180,90 @@
       "keyStrengths": "Kernstärken",
       "bestFor": "Ideal für",
       "startOver": "Neu starten",
-      "bookConsultation": "Beratungsgespräch buchen"
+      "bookConsultation": "Beratungsgespräch buchen",
+      "whyItFits": "Warum es zu Ihrem Setup passt",
+      "bookDemo": "Demo auf der offiziellen {name}-Website buchen",
+      "advisoryHeading": "Brauchen Sie Unterstützung bei Auswahl, Verhandlung oder Einführung?",
+      "advisoryText": "Die Berater:innen von Scaliify führen RFP-Verhandlungen mit Anbietern, migrieren Daten aus Tabellen und begleiten die Einführung von Anfang bis Ende.",
+      "advisoryCta": "Mit unserem Team sprechen"
+    },
+    "wizard": {
+      "steps": {
+        "scale": "Größe",
+        "region": "Region",
+        "goal": "Ziel",
+        "coreHr": "Core HR",
+        "payroll": "Payroll",
+        "recruiting": "Recruiting",
+        "growth": "Entwicklung",
+        "time": "Zeit",
+        "stack": "Systeme",
+        "scorecard": "Scorecard"
+      },
+      "continue": "Weiter",
+      "calculate": "Empfehlungen berechnen",
+      "back": "Vorherige Frage",
+      "footerNote": "Kostenlos · Anbieterneutral · Ca. 2 Minuten",
+      "errors": {
+        "name": "Bitte geben Sie Ihren Vor- und Nachnamen an.",
+        "email": "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse an.",
+        "company": "Bitte geben Sie Ihr Unternehmen an.",
+        "consent": "Bitte bestätigen Sie die Datenschutzerklärung.",
+        "submitFailed": "Ihre Bewertung konnte gerade nicht gesendet werden. Bitte versuchen Sie es gleich erneut oder schreiben Sie an info@scaliify.com."
+      }
+    },
+    "integrations": {
+      "headingPart1": "Verbinden Sie die Tools, die Sie bereits nutzen",
+      "headingPart2": "mit über 200 Integrationen",
+      "link": "Zum Integrations-Ökosystem"
+    },
+    "areas": {
+      "kicker": "EMPFOHLENES HR-IT-SETUP",
+      "headingLine1": "HR Core. Recruiting.",
+      "headingLine2": "Performance. Zeitmanagement.",
+      "subtitle": "Scaliify vergleicht jede Säule Ihrer People-Tech-Landschaft – mit HR Core im Zentrum – für einen nahtlos integrierten, vollständig compliant europäischen HR-Stack.",
+      "cta": "HR-Stack in 2 Minuten vergleichen",
+      "diagramLabel": "Empfohlenes HR-IT-Setup: HR Core im Zentrum, verbunden mit Recruiting, Performance, Zeitmanagement, Payroll, Personalplanung, Analytics sowie Lernen & Entwicklung.",
+      "coreKicker": "Zentrale Datenquelle",
+      "flows": {
+        "in": "Liefert an HR Core",
+        "out": "Liest aus HR Core",
+        "both": "Synchronisiert mit HR Core"
+      },
+      "modules": {
+        "core": {
+          "title": "HR Core",
+          "desc": "Zentrale digitale Personalakten, automatisiertes On- und Offboarding und rechtssichere E-Signaturen."
+        },
+        "recruiting": {
+          "title": "Recruiting",
+          "desc": "Multiposting per Klick auf über 50 Kanälen, strukturierte Interview-Kits und Talentpools."
+        },
+        "performance": {
+          "title": "Performance",
+          "desc": "Automatisiertes 360°-Feedback, unternehmensweite OKRs, 1:1-Gespräche und Gehaltsbänder."
+        },
+        "time": {
+          "title": "Zeitmanagement",
+          "desc": "BAG-konforme Zeiterfassung, Abwesenheits- und Urlaubsfreigaben sowie Schichtplanung."
+        },
+        "payroll": {
+          "title": "Payroll",
+          "desc": "Nahtlose Übergabe der Bruttolohndaten an Ihre Steuerberatung und globale EOR-Partner."
+        },
+        "workforce": {
+          "title": "Personalplanung",
+          "desc": "Headcount-Pläne, offene Stellen und Organisationsszenarien auf Basis aktueller HR-Core-Daten."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "desc": "People-Dashboards zu Headcount, Fluktuation, Abwesenheiten und Recruiting an einem Ort."
+        },
+        "learning": {
+          "title": "Lernen & Entwicklung",
+          "desc": "Schulungskataloge, Lernpfade und Zertifizierungen, verknüpft mit Rollen und Reviews."
+        }
+      }
     }
   },
   "services": {
@@ -1275,5 +1343,10 @@
     "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "notFoundTitle": "Seite nicht gefunden",
     "tryAgain": "Erneut versuchen"
+  },
+  "consent": {
+    "privacy": "Ich stimme zu, dass meine Angaben gemäß der <link>Datenschutzerklärung</link> verarbeitet werden, damit Scaliify meine Anfrage beantworten kann. *",
+    "newsletter": "Ja, senden Sie mir den monatlichen HR-Insights-Newsletter von Scaliify. Ich kann mich jederzeit abmelden.",
+    "required": "Bitte bestätigen Sie die Datenschutzerklärung."
   }
 }

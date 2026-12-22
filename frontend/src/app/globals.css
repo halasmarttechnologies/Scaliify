@@ -313,3 +313,25 @@ body {
   outline: 2px solid var(--color-brand-teal, #81d8d0);
   outline-offset: 2px;
 }
+
+/* Tool Finder HR setup diagram: dashes travel along each connector in the
+   direction data flows (paths are drawn from source to destination). */
+@keyframes hr-flow-dash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hr-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: hr-flow-dash 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-flow-dash {
+    animation: none;
+  }
+}

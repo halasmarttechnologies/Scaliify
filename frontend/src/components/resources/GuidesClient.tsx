@@ -13,7 +13,18 @@ import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { submitLead } from "@/lib/api";
 import { useLocale } from "next-intl";
-import { formInput, formStack, formRow, formSubmit } from "@/lib/formStyles";
+import { formError, formInput, formStack, formRow, formSubmit } from "@/lib/formStyles";
+import { ConsentFields } from "@/components/forms/ConsentFields";
+import { splitFullName } from "@/lib/names";
+
+const EMPTY_MODAL_FORM = {
+  name: "",
+  email: "",
+  company: "",
+  jobTitle: "",
+  privacyConsent: false,
+  newsletterOptIn: false,
+};
 
 interface GuideItem {
   id: string;
@@ -122,14 +133,10 @@ export function GuidesClient() {
 
   // Modal State
   const [activeGuide, setActiveGuide] = useState<GuideItem | null>(null);
-  const [modalForm, setModalForm] = useState({
-    name: "",
-    email: "",
-    company: "",
-    jobTitle: "",
-  });
+  const [modalForm, setModalForm] = useState(EMPTY_MODAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const filteredGuides = guidesList.filter((guide) => {
     const matchesCategory = selectedCategory === "All" || guide.category === selectedCategory;
@@ -142,12 +149,8 @@ export function GuidesClient() {
   const handleOpenModal = (guide: GuideItem) => {
     setActiveGuide(guide);
     setSubmitted(false);
-    setModalForm({
-      name: "",
-      email: "",
-      company: "",
-      jobTitle: "",
-    });
+    setSubmitError(null);
+    setModalForm(EMPTY_MODAL_FORM);
   };
 
   const handleCloseModal = () => {
@@ -159,12 +162,10 @@ export function GuidesClient() {
     e.preventDefault();
     if (!activeGuide) return;
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    const names = modalForm.name.trim().split(" ");
-    const firstName = names[0] || "Guest";
-    const lastName = names.slice(1).join(" ") || "Lead";
-
-    await submitLead({
+    const { firstName, lastName } = splitFullName(modalForm.name);
+    const result = await submitLead({
       firstName,
       lastName,
       email: modalForm.email,
@@ -172,10 +173,21 @@ export function GuidesClient() {
       jobTitle: modalForm.jobTitle || undefined,
       source: "template_request",
       comments: `[Guide/Checklist Request]: ${activeGuide.title} (${activeGuide.badge})`,
+      privacyConsent: modalForm.privacyConsent,
+      newsletterOptIn: modalForm.newsletterOptIn,
     });
 
     setIsSubmitting(false);
-    setSubmitted(true);
+    if (result.success) {
+      setSubmitted(true);
+    } else {
+      setSubmitError(
+        result.error ||
+          (isDe
+            ? "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+            : "We could not send your request. Please try again.")
+      );
+    }
   };
 
   return (
@@ -459,6 +471,16 @@ export function GuidesClient() {
                       />
                     </div>
                   </div>
+
+                  <ConsentFields
+                    idPrefix="guide-download"
+                    privacy={modalForm.privacyConsent}
+                    onPrivacyChange={(privacyConsent) => setModalForm({ ...modalForm, privacyConsent })}
+                    newsletter={modalForm.newsletterOptIn}
+                    onNewsletterChange={(newsletterOptIn) => setModalForm({ ...modalForm, newsletterOptIn })}
+                  />
+
+                  {submitError && <p className={formError} role="alert">{submitError}</p>}
 
                   <button
                     type="submit"

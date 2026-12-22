@@ -37,6 +37,7 @@ describe("EmailService", () => {
       phone: "+49 151 12345678",
       comments: "Interested in full HRIS selection.",
       source: "contact_page",
+      privacyConsent: true,
     };
 
     const result = await EmailService.sendLeadNotification(testLead);

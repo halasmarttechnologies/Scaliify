@@ -51,11 +51,12 @@ export type GuardSuccess<T> = { ok: true; data: T; ip: string };
  */
 export async function guardJsonRequest<T>(
   req: NextRequest,
-  schema: Validator<T>
+  schema: Validator<T>,
+  options: { limiter?: "default" | "email" } = {}
 ): Promise<GuardSuccess<T> | GuardFailure> {
   const ip = getClientIp(req);
 
-  const { success, reset } = await checkRateLimit(ip);
+  const { success, reset } = await checkRateLimit(ip, options.limiter);
   if (!success) {
     const retryAfter = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
     return {

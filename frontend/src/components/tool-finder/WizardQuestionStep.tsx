@@ -78,6 +78,8 @@ export function WizardQuestionStep({ currentStep, answers, setAnswers, toggleArr
           return (
             <button
               key={opt.id}
+              type="button"
+              aria-pressed={selected}
               onClick={() => {
                 if (activeQuestion.isMultiSelect) {
                   toggleArrayItem(activeQuestion.field, opt.id);

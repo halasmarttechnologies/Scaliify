@@ -144,7 +144,7 @@
   },
   "hero": {
     "headlinePart1": "Everything HR",
-    "headlinePart2": "for every business",
+    "headlinePart2": "For Every Business",
     "subheading": "The single partner companies turn to for everything HR: technology, process, and leadership.",
     "emailPlaceholder": "What's your work email? *",
     "emailAriaLabel": "Work email address",
@@ -236,23 +236,6 @@
     "bannerText": "Need reliable HR technology or strategic advisory? You're in the right place.",
     "bookACall": "BOOK A CALL"
   },
-  "coreFeatures": {
-    "kicker": "Full-Service HR Consultancy",
-    "headingPart1": "The All-in-One HR Consultancy",
-    "headingPart2": "for Every Business",
-    "card1Heading": "HR Technology and Digitalisation",
-    "card1Desc": "Software doesn't fix HR on its own. We help companies pick the right tools, get them implemented properly, and make sure they integrate with the rest of the tech stack. Because we stay vendor-neutral, our recommendations are based on what the client needs.",
-    "projectsStat": "100+",
-    "projectsLabel": "HR Transformation Projects Delivered",
-    "efficiencyLabel": "HR Operations Efficiency",
-    "efficiencyStat": "94%",
-    "efficiencyStatLabel": "Efficiency & Satisfaction",
-    "ratingStat": "4.9/5",
-    "adminBadge": "40% average reduction in administrative workload",
-    "testimonialQuote": "Scaliify is truly our one-stop shop for all things HR. From digitalising our HR tech stack to interim leadership and strategic advisory, they gave us clarity and accelerated our growth.",
-    "testimonialAuthor": "Kathryn Murphy",
-    "testimonialTitle": "CEO, Pollinate Ltd."
-  },
   "fastTimeToValue": {
     "kicker": "OUR END-TO-END SOLUTIONS",
     "headingPart1": "Tailored HR solutions and expert advisory,",
@@ -291,7 +274,8 @@
       "recruiting": "Recruiting & ATS",
       "performance": "Performance & Growth",
       "other": "Other Systems"
-    }
+    },
+    "visitPartner": "Visit the {name} website (opens in a new tab)"
   },
   "testimonials": {
     "heading": "Loved by Teams Like Yours",
@@ -342,13 +326,6 @@
       }
     ]
   },
-  "cta": {
-    "headingPart1": "Ready to Transform",
-    "headingPart2": "Your ",
-    "headingPart3": "HR Strategy?",
-    "subtitle": "Get in touch with us today to see how Scaliify can streamline your business operations and tech stack.",
-    "button": "Contact Us Now"
-  },
   "blogSection": {
     "heading": "Blog",
     "subtitle": "Stay informed and inspired with Scaliify's HR blog — your source for need-to-know trends, strategic insights, and helpful resources.",
@@ -358,7 +335,7 @@
   "supportFromDayOne": {
     "kicker": "SEAMLESS SUPPORT",
     "heading": "Support from day one.",
-    "subtitle": "Get help throughout implementation and beyond. From onboarding resources and self-service diagnostic toolkits to senior HR advisory and a thriving community of People leaders, Scaliify helps you get up and running quickly and make the most of your HR IT landscape.",
+    "subtitle": "Get help throughout implementation and beyond. From onboarding resources and tailored how-to guides to senior HR advisory and our monthly HR insights, Scaliify helps you get up and running quickly and make the most of your HR IT landscape.",
     "bookConsultation": "Request a consultation",
     "card1Kicker": "ON-DEMAND HR GUIDANCE",
     "card1Heading": "Need an HR how-to guide? Tell us what you need — we will deliver within 48 hours.",
@@ -367,29 +344,40 @@
     "requestGuideBtn": "Request Guide (48h)",
     "browseKnowledgeBase": "Browse Available HR Guides",
     "deliveryBadge": "Fast 48h Turnaround · Real HR Specialists",
-    "card2Kicker": "+50 SENIOR ADVISORS",
-    "card2Heading": "90% of users are satisfied with our support, available by phone and email in your language during work hours.",
-    "contactUs": "Contact us",
-    "topicOfConcern": "Topic of concern",
-    "topicValue": "Reporting & Time Management",
-    "contactOptions": "Contact options",
-    "requestCallback": "Request a callback",
-    "callbackTime": "Tomorrow, 09:30",
-    "sendMessage": "Send us a message",
-    "responseTime": "2 business days",
-    "scheduleAdvisory": "Schedule an Advisory Call",
-    "card3Kicker": "A LIKE-MINDED COMMUNITY — LAUNCHING SOON",
-    "card3Heading": "Our HR community is launching soon — be among the first to join and shape it.",
-    "answered": "Answered",
-    "forumTitle": "Personio + Contract Management: Best Practice?",
-    "forumUser": "HR Community Lead",
-    "forumQuestion": "I'm curious how you're handling contract creation & e-signatures with Personio templates?",
-    "forumReplyUser": "Scaliify Advisory",
-    "verified": "Verified",
-    "forumReply": "Generally we recommend setting up variable placeholder schemas and automated workflows prior to rollout...",
-    "joinCommunity": "Get early access",
     "dedicatedTeam": "Dedicated Implementation Team",
-    "prioritySupport": "Priority Support Available"
+    "prioritySupport": "Priority Support Available",
+    "newsletterKicker": "MONTHLY HR INSIGHTS",
+    "newsletterHeading": "One practical HR insight a month, straight to your inbox.",
+    "newsletterSubtext": "Short, vendor-neutral guides on HR software selection, implementation and People Ops, written by our team. No spam, unsubscribe any time.",
+    "newsletterPoint1": "HR software news and what it means for you",
+    "newsletterPoint2": "Selection and implementation checklists",
+    "newsletterPoint3": "Lessons from real DACH & EU rollouts",
+    "newsletterFirstName": "First name *",
+    "newsletterEmail": "Work email *",
+    "newsletterSubmit": "Subscribe",
+    "newsletterSubmitting": "Subscribing…",
+    "newsletterSuccessTitle": "Thanks for subscribing!",
+    "newsletterSuccessText": "You'll receive our next monthly edition by email.",
+    "formError": "We could not submit your request right now. Please try again or email info@scaliify.com.",
+    "searchLabel": "Search HR guides",
+    "clearSearch": "Clear search",
+    "matchingResources": "Matching Resources",
+    "resultCount": "{count, plural, one {# result} other {# results}}",
+    "requestCustomGuide": "Request Custom 48h Guide",
+    "getIn48h": "Get in 48h",
+    "defaultGuideTopic": "Custom HR Playbook",
+    "guideBadge": "48-Hour Tailored HR Guide",
+    "guideTitle": "Request a Tailored How-To Guide",
+    "guideIntro": "Tell us where to send your guide. Our senior HR specialists will build a step-by-step playbook for your setup within 48 hours:",
+    "guideName": "Full Name *",
+    "guideEmail": "Business Email Address *",
+    "guideCompany": "Company Name *",
+    "guideSubmit": "Send Me The Guide (Within 48h)",
+    "guideSubmitting": "Submitting Request…",
+    "guideSuccessTitle": "Guide Request Received!",
+    "guideSuccessText": "Our senior HR specialists are preparing your tailored playbook for “{topic}”. We'll email it to {email} within 48 business hours.",
+    "done": "Done",
+    "close": "Close"
   },
   "bookingLead": {
     "defaultTitle": "Book a free consultation",
@@ -462,7 +450,6 @@
     "privacyEnd": " for more details.",
     "submitButton": "Submit request",
     "submitting": "Submitting…",
-    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.",
     "trustedBy": "Trusted by these companies",
     "errorFallback": "Something went wrong. Please try again.",
     "employeeRanges": [
@@ -504,7 +491,6 @@
     "bookMyDemo": "Request consultation",
     "submitting": "Submitting…",
     "back": "← Back",
-    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google {privacyLink} and {termsLink} apply.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "trustedBy": "Trusted by over 16,000 companies including",
@@ -1176,7 +1162,7 @@
     },
     "wizardLead": {
       "heading": "Your recommendations are ready!",
-      "subtitle": "Enter your details below to reveal your scorecard and receive a copy by email.",
+      "subtitle": "Enter your details below to reveal your scorecard.",
       "firstNameLabel": "First Name",
       "lastNameLabel": "Last Name",
       "emailLabel": "Work Email",
@@ -1184,8 +1170,7 @@
       "jobTitleLabel": "Job Title (Optional)",
       "phoneLabel": "Phone (Optional)",
       "submitButton": "Reveal Your Scorecard",
-      "submitting": "Finalizing Scorecard...",
-      "consent": "By submitting, you agree to our privacy policy. Your data is strictly confidential."
+      "submitting": "Finalizing Scorecard..."
     },
     "wizardResults": {
       "heading": "Your Personalised HR Tech Stack",
@@ -1195,7 +1180,90 @@
       "keyStrengths": "Key Strengths",
       "bestFor": "Best For",
       "startOver": "Start Over",
-      "bookConsultation": "Book a Consultation"
+      "bookConsultation": "Book a Consultation",
+      "whyItFits": "Why it fits your setup",
+      "bookDemo": "Book a demo on the official {name} website",
+      "advisoryHeading": "Need assistance evaluating, negotiating, or rolling out?",
+      "advisoryText": "Scaliify advisors conduct vendor RFP negotiations, manage data migration from spreadsheets, and oversee end-to-end rollouts.",
+      "advisoryCta": "Speak with an Advisor"
+    },
+    "wizard": {
+      "steps": {
+        "scale": "Scale",
+        "region": "Region",
+        "goal": "Goal",
+        "coreHr": "Core HR",
+        "payroll": "Payroll",
+        "recruiting": "Recruiting",
+        "growth": "Growth",
+        "time": "Time",
+        "stack": "Stack",
+        "scorecard": "Scorecard"
+      },
+      "continue": "Continue",
+      "calculate": "Calculate Recommendations",
+      "back": "Previous question",
+      "footerNote": "Free · Vendor-neutral · About 2 minutes",
+      "errors": {
+        "name": "Please provide your first and last name.",
+        "email": "Please provide a valid work email address.",
+        "company": "Please provide your company name.",
+        "consent": "Please tick the box to accept the privacy policy.",
+        "submitFailed": "We could not submit your assessment right now. Please try again in a moment or email info@scaliify.com."
+      }
+    },
+    "integrations": {
+      "headingPart1": "Connect to the tools you already use",
+      "headingPart2": "with 200+ integrations",
+      "link": "Visit Integration Ecosystem"
+    },
+    "areas": {
+      "kicker": "RECOMMENDED HR IT SETUP",
+      "headingLine1": "HR Core. Recruiting.",
+      "headingLine2": "Performance. Time Management.",
+      "subtitle": "Scaliify benchmarks every pillar of your people technology ecosystem, with HR Core at the centre, to build a seamlessly integrated, fully compliant European HR stack.",
+      "cta": "Benchmark your HR stack in 2 minutes",
+      "diagramLabel": "Recommended HR IT setup: HR Core in the centre, connected to Recruiting, Performance, Time Management, Payroll, Workforce Planning, Analytics and Learning & Development.",
+      "coreKicker": "Single source of truth",
+      "flows": {
+        "in": "Feeds HR Core",
+        "out": "Reads from HR Core",
+        "both": "Syncs with HR Core"
+      },
+      "modules": {
+        "core": {
+          "title": "HR Core",
+          "desc": "Centralized employee master files, automated on/offboarding, and compliant e-signatures."
+        },
+        "recruiting": {
+          "title": "Recruiting",
+          "desc": "1-click job multiposting across 50+ channels, structured kits, and talent pools."
+        },
+        "performance": {
+          "title": "Performance",
+          "desc": "Automated 360° feedback, company-wide OKRs, 1:1 check-ins, and compensation bands."
+        },
+        "time": {
+          "title": "Time Management",
+          "desc": "German BAG-compliant clocking, absence & vacation approvals, and shift planning."
+        },
+        "payroll": {
+          "title": "Payroll",
+          "desc": "Seamless gross salary data exports to your Steuerberater and global EOR partners."
+        },
+        "workforce": {
+          "title": "Workforce Planning",
+          "desc": "Headcount plans, open positions and org scenarios built on live HR Core data."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "desc": "People dashboards for headcount, turnover, absence and hiring, in one place."
+        },
+        "learning": {
+          "title": "Learning & Development",
+          "desc": "Training catalogues, learning paths and certifications linked to roles and reviews."
+        }
+      }
     }
   },
   "services": {
@@ -1275,5 +1343,10 @@
     "notFoundBody": "The page you are looking for does not exist, or it has moved.",
     "notFoundTitle": "Page not found",
     "tryAgain": "Try again"
+  },
+  "consent": {
+    "privacy": "I agree that my information will be processed in accordance with the <link>Privacy Policy</link> so Scaliify can respond to my request. *",
+    "newsletter": "Yes, send me Scaliify's monthly HR insights newsletter. I can unsubscribe at any time.",
+    "required": "Please tick the box to accept the privacy policy."
   }
 }

@@ -18,6 +18,10 @@ export interface LeadContact {
   jobTitle: string;
   phone?: string;
   comments?: string;
+  /** Required "I agree" tick; the API rejects anything but true. */
+  privacyConsent?: boolean;
+  /** Optional monthly newsletter tick. */
+  newsletterOptIn?: boolean;
 }
 
 export interface ToolRecommendation {

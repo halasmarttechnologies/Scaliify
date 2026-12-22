@@ -36,7 +36,6 @@ const BlogSection = dynamic(() =>
 // ── SEO ───────────────────────────────────────────────────────────────────────
 import { buildMetadata } from "@/lib/seo";
 import { FAQPageJsonLd } from "@/components/seo/JsonLd";
-import { FAQ_ITEMS } from "@/data/faq";
 
 export async function generateMetadata({
   params,
@@ -60,9 +59,13 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Same source as the visible FAQ, so the structured data always matches the
+  // page (Google requires that) and is in the page's language.
+  const tFaq = await getTranslations({ locale, namespace: "faq" });
+  const faqItems = tFaq.raw("items") as { question: string; answer: string }[];
   return (
     <main className="w-full min-h-screen relative bg-white">
-      <FAQPageJsonLd questions={FAQ_ITEMS} />
+      <FAQPageJsonLd questions={faqItems} />
 
       {/* Above fold — critical, always eagerly loaded */}
       <Hero />

@@ -15,6 +15,8 @@ import {
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { submitLead } from "@/lib/api";
+import { ConsentFields } from "@/components/forms/ConsentFields";
+import { splitFullName } from "@/lib/names";
 
 export interface TemplateTopic {
   id: string;
@@ -281,6 +283,8 @@ export function ResourcesClient() {
     "datev-cutover-checklist",
   ]);
   const [customRequest, setCustomRequest] = useState("");
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -325,9 +329,7 @@ export function ResourcesClient() {
 
     setIsSubmitting(true);
 
-    const nameParts = name.trim().split(" ");
-    const firstName = nameParts[0] || name.trim() || "Lead";
-    const lastName = nameParts.slice(1).join(" ") || firstName || "Lead";
+    const { firstName, lastName } = splitFullName(name);
 
     const requestedTitles = selectedTopics
       .map((id) => TEMPLATE_TOPICS.find((t) => t.id === id))
@@ -350,6 +352,8 @@ export function ResourcesClient() {
         companyName: company.trim(),
         comments,
         source: "template_request",
+        privacyConsent,
+        newsletterOptIn,
       });
 
       if (result.success) {
@@ -601,6 +605,14 @@ export function ResourcesClient() {
                     className={formTextarea}
                   />
                 </div>
+
+                <ConsentFields
+                  idPrefix="resources"
+                  privacy={privacyConsent}
+                  onPrivacyChange={setPrivacyConsent}
+                  newsletter={newsletterOptIn}
+                  onNewsletterChange={setNewsletterOptIn}
+                />
 
                 {submitError && (
                   <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg" role="alert">

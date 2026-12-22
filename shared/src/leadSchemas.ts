@@ -4,11 +4,11 @@ import { z } from "zod";
 // Shared safe-string patterns
 // ─────────────────────────────────────────────────────────────
 
-/** Allows letters (including accented), spaces, hyphens, apostrophes, dots */
-const namePattern = /^[a-zA-Z\s\u00C0-\u024F\u1E00-\u1EFF'.-]+$/;
+/** Letters in any script (incl. Arabic, accents), spaces, hyphens, straight and curly apostrophes, dots */
+const namePattern = /^[\p{L}\p{M}\s'’.-]+$/u;
 
-/** E.164-ish phone: optional +, digits, spaces, dashes, parens, dots */
-const phonePattern = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]*$/;
+/** Phone: optional leading +, then digits, spaces, dashes, dots, slashes and brackets anywhere, e.g. "+49 (0)30 1234567" */
+const phonePattern = /^\+?[0-9\s().\/-]+$/;
 
 // ─────────────────────────────────────────────────────────────
 // Strict enum sets — MUST exactly match the frontend wizard option IDs
@@ -207,13 +207,20 @@ export const leadContactSchema = z.object({
   comments: z
     .string()
     .trim()
-    .max(1000, "Comments must be under 1000 characters")
+    .max(3000, "Your message must be under 3000 characters")
     // Strip any HTML tags that might slip through sanitisation
     .transform((val) => val.replace(/<[^>]*>/g, "").trim())
     .optional()
     .or(z.literal("")),
 
   source: z.string().trim().max(100).optional(),
+
+  // GDPR: every form has a required "I agree" tick; the newsletter tick is
+  // separate and optional (it is never implied by the privacy consent).
+  privacyConsent: z.literal(true, {
+    errorMap: () => ({ message: "Please accept the privacy policy to continue" }),
+  }),
+  newsletterOptIn: z.boolean().optional(),
 });
 
 // ─────────────────────────────────────────────────────────────
@@ -229,9 +236,21 @@ export const toolFinderAssessmentSubmissionSchema = z.object({
 export const directLeadBodySchema = leadContactSchema;
 
 // ─────────────────────────────────────────────────────────────
+// Newsletter signup (monthly HR insights)
+// ─────────────────────────────────────────────────────────────
+
+export const newsletterSignupSchema = z.object({
+  firstName: leadContactSchema.shape.firstName,
+  email: leadContactSchema.shape.email,
+  privacyConsent: leadContactSchema.shape.privacyConsent,
+  source: z.string().trim().max(100).optional(),
+});
+
+// ─────────────────────────────────────────────────────────────
 // Exported TypeScript types
 // ─────────────────────────────────────────────────────────────
 
 export type AssessmentAnswers = z.infer<typeof assessmentAnswersSchema>;
 export type LeadContact = z.infer<typeof leadContactSchema>;
 export type ToolFinderAssessmentSubmission = z.infer<typeof toolFinderAssessmentSubmissionSchema>;
+export type NewsletterSignup = z.infer<typeof newsletterSignupSchema>;

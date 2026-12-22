@@ -125,10 +125,11 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
       }
 
       if (answers.payrollModel === "payroll_datev" || answers.payrollModel === "payroll_tax_advisor") {
-        if (tool.features.includes("payroll_datev") || tool.integrations.includes("int_datev") || tool.features.includes("payroll_local_eu")) {
+        if (tool.features.includes("payroll_datev") || tool.integrations.includes("int_datev")) {
           totalScore += SCORING_WEIGHTS.payroll;
           matchedFeatures.push("Tax advisor & payroll system synchronization");
         } else if (tool.features.includes("payroll_local_eu")) {
+          // Local EU payroll without a native DATEV link: partial credit.
           totalScore += SCORING_WEIGHTS.payroll * PARTIAL_MATCH.payrollPartialDatev;
         }
       } else if (answers.payrollModel === "payroll_global_eor") {
@@ -156,7 +157,10 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
         const atsRatio = atsMatches / answers.recruitingNeeds.length;
         totalScore += SCORING_WEIGHTS.recruiting * atsRatio;
 
-        if (answers.recruitingNeeds.includes("ats_templates_signatures")) {
+        if (
+          answers.recruitingNeeds.includes("ats_templates_signatures") &&
+          (tool.features.includes("ats_templates_signatures") || tool.features.includes("core_signatures"))
+        ) {
           matchedFeatures.push("Standardized contract templates & e-signatures");
         }
         if (answers.recruitingNeeds.includes("ats_multiposting") && tool.features.includes("ats_multiposting")) {
@@ -205,7 +209,7 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
         if ((answers.timeAttendanceNeeds.includes("time_bag_compliant") || answers.timeAttendanceNeeds.includes("time_compliant")) && tool.features.includes("time_bag_compliant")) {
           matchedFeatures.push("Compliant working time & attendance recording");
         }
-        if (answers.timeAttendanceNeeds.includes("time_project_billing") && tool.features.includes("time_project_billing")) {
+        if (answers.timeAttendanceNeeds.includes("time_project_tracking") && tool.features.includes("time_project_tracking")) {
           matchedFeatures.push("Project-based billable hours & client reporting");
         }
       } else {
@@ -231,7 +235,10 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
         if ((answers.integrations.includes("int_slack_teams") || answers.integrations.includes("int_comms")) && tool.integrations.includes("int_slack_teams")) {
           matchedFeatures.push("Slack & Microsoft Teams integration");
         }
-        if (answers.integrations.includes("int_payroll")) {
+        if (
+          answers.integrations.includes("int_payroll") &&
+          (tool.integrations.includes("int_payroll") || tool.integrations.includes("int_datev") || tool.features.includes("payroll_local_eu"))
+        ) {
           matchedFeatures.push("Direct payroll system integration");
         }
       } else {

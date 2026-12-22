@@ -15,6 +15,11 @@ export interface SoftwareTool {
    * be shown alongside it. Those files use a square canvas.
    */
   symbolOnly?: boolean;
+  /**
+   * Vendor website (or partner referral link) the logo links to. UTM
+   * parameters are added where it is rendered. Omit when unknown.
+   */
+  websiteUrl?: string;
 }
 
 /** Canvas every wordmark logo is padded onto at build time. */
@@ -29,28 +34,26 @@ const logo = (file: string) => `${LOGO_DIR}/${file}.webp`;
 
 export const softwareTools: SoftwareTool[] = [
   // ── HRIS & Core HR ─────────────────────────────────────────────────────
-  { id: "deel", name: "Deel", logo: logo("deel") },
-  { id: "factorial", name: "Factorial", logo: logo("factorial") },
-  { id: "flair", name: "Flair", logo: logo("flair") },
-  { id: "leapsome", name: "Leapsome", logo: logo("leapsome") },
+  { id: "personio", name: "Personio", logo: logo("personio"), websiteUrl: "https://www.personio.com" },
+  { id: "deel", name: "Deel", logo: logo("deel"), websiteUrl: "https://www.deel.com" },
+  { id: "factorial", name: "Factorial", logo: logo("factorial"), websiteUrl: "https://factorialhr.com" },
+  { id: "flair", name: "Flair", logo: logo("flair"), websiteUrl: "https://flair.hr" },
+  { id: "leapsome", name: "Leapsome", logo: logo("leapsome"), websiteUrl: "https://www.leapsome.com" },
   { id: "shapes", name: "Shapes", logo: logo("shapes") },
-  { id: "tellent-manage", name: "Tellent HR Manage", logo: logo("tellent") },
-  { id: "rippling", name: "Rippling", logo: logo("rippling") },
-  { id: "bayzat", name: "Bayzat (MENA)", logo: logo("bayzat") },
+  { id: "tellent", name: "Tellent", logo: logo("tellent"), websiteUrl: "https://www.tellent.com" },
+  { id: "rippling", name: "Rippling", logo: logo("rippling"), websiteUrl: "https://www.rippling.com" },
+  { id: "bayzat", name: "Bayzat (MENA)", logo: logo("bayzat"), websiteUrl: "https://www.bayzat.com" },
 
   // ── Recruiting & ATS ───────────────────────────────────────────────────
-  { id: "d-vinci", name: "D.vinci", logo: logo("d-vinci") },
-  { id: "greenhouse", name: "Greenhouse", logo: logo("greenhouse"), symbolOnly: true },
-  { id: "tellent-recruitee", name: "Tellent Recruitee", logo: logo("tellent-recruitee") },
-  { id: "ashby", name: "Ashby", logo: logo("ashby") },
+  { id: "d-vinci", name: "D.vinci", logo: logo("d-vinci"), websiteUrl: "https://www.d-vinci.de" },
+  { id: "greenhouse", name: "Greenhouse", logo: logo("greenhouse"), symbolOnly: true, websiteUrl: "https://www.greenhouse.com" },
+  { id: "tellent-recruitee", name: "Tellent Recruitee", logo: logo("tellent-recruitee"), websiteUrl: "https://recruitee.com" },
+  { id: "ashby", name: "Ashby", logo: logo("ashby"), websiteUrl: "https://www.ashbyhq.com" },
 
-  // ── Performance & Growth ───────────────────────────────────────────────
-  { id: "tellent-grow", name: "Tellent HR Grow", logo: logo("tellent") },
-
-  // ── Other systems ──────────────────────────────────────────────────────
-  { id: "gradar", name: "Gradar", logo: logo("gradar") },
-  { id: "workmotion", name: "Workmotion", logo: logo("workmotion") },
-  { id: "zep", name: "ZEP", logo: logo("zep") },
+  // ── Performance, time & EOR ────────────────────────────────────────────
+  { id: "gradar", name: "Gradar", logo: logo("gradar"), websiteUrl: "https://gradar.com" },
+  { id: "workmotion", name: "Workmotion", logo: logo("workmotion"), websiteUrl: "https://workmotion.com" },
+  { id: "zep", name: "ZEP", logo: logo("zep"), websiteUrl: "https://www.zep.de" },
 ];
 
 const byId = new Map(softwareTools.map((tool) => [tool.id, tool]));

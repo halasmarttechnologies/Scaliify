@@ -24,7 +24,8 @@ export function LanguageSwitcher({ isScrolled = false, variant = "desktop" }: La
   function switchLocale(next: Locale) {
     if (next === locale) return;
     startTransition(() => {
-      router.replace(pathname, { locale: next });
+      // Keep the query string (e.g. /contact?topic=…) when switching language.
+      router.replace(`${pathname}${window.location.search}`, { locale: next });
     });
   }
 

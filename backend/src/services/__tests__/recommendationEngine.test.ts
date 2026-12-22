@@ -174,4 +174,34 @@ describe("RecommendationEngine.calculate", () => {
     expect(tool.matchedFeatures.length).toBeLessThanOrEqual(5);
     expect(new Set(tool.matchedFeatures).size).toBe(tool.matchedFeatures.length);
   });
+
+  it("never claims a feature the tool does not support", () => {
+    const answers = baseAnswers({
+      recruitingNeeds: ["ats_templates_signatures"],
+      integrations: ["int_payroll"],
+    });
+    const bare = makeTool({ id: "bare", features: [], integrations: [] });
+    const [result] = RecommendationEngine.calculate(answers, [bare]).topRecommendations;
+    expect(result.matchedFeatures).not.toContain("Standardized contract templates & e-signatures");
+    expect(result.matchedFeatures).not.toContain("Direct payroll system integration");
+  });
+
+  it("gives full payroll credit for DATEV and only partial credit for local EU payroll", () => {
+    const answers = baseAnswers({ payrollModel: "payroll_datev" });
+    const datev = makeTool({ id: "datev", integrations: ["int_datev"] });
+    const localEu = makeTool({ id: "local", features: ["payroll_local_eu"] });
+    const none = makeTool({ id: "none" });
+    const scores = Object.fromEntries(
+      RecommendationEngine.calculate(answers, [datev, localEu, none]).topRecommendations.map((r) => [r.toolId, r.matchPercentage])
+    );
+    expect(scores.datev).toBeGreaterThan(scores.local);
+    expect(scores.local).toBeGreaterThan(scores.none);
+  });
+
+  it("matches project time tracking using the same id the wizard sends", () => {
+    const answers = baseAnswers({ timeAttendanceNeeds: ["time_project_tracking"] });
+    const zep = makeTool({ id: "zep", features: ["time_project_tracking"] });
+    const [result] = RecommendationEngine.calculate(answers, [zep]).topRecommendations;
+    expect(result.matchedFeatures).toContain("Project-based billable hours & client reporting");
+  });
 });

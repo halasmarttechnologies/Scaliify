@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/", "/private/"],
+        // /_next/ must stay crawlable: it serves the CSS, JS and optimised images.
+        disallow: ["/api/", "/admin/", "/private/"],
       },
     ],
     sitemap: "https://www.scaliify.com/sitemap.xml",

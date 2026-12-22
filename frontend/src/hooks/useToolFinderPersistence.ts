@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslations } from "next-intl";
 import {
   AssessmentAnswers,
   LeadContact,
@@ -44,9 +45,12 @@ export const DEFAULT_LEAD: LeadContact = {
   companyName: "",
   jobTitle: "",
   phone: "",
+  privacyConsent: false,
+  newsletterOptIn: false,
 };
 
 export function useToolFinderPersistence() {
+  const t = useTranslations("toolFinder.wizard.errors");
   const [status, setStatus] = useState<AssessmentStatus>("NOT_STARTED");
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [answers, setAnswers] = useState<AssessmentAnswers>(DEFAULT_ANSWERS);
@@ -256,15 +260,19 @@ export function useToolFinderPersistence() {
 
     // Validation
     if (!lead.firstName.trim() || !lead.lastName.trim()) {
-      setErrorMsg("Please provide your first and last name.");
+      setErrorMsg(t("name"));
       return;
     }
     if (!lead.email.trim() || !lead.email.includes("@")) {
-      setErrorMsg("Please provide a valid work email address.");
+      setErrorMsg(t("email"));
       return;
     }
     if (!lead.companyName.trim()) {
-      setErrorMsg("Please provide your company name.");
+      setErrorMsg(t("company"));
+      return;
+    }
+    if (!lead.privacyConsent) {
+      setErrorMsg(t("consent"));
       return;
     }
 
@@ -289,7 +297,9 @@ export function useToolFinderPersistence() {
         // Clean up temporary in-progress draft
         sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
       } else if (response && response.error) {
-        setErrorMsg(response.error);
+        // Field-specific validation messages come from the API; anything else
+        // (rate limit, outage) gets the localised generic message.
+        setErrorMsg(response.validationError ? response.error : t("submitFailed"));
       } else {
         throw new Error("No recommendation data received");
       }
@@ -301,7 +311,7 @@ export function useToolFinderPersistence() {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
-  }, [answers, lead]);
+  }, [answers, lead, t]);
 
   // 5. Retake / Reset Assessment (Cleans all stored keys and restarts)
   const retakeAssessment = useCallback(() => {

@@ -30,8 +30,11 @@ export function NavDesktopMenu({ isScrolled, activeMenu, setActiveMenu }: NavDes
           onMouseEnter={() => setActiveMenu("services")}
         >
           <button
+            type="button"
+            aria-expanded={activeMenu === "services"}
+            aria-haspopup="true"
             onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
-            className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all duration-200 focus:outline-none ${
+            className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
               activeMenu === "services"
                 ? isScrolled
                   ? "bg-white text-gray-900 font-bold shadow-xs scale-[1.02]"
@@ -102,8 +105,11 @@ export function NavDesktopMenu({ isScrolled, activeMenu, setActiveMenu }: NavDes
           onMouseEnter={() => setActiveMenu("insights")}
         >
           <button
+            type="button"
+            aria-expanded={activeMenu === "insights"}
+            aria-haspopup="true"
             onClick={() => setActiveMenu(activeMenu === "insights" ? null : "insights")}
-            className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all duration-200 focus:outline-none ${
+            className={`flex items-center gap-1 px-3 py-1 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
               activeMenu === "insights"
                 ? isScrolled
                   ? "bg-white text-gray-900 font-bold shadow-xs scale-[1.02]"

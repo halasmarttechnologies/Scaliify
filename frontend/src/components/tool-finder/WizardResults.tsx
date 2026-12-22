@@ -10,6 +10,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ToolRecommendation, isSafeHttpUrl } from "@/lib/api";
+import { withUtm } from "@/lib/utm";
 import type { ToolFinderResponse } from "@/lib/api";
 
 interface WizardResultsProps {
@@ -84,7 +85,7 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
 
             {/* Rationale */}
             <div className="py-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Why it fits your setup</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">{t("wizardResults.whyItFits")}</p>
               <p className="text-xs sm:text-base text-gray-800 leading-relaxed">
                 {tool.whyRecommended}
               </p>
@@ -109,12 +110,13 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-gray-100">
               {isSafeHttpUrl(tool.websiteUrl) && (
                 <a
-                  href={tool.websiteUrl}
+                  href={withUtm(tool.websiteUrl, "tool_finder_results", tool.toolId)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  // No noreferrer: the vendor should see the visit came from Scaliify.
+                  rel="noopener"
                   className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-gray-600 hover:text-black transition-colors py-2"
                 >
-                  <span>Visit {tool.name} Official Website</span>
+                  <span>{t("wizardResults.bookDemo", { name: tool.name })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -135,17 +137,17 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
       <div className="bg-white text-gray-900 rounded-2xl border border-gray-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-sm">
         <div>
           <h4 className="font-bold text-base sm:text-lg text-gray-900 mb-1">
-            Need assistance evaluating, negotiating, or rolling out?
+            {t("wizardResults.advisoryHeading")}
           </h4>
           <p className="text-xs sm:text-sm text-gray-500 max-w-xl">
-            Scaliify advisors conduct vendor RFP negotiations, manage data migration from spreadsheets, and oversee end-to-end rollouts.
+            {t("wizardResults.advisoryText")}
           </p>
         </div>
         <Link
           href="/contact"
           className="shrink-0 bg-brand-teal text-black hover:bg-[#6ec2ba] font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition-colors w-full sm:w-auto text-center shadow-sm"
         >
-          Speak with an Advisor
+          {t("wizardResults.advisoryCta")}
         </Link>
       </div>
     </div>

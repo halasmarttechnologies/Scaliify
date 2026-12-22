@@ -226,7 +226,9 @@ export function Footer() {
 
         {/* 6. Copyright & Legal Policies */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500 text-center md:text-left">
-          <p>{t("allRightsReserved", { year: new Date().getFullYear() })}</p>
+          {/* Pages are prerendered, so the build year can trail the visitor's clock
+              after New Year; the year is allowed to differ during hydration. */}
+          <p suppressHydrationWarning>{t("allRightsReserved", { year: new Date().getFullYear() })}</p>
 
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-gray-300 transition-colors">

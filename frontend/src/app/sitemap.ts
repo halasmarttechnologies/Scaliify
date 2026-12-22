@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localizedUrls("/services/outsourced-hr", { changeFrequency: "monthly", priority: 0.8 }),
     ...localizedUrls("/services/hr-advisory", { changeFrequency: "monthly", priority: 0.8 }),
     ...localizedUrls("/case-studies", { changeFrequency: "weekly", priority: 0.8 }),
+    ...localizedUrls("/partnerships", { changeFrequency: "monthly", priority: 0.7 }),
     ...localizedUrls("/insights/guides", { changeFrequency: "weekly", priority: 0.8 }),
     ...localizedUrls("/insights/resources", { changeFrequency: "weekly", priority: 0.8 }),
     ...localizedUrls("/contact", { changeFrequency: "monthly", priority: 0.6 }),

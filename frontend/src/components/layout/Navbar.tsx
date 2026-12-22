@@ -88,6 +88,7 @@ export function Navbar() {
               toggleMobileMenu();
             }}
             aria-label={t("openMenu")}
+            aria-expanded={mobileMenuOpen}
             className={`lg:hidden p-2 rounded-xl transition-colors cursor-pointer pointer-events-auto z-10 ${
               isScrolled ? "text-white hover:bg-white/10" : "text-gray-900 hover:bg-gray-100"
             }`}

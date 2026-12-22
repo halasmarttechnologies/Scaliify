@@ -4,6 +4,10 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { softwareTools } from "@/data/softwareTools";
 import { ToolLogo } from "@/components/ui/ToolLogo";
+import { withUtm } from "@/lib/utm";
+
+const CARD =
+  "bg-white rounded-xl sm:rounded-2xl h-[58px] sm:h-[68px] px-3 sm:px-4 flex items-center justify-center gap-2 select-none outline-none";
 
 export function SoftwareStack() {
   const t = useTranslations("softwareStack");
@@ -34,26 +38,41 @@ export function SoftwareStack() {
         </div>
 
         {/* Logo grid. Cards share a fixed height and the logo files share a
-            canvas, so every mark is centred on the same baseline. The brand
-            name is not repeated beside a logo that already contains it. */}
-        <ul className="w-full max-w-5xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
-          {softwareTools.map((tool) => (
-            <li
-              key={tool.id}
-              className="bg-white rounded-xl sm:rounded-2xl h-[58px] sm:h-[68px] px-3 sm:px-4 flex items-center justify-center gap-2 select-none"
-            >
-              <ToolLogo
-                id={tool.id}
-                className={tool.symbolOnly ? "h-5 sm:h-6" : "h-6 sm:h-7"}
-                sizes="(max-width: 640px) 120px, 160px"
-              />
-              {tool.symbolOnly && (
-                <span className="font-semibold text-[11px] sm:text-xs text-gray-900 tracking-tight">
-                  {tool.name}
-                </span>
-              )}
-            </li>
-          ))}
+            canvas, so every mark is centred on the same baseline. Each card
+            links to the vendor with Scaliify UTM parameters. */}
+        <ul className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+          {softwareTools.map((tool) => {
+            const content = (
+              <>
+                <ToolLogo
+                  id={tool.id}
+                  className={tool.symbolOnly ? "h-5 sm:h-6" : "h-6 sm:h-7"}
+                  sizes="(max-width: 640px) 120px, 160px"
+                />
+                {tool.symbolOnly && (
+                  <span className="font-semibold text-[11px] sm:text-xs text-gray-900 tracking-tight">{tool.name}</span>
+                )}
+              </>
+            );
+            return (
+              <li key={tool.id}>
+                {tool.websiteUrl ? (
+                  <a
+                    href={withUtm(tool.websiteUrl, "software_grid", tool.id)}
+                    target="_blank"
+                    // No noreferrer: partners should see the visit came from Scaliify.
+                    rel="noopener"
+                    aria-label={t("visitPartner", { name: tool.name })}
+                    className={`${CARD} hover:ring-2 hover:ring-brand-teal hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-teal transition-all`}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={CARD}>{content}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </motion.div>
     </section>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { LeadContact } from "@/lib/api";
 import { useTranslations, useLocale } from "next-intl";
 import { formInput, formStack, formRow } from "@/lib/formStyles";
+import { ConsentFields } from "@/components/forms/ConsentFields";
 
 interface WizardLeadFormProps {
   lead: LeadContact;
@@ -187,6 +188,15 @@ export function WizardLeadForm({ lead, setLead, onSubmit }: WizardLeadFormProps)
             />
           </div>
         </div>
+
+        <ConsentFields
+          idPrefix="tool-finder"
+          tone="dark"
+          privacy={Boolean(lead.privacyConsent)}
+          onPrivacyChange={(privacyConsent) => setLead({ ...lead, privacyConsent })}
+          newsletter={Boolean(lead.newsletterOptIn)}
+          onNewsletterChange={(newsletterOptIn) => setLead({ ...lead, newsletterOptIn })}
+        />
 
         {/* Hidden native submit button so Enter key triggers form submission */}
         <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />

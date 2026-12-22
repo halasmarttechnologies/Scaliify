@@ -14,17 +14,17 @@ import { WizardResults } from "./WizardResults";
 const TOTAL_STEPS = 10;
 
 const STEP_METADATA = [
-  { step: 1, label: "Scale" },
-  { step: 2, label: "Region" },
-  { step: 3, label: "Goal" },
-  { step: 4, label: "Core HR" },
-  { step: 5, label: "Payroll" },
-  { step: 6, label: "Recruiting" },
-  { step: 7, label: "Growth" },
-  { step: 8, label: "Time" },
-  { step: 9, label: "Stack" },
-  { step: 10, label: "Scorecard" },
-];
+  { step: 1, key: "scale" },
+  { step: 2, key: "region" },
+  { step: 3, key: "goal" },
+  { step: 4, key: "coreHr" },
+  { step: 5, key: "payroll" },
+  { step: 6, key: "recruiting" },
+  { step: 7, key: "growth" },
+  { step: 8, key: "time" },
+  { step: 9, key: "stack" },
+  { step: 10, key: "scorecard" },
+] as const;
 
 export function ToolFinderWizard() {
   const t = useTranslations("toolFinder");
@@ -224,7 +224,7 @@ export function ToolFinderWizard() {
                     <span className="absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-white/70 to-transparent rounded-t-full pointer-events-none" />
                   )}
                   <span className="relative z-10 font-bold">{meta.step < 10 ? `0${meta.step}` : meta.step}</span>
-                  <span className="relative z-10">{meta.label}</span>
+                  <span className="relative z-10">{t(`wizard.steps.${meta.key}`)}</span>
                   {isCompleted && <Check className="w-3 h-3 text-brand-teal shrink-0" />}
                 </button>
               );
@@ -252,11 +252,11 @@ export function ToolFinderWizard() {
           <div className="pt-8 mt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="w-full sm:w-auto flex items-center justify-center sm:justify-start">
               {errorMsg ? (
-                <span className="text-red-400 text-xs font-bold bg-red-900/40 px-3 py-1.5 rounded-lg border border-red-500/40">
+                <span role="alert" className="text-red-400 text-xs font-bold bg-red-900/40 px-3 py-1.5 rounded-lg border border-red-500/40">
                   {errorMsg}
                 </span>
               ) : (
-                <span className="text-gray-400 text-xs font-semibold">Your data is strictly confidential.</span>
+                <span className="text-gray-400 text-xs font-semibold">{t("wizard.footerNote")}</span>
               )}
             </div>
 
@@ -265,6 +265,7 @@ export function ToolFinderWizard() {
                 <button
                   type="button"
                   onClick={handleBack}
+                  aria-label={t("wizard.back")}
                   className="flex items-center justify-center w-12 h-12 bg-white/5 border border-white/20 text-white hover:bg-white/10 rounded-xl transition-colors cursor-pointer shrink-0"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -274,9 +275,12 @@ export function ToolFinderWizard() {
               <button
                 type={currentStep === TOTAL_STEPS ? "submit" : "button"}
                 form={currentStep === TOTAL_STEPS ? "tool-finder-lead-form" : undefined}
+                disabled={currentStep === TOTAL_STEPS && isSubmitting}
                 onClick={
+                  // On the last step the button submits the lead form, so the
+                  // browser's required-field checks run before submitAssessment.
                   currentStep === TOTAL_STEPS
-                    ? submitAssessment
+                    ? undefined
                     : currentStep === 9
                     ? handleStep9Continue
                     : handleNext
@@ -287,8 +291,8 @@ export function ToolFinderWizard() {
                   {currentStep === TOTAL_STEPS
                     ? t("wizardLead.submitButton")
                     : currentStep === 9
-                    ? "Calculate Recommendations"
-                    : "Continue"}
+                    ? t("wizard.calculate")
+                    : t("wizard.continue")}
                 </span>
                 <ChevronRight className="w-4 h-4 text-black" />
               </button>

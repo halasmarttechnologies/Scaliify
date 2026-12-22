@@ -1,6 +1,5 @@
 export type { AssessmentAnswers, LeadContact, ToolRecommendation, ToolFinderResponse } from "@scaliify/shared";
 import type { AssessmentAnswers, LeadContact, ToolFinderResponse } from "@scaliify/shared";
-import { calculateRecommendations } from "@scaliify/shared";
 
 /**
  * All API calls go through Next.js server-side proxy routes (/api/proxy/*).
@@ -19,29 +18,45 @@ export function isSafeHttpUrl(url: string): boolean {
   }
 }
 
+/** Picks the most useful message from an API error body (first field error, then the general error). */
+function apiErrorMessage(body: { error?: string; message?: string; fields?: Record<string, string[]> } | null, status: number): string {
+  const firstFieldError = body?.fields ? Object.values(body.fields).flat()[0] : undefined;
+  return firstFieldError || body?.error || body?.message || `Request failed (${status})`;
+}
+
+/** `validationError` is true when the API rejected the input (422), so its message is field-specific. */
+export type ToolFinderSubmitResult = ToolFinderResponse & { validationError?: boolean };
+
 export async function submitToolFinderAssessment(
   answers: AssessmentAnswers,
   lead: LeadContact
-): Promise<ToolFinderResponse> {
+): Promise<ToolFinderSubmitResult> {
   try {
     const response = await fetch(`${API_BASE}/assess`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ answers, lead }),
     });
+    const body = await response.json().catch(() => null);
 
-    if (response.ok) {
-      return await response.json();
+    if (response.ok && body?.success && body.data) {
+      return body as ToolFinderResponse;
     }
-  } catch (error) {
-    console.warn("Proxy unreachable, using client-side fallback:", error);
+    return {
+      success: false,
+      validationError: response.status === 422,
+      error: body
+        ? apiErrorMessage(body, response.status)
+        : "We could not submit your assessment right now. Please try again in a moment.",
+    };
+  } catch {
+    return { success: false, error: "Network error. Please check your connection and try again." };
   }
-
-  return generateClientFallbackRecommendations(answers);
 }
 
 export interface SubmissionFetchResult {
-  status: "SUCCESS" | "NOT_FOUND" | "NETWORK_ERROR";
+  /** LOCAL_ONLY: the result was never stored server-side; keep the browser cache. */
+  status: "SUCCESS" | "NOT_FOUND" | "NETWORK_ERROR" | "LOCAL_ONLY";
   data?: NonNullable<ToolFinderResponse["data"]>;
 }
 
@@ -53,19 +68,7 @@ export async function fetchToolFinderSubmissionResult(
   }
 
   if (submissionId.startsWith("local_")) {
-    try {
-      const stored = sessionStorage.getItem(`toolfinder_${submissionId}`);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        // Security: validate shape before trusting sessionStorage data
-        if (parsed && Array.isArray(parsed.topRecommendations)) {
-          return { status: "SUCCESS", data: parsed };
-        }
-      }
-    } catch (e) {
-      console.warn("Failed to read local fallback submission from sessionStorage:", e);
-    }
-    return { status: "NOT_FOUND" };
+    return { status: "LOCAL_ONLY" };
   }
 
   try {
@@ -107,6 +110,9 @@ export async function submitLead(data: {
   phone?: string;
   comments?: string;
   source?: "contact_page" | "lets_talk" | "tool_finder" | "hr_it_audit" | "implementation_call" | string;
+  /** The required "I agree" tick; the API rejects the lead without it. */
+  privacyConsent: boolean;
+  newsletterOptIn?: boolean;
 }): Promise<LeadSubmitResult> {
   try {
     const response = await fetch(`${API_BASE}/leads`, {
@@ -120,37 +126,28 @@ export async function submitLead(data: {
     }
 
     const body = await response.json().catch(() => null);
-    return {
-      success: false,
-      error: body?.error || body?.message || `Request failed (${response.status})`,
-    };
+    return { success: false, error: apiErrorMessage(body, response.status) };
   } catch {
     return { success: false, error: "Network error. Please try again." };
   }
 }
 
-function generateClientFallbackRecommendations(answers: AssessmentAnswers): ToolFinderResponse {
-  const result = calculateRecommendations(answers);
-
-  const submissionId = `local_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-  const leadId = `lead_${Date.now()}`;
-
-  const data = {
-    submissionId,
-    leadId,
-    assessmentSummary: result.assessmentSummary,
-    topRecommendations: result.topRecommendations,
-    secondaryRecommendations: result.secondaryRecommendations,
-  };
-
+export async function subscribeToNewsletter(data: {
+  firstName: string;
+  email: string;
+  privacyConsent: boolean;
+  source?: string;
+}): Promise<LeadSubmitResult> {
   try {
-    sessionStorage.setItem(`toolfinder_${submissionId}`, JSON.stringify(data));
-  } catch (e) {
-    console.warn("Failed to cache fallback submission to sessionStorage:", e);
+    const response = await fetch(`${API_BASE}/newsletter`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (response.ok) return { success: true };
+    const body = await response.json().catch(() => null);
+    return { success: false, error: apiErrorMessage(body, response.status) };
+  } catch {
+    return { success: false, error: "Network error. Please try again." };
   }
-
-  return {
-    success: true,
-    data,
-  };
 }

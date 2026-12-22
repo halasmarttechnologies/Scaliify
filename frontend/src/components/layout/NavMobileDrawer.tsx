@@ -80,7 +80,7 @@ export function NavMobileDrawer({
           </div>
 
           {/* 2. Scrollable Body Content */}
-          <div className="flex-grow overflow-y-auto px-6 py-2">
+          <div data-lenis-prevent className="flex-grow overflow-y-auto px-6 py-2">
             <AnimatePresence mode="wait">
 
               {/* ----------------------------------------------------------------- */}

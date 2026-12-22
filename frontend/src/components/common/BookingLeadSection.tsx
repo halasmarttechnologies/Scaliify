@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import {
   Check,
@@ -13,12 +12,12 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { submitLead } from "@/lib/api";
+import { ConsentFields } from "@/components/forms/ConsentFields";
 import {
   formInput,
   formSelect,
   formStack,
   formRow,
-  formHelpText,
   formSubmit,
   formError,
 } from "@/lib/formStyles";
@@ -52,6 +51,8 @@ export function BookingLeadSection({
     companyName: "",
     employees: "10–50",
     phone: "",
+    privacyConsent: false,
+    newsletterOptIn: false,
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -72,6 +73,8 @@ export function BookingLeadSection({
       phone: formData.phone || undefined,
       comments: `Team size: ${formData.employees}`,
       source,
+      privacyConsent: formData.privacyConsent,
+      newsletterOptIn: formData.newsletterOptIn,
     });
 
     setIsSubmitting(false);
@@ -392,13 +395,13 @@ export function BookingLeadSection({
                   />
                 </div>
 
-                <p className={formHelpText}>
-                  {t("consentText")}{" "}
-                  <Link href="/privacy" className="underline underline-offset-2 hover:text-gray-900 transition-colors">
-                    {t("consentPrivacy")}
-                  </Link>
-                  {t("consentEnd")}
-                </p>
+                <ConsentFields
+                  idPrefix="booking"
+                  privacy={formData.privacyConsent}
+                  onPrivacyChange={(privacyConsent) => setFormData({ ...formData, privacyConsent })}
+                  newsletter={formData.newsletterOptIn}
+                  onNewsletterChange={(newsletterOptIn) => setFormData({ ...formData, newsletterOptIn })}
+                />
 
                 {submitError && (
                   <p className={formError} role="alert">{submitError}</p>

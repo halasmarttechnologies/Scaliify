@@ -39,7 +39,7 @@ export default async function ToolFinderPage({
       />
       <ServiceJsonLd
         name="HR Tool Finder"
-        description="Independent HR software recommendation engine that benchmarks 20+ platforms based on company size, industry, region, and requirements."
+        description="Vendor-neutral HR software recommendation tool that benchmarks 20+ platforms based on company size, region and requirements."
         path="/tool-finder"
       />
       <ToolFinderHero />
@@ -57,7 +57,7 @@ export default async function ToolFinderPage({
         {/* Section B: 200+ Integrations Marquee */}
         <ToolFinderIntegrationsMarquee />
 
-        {/* Section C: Areas Covered (The 4 Pillars: HR Admin / Core, Recruiting, Performance, Time & Attendance) */}
+        {/* Section C: Recommended HR IT setup (HR Core + connected modules) */}
         <ToolFinderAreasCovered />
 
         {/* Section D: Seamless Support Bento (Support from day one.) */}

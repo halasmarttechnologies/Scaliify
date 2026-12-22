@@ -31,8 +31,8 @@ describe("ToolLogo", () => {
 
   it("falls back to the supplied name for an unknown id", () => {
     // The partnership cards reference tools that are not in the grid list.
-    render(<ToolLogo id="personio" name="Personio" />);
-    expect(screen.getByText("Personio")).toBeInTheDocument();
+    render(<ToolLogo id="hibob" name="HiBob" />);
+    expect(screen.getByText("HiBob")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 

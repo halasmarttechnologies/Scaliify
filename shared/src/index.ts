@@ -12,4 +12,5 @@ export {
   leadContactSchema,
   toolFinderAssessmentSubmissionSchema,
   directLeadBodySchema,
+  newsletterSignupSchema,
 } from "./leadSchemas";

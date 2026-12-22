@@ -27,6 +27,9 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
         // Slightly reduced touch multiplier — prevents over-scrolling on mobile
         touchMultiplier: 1.2,
         infinite: false,
+        // Let scrollable overlays (modals, mobile nav drawer) scroll themselves
+        // instead of the page behind them.
+        allowNestedScroll: true,
       });
 
       lenisRef.current = lenis;

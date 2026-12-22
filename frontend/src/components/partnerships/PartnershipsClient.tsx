@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import {
   ArrowRight,
@@ -13,11 +12,7 @@ import {
   Scale,
   Sparkles,
   ShieldCheck,
-  Building2,
-  TrendingUp,
-  Code2,
   ChevronDown,
-  ExternalLink,
   Clock,
   Send,
   Loader2,
@@ -26,241 +21,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
-import { ToolLogo } from "@/components/ui/ToolLogo";
 import { submitLead } from "@/lib/api";
+import { ConsentFields } from "@/components/forms/ConsentFields";
 import {
   formInput,
   formStack,
   formRow,
   formTextarea,
-  formCheckbox,
-  formCheckboxLabel,
   formError,
 } from "@/lib/formStyles";
-
-/* ========================================================================= */
-/* TYPES & MOCKUP PARTNERSHIP DIRECTORY DATA                                 */
-/* ========================================================================= */
-
-type PartnerCategory = "all" | "software" | "specialists" | "legal_payroll" | "advisory_vc";
-
-interface MockupPartner {
-  id: string;
-  name: string;
-  category: "software" | "specialists" | "legal_payroll" | "advisory_vc";
-  badgeEn: string;
-  badgeDe: string;
-  regionEn: string;
-  regionDe: string;
-  toolLogoId?: string;
-  avatars?: string[];
-  iconType?: "scale" | "building" | "trending" | "shield" | "code";
-  descEn: string;
-  descDe: string;
-  tagsEn: string[];
-  tagsDe: string[];
-  websiteUrl?: string;
-}
-
-const mockupPartners: MockupPartner[] = [
-  {
-    id: "personio",
-    name: "Personio",
-    category: "software",
-    badgeEn: "Certified Implementation Partner",
-    badgeDe: "Zertifizierter Implementierungspartner",
-    regionEn: "DACH & European Union",
-    regionDe: "DACH & Europäische Union",
-    toolLogoId: "personio",
-    descEn:
-      "Scaliify delivers unbiased client rollouts, bespoke DATEV payroll mappings, and automated employee lifecycle workflows for Personio clients.",
-    descDe:
-      "Scaliify übernimmt unabhängige Client-Rollouts, maßgeschneiderte DATEV-Lohnmappings und automatisierte Lifecycle-Workflows für Personio-Kunden.",
-    tagsEn: ["Core HRIS", "DATEV Connect", "Absence & Attendance", "DACH Focus"],
-    tagsDe: ["Core HRIS", "DATEV Connect", "Zeiterfassung & Abwesenheit", "DACH-Fokus"],
-    websiteUrl: "https://www.personio.com",
-  },
-  {
-    id: "hibob",
-    name: "HiBob",
-    category: "software",
-    badgeEn: "Modern People Platform Partner",
-    badgeDe: "Lösungspartner Moderne HR",
-    regionEn: "Pan-European & Global",
-    regionDe: "Europaweit & Global",
-    toolLogoId: "tellent-manage",
-    descEn:
-      "Partnering to deploy multi-entity organizational charts, agile feedback cycles, and culture engagement modules across fast-scaling tech companies.",
-    descDe:
-      "Partnerschaft zur Implementierung von Multi-Entity-Strukturen, agilen Feedback-Zyklen und Kultur-Modulen für wachsende Tech-Unternehmen.",
-    tagsEn: ["Global HRIS", "Multi-Entity", "Culture & Feedback", "Custom Webhooks"],
-    tagsDe: ["Globales HRIS", "Multi-Entity", "Kultur & Feedback", "Eigene Webhooks"],
-    websiteUrl: "https://www.hibob.com",
-  },
-  {
-    id: "deel",
-    name: "Deel",
-    category: "software",
-    badgeEn: "Global EOR & Payroll Alliance",
-    badgeDe: "Globaler EOR- & Payroll-Partner",
-    regionEn: "Global & UAE Hub",
-    regionDe: "Global & Hub Dubai",
-    toolLogoId: "deel",
-    descEn:
-      "Empowering scaleups expanding across European borders and the UAE with compliant international hiring, contractor management, and global payroll.",
-    descDe:
-      "Unterstützung von Scale-ups bei grenzüberschreitenden Einstellungen in Europa und den VAE mit compliantem EOR, Freelancer-Management und Payroll.",
-    tagsEn: ["Global EOR", "Contractor Management", "UAE Expansion", "Cross-Border"],
-    tagsDe: ["Globales EOR", "Freelancer-Management", "VAE-Expansion", "Cross-Border"],
-    websiteUrl: "https://www.deel.com",
-  },
-  {
-    id: "interim-leaders",
-    name: "Interim People Leadership Guild",
-    category: "specialists",
-    badgeEn: "Vetted Executive Interim Network",
-    badgeDe: "Geprüftes Interim-Führungsnetzwerk",
-    regionEn: "Berlin • Munich • Zurich • Dubai",
-    regionDe: "Berlin • München • Zürich • Dubai",
-    avatars: ["/avatars/felix.jpg", "/avatars/maya.jpg"],
-    descEn:
-      "Fractional Chief People Officers and Interim VPs embedded within Series A to Pre-IPO scaleups during rapid growth or leadership transitions.",
-    descDe:
-      "Interim Chief People Officers und VPs People, die in Series-A- bis Pre-IPO-Unternehmen bei starkem Wachstum oder Umstrukturierungen führen.",
-    tagsEn: ["Fractional CPO", "Interim VP People", "Series A-C", "Change Management"],
-    tagsDe: ["Fractional CPO", "Interim VP People", "Series A-C", "Change Management"],
-  },
-  {
-    id: "leapsome",
-    name: "Leapsome",
-    category: "software",
-    badgeEn: "Performance & Enablement Partner",
-    badgeDe: "Performance & Enablement Partner",
-    regionEn: "DACH & European Union",
-    regionDe: "DACH & Europäische Union",
-    toolLogoId: "leapsome",
-    descEn:
-      "Collaborating on company-wide competency frameworks, structured 360 review cycles, and measurable OKR goal alignment systems.",
-    descDe:
-      "Gemeinsame Ausarbeitung von Kompetenzrastern, strukturierten 360-Grad-Reviews und messbaren OKR-Zielsystemen für wachsende Teams.",
-    tagsEn: ["Performance Reviews", "360 Feedback", "OKRs", "Competency Matrix"],
-    tagsDe: ["Performance Reviews", "360-Grad-Feedback", "OKRs", "Kompetenzraster"],
-    websiteUrl: "https://www.leapsome.com",
-  },
-  {
-    id: "vanguard-law",
-    name: "Vanguard Employment Counsel",
-    category: "legal_payroll",
-    badgeEn: "Specialized Labor Law Alliance",
-    badgeDe: "Spezialisierte Arbeitsrecht-Allianz",
-    regionEn: "Germany & Austria",
-    regionDe: "Deutschland & Österreich",
-    iconType: "scale",
-    descEn:
-      "Strategic sparring on Works Council negotiations (§87 BetrVG), employment contracts, IP assignment, and regulatory workforce compliance.",
-    descDe:
-      "Strategisches Sparring bei Betriebsratverhandlungen (§ 87 BetrVG), Arbeitsverträgen, IP-Klauseln und arbeitsrechtlicher Compliance.",
-    tagsEn: ["Arbeitsrecht", "Works Council §87", "Contract Design", "Compliance"],
-    tagsDe: ["Arbeitsrecht", "Betriebsrat § 87", "Vertragsgestaltung", "Compliance"],
-  },
-  {
-    id: "hris-engineers",
-    name: "HRIS Integration & API Collective",
-    category: "specialists",
-    badgeEn: "Technical Architecture Experts",
-    badgeDe: "Technische Architektur-Experten",
-    regionEn: "Pan-European (Remote)",
-    regionDe: "Europaweit (Remote)",
-    avatars: ["/avatars/catherine.jpg", "/avatars/mo.jpg"],
-    descEn:
-      "Specialized engineers engineering custom REST API middleware, webhook synchronizations, and legacy database migrations between HRIS and ERPs.",
-    descDe:
-      "Spezialisierte Entwickler für individuelle REST-APIs, Webhook-Pipelines und Migrationen von Altdaten zwischen HRIS- und ERP-Systemen.",
-    tagsEn: ["REST APIs", "Webhooks", "ERP Integration", "Data Migration"],
-    tagsDe: ["REST APIs", "Webhooks", "ERP-Anbindung", "Datenmigration"],
-  },
-  {
-    id: "workmotion",
-    name: "Workmotion",
-    category: "software",
-    badgeEn: "European Hiring & EOR Alliance",
-    badgeDe: "Europäische Hiring- & EOR-Allianz",
-    regionEn: "Pan-European",
-    regionDe: "Europaweit",
-    toolLogoId: "workmotion",
-    descEn:
-      "Assisting European scaleups to onboard and manage cross-border team members seamlessly with localized employment agreements across 160+ countries.",
-    descDe:
-      "Unterstützung europäischer Scale-ups bei der rechtssicheren Einstellung internationaler Talente über lokale Arbeitsverträge in 160+ Ländern.",
-    tagsEn: ["European EOR", "Remote Work", "Compliance", "Rapid Expansion"],
-    tagsDe: ["Europäisches EOR", "Remote Work", "Compliance", "Schnelle Expansion"],
-    websiteUrl: "https://www.workmotion.com",
-  },
-  {
-    id: "datev-payroll",
-    name: "DATEV & Tax Advisory Circle",
-    category: "legal_payroll",
-    badgeEn: "Certified Payroll Synchronisation",
-    badgeDe: "Zertifizierte Lohnabrechnungs-Allianz",
-    regionEn: "Germany",
-    regionDe: "Deutschland",
-    iconType: "building",
-    descEn:
-      "Seamless integration between modern HR systems and Steuerberater DATEV Lodas / Lohn & Gehalt accounts for zero-error monthly payroll execution.",
-    descDe:
-      "Nahtlose Verbindung moderner HR-Tools mit Steuerberater-DATEV (Lodas / Lohn & Gehalt) für fehlerfreie monatliche Gehaltsabrechnungen.",
-    tagsEn: ["DATEV Lodas", "Lohn & Gehalt", "Steuerberater Link", "Zero-Error Payroll"],
-    tagsDe: ["DATEV Lodas", "Lohn & Gehalt", "Steuerberater-Link", "Fehlerfreie Payroll"],
-  },
-  {
-    id: "scaleup-vc-network",
-    name: "European Scaleup Investor Network",
-    category: "advisory_vc",
-    badgeEn: "Preferred VC People Ops Partner",
-    badgeDe: "Bevorzugter VC-People-Ops-Partner",
-    regionEn: "Berlin • London • Zurich",
-    regionDe: "Berlin • London • Zürich",
-    iconType: "trending",
-    descEn:
-      "Providing Venture Capital and Private Equity portfolios with People Due Diligence, organizational health checks, and rapid post-funding scaling.",
-    descDe:
-      "Begleitung von Venture-Capital- und Private-Equity-Portfolios mit People Due Diligence, HR-Audits und schnellem Skalieren nach Finanzierungsrunden.",
-    tagsEn: ["Portfolio Support", "People Due Diligence", "Post-Round Scaling", "Founder Sparring"],
-    tagsDe: ["Portfolio-Support", "People Due Diligence", "Post-Funding-Scale", "Gründer-Sparring"],
-  },
-  {
-    id: "scheinselbststaendigkeit-audit",
-    name: "Contractor Status Assessment Alliance",
-    category: "legal_payroll",
-    badgeEn: "Statusfeststellung & DRV Risk Audit",
-    badgeDe: "Statusfeststellung & DRV-Audit",
-    regionEn: "DACH Region",
-    regionDe: "DACH-Region",
-    iconType: "shield",
-    descEn:
-      "Safeguarding clients and independent specialists through structured classification audits, DRV clearing procedures, and compliant service contracts.",
-    descDe:
-      "Schutz von Unternehmen und Freelancern durch strukturierte Statusprüfungen, DRV-Clearingverfahren und rechtssichere Dienstverträge.",
-    tagsEn: ["Statusfeststellung", "DRV Compliance", "Freelance Audits", "Risk Mitigation"],
-    tagsDe: ["Statusfeststellung", "DRV-Compliance", "Freelance-Audits", "Risikominimierung"],
-  },
-  {
-    id: "comp-equity-collective",
-    name: "Comp & Equity Architecture Guild",
-    category: "specialists",
-    badgeEn: "Compensation Benchmark Specialists",
-    badgeDe: "Vergütungs- & Equity-Spezialisten",
-    regionEn: "DACH & International",
-    regionDe: "DACH & International",
-    avatars: ["/avatars/silvia.jpg", "/avatars/pim.jpg"],
-    descEn:
-      "Architecting competitive salary bands, ESOP/VSOP phantom stock models, and European total reward strategies that attract top-tier global talent.",
-    descDe:
-      "Gestaltung wettbewerbsfähiger Gehaltsbänder, VSOP/ESOP-Beteiligungsmodelle und europäischer Vergütungsstrategien für Top-Talente.",
-    tagsEn: ["VSOP / ESOP", "Salary Bands", "DACH Benchmarks", "Total Rewards"],
-    tagsDe: ["VSOP / ESOP", "Gehaltsbänder", "DACH-Benchmarks", "Total Rewards"],
-  },
-];
 
 /* ========================================================================= */
 /* MAIN PARTNERSHIPS CLIENT COMPONENT                                        */
@@ -269,9 +38,6 @@ const mockupPartners: MockupPartner[] = [
 export function PartnershipsClient() {
   const locale = useLocale();
   const isDe = locale === "de";
-
-  // Selected filter in Mockup Showcase
-  const [selectedCategory, setSelectedCategory] = useState<PartnerCategory>("all");
 
   // Track selection inside the application form
   const [selectedTrack, setSelectedTrack] = useState<string>("freelancer");
@@ -284,7 +50,8 @@ export function PartnershipsClient() {
     phone: "",
     companyOrPractice: "",
     message: "",
-    consent: true,
+    consent: false,
+    newsletterOptIn: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -292,12 +59,6 @@ export function PartnershipsClient() {
 
   // FAQ open item
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Filtered mockup partners
-  const filteredPartners =
-    selectedCategory === "all"
-      ? mockupPartners
-      : mockupPartners.filter((p) => p.category === selectedCategory);
 
   // Pre-select track and scroll smoothly to form
   const handleSelectTrack = (trackId: string) => {
@@ -359,6 +120,8 @@ export function PartnershipsClient() {
         phone: formState.phone,
         comments: combinedComments,
         source: "partnerships_page_application",
+        privacyConsent: formState.consent,
+        newsletterOptIn: formState.newsletterOptIn,
       });
 
       if (res.success) {
@@ -760,8 +523,8 @@ export function PartnershipsClient() {
                     <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
                     <span>
                       {isDe
-                        ? "Fachliches Sparring & Community mit über 150 Kolleg:innen"
-                        : "Peer sparring & backup within our 150+ specialist community"}
+                        ? "Fachliches Sparring & Netzwerk mit über 150 Kolleg:innen"
+                        : "Peer sparring & backup within our 150+ specialist network"}
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5 text-xs text-gray-700">
@@ -930,174 +693,7 @@ export function PartnershipsClient() {
       </section>
 
       {/* ============================================================ */}
-      {/* 4. INTERACTIVE MOCKUP PARTNER ECOSYSTEM SHOWCASE            */}
-      {/* ============================================================ */}
-      <section className="w-full bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#05434B] mb-3">
-              {isDe ? "ÖKOSYSTEM-SHOWCASE" : "ECOSYSTEM DIRECTORY"}
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-tight mb-4">
-              {isDe
-                ? "Unser wachsendes Partner-Netzwerk"
-                : "Explore Our Growing Partner Ecosystem"}
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              {isDe
-                ? "Ein Auszug der Software-Plattformen, Fach-Kollektive, Kanzleien und Investoren-Netzwerke, die im Scaliify-Ökosystem zusammenarbeiten."
-                : "A preview of the software platforms, specialist collectives, legal practices, and investor circles collaborating within the Scaliify ecosystem."}
-            </p>
-          </div>
-
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-12">
-            {(
-              [
-                { id: "all", labelEn: "All Partners", labelDe: "Alle Partner" },
-                { id: "software", labelEn: "HR Software & Platforms", labelDe: "HR-Software & Plattformen" },
-                { id: "specialists", labelEn: "HR Specialists & Interim", labelDe: "HR-Spezialist:innen & Interim" },
-                { id: "legal_payroll", labelEn: "Legal & Payroll Alliances", labelDe: "Recht & Lohnabrechnung" },
-                { id: "advisory_vc", labelEn: "VC & Strategic Circles", labelDe: "VCs & Strategische Allianzen" },
-              ] as const
-            ).map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? "bg-[#05434B] text-white shadow-xs"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200/80"
-                }`}
-              >
-                {isDe ? cat.labelDe : cat.labelEn}
-              </button>
-            ))}
-          </div>
-
-          {/* Partners Directory Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {filteredPartners.map((partner) => (
-              <div
-                key={partner.id}
-                className="bg-white rounded-2xl p-6 border border-gray-200/80 hover:border-[#81D8D0]/70 shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Top Bar: Logo / Avatar / Icon + Badge */}
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    {/* Visual Asset */}
-                    <div className="flex items-center gap-2">
-                      {partner.toolLogoId ? (
-                        <div className="h-10 px-3 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center shadow-2xs shrink-0">
-                          <ToolLogo id={partner.toolLogoId} name={partner.name} className="h-5" sizes="120px" />
-                        </div>
-                      ) : partner.avatars ? (
-                        <div className="flex items-center -space-x-2">
-                          {partner.avatars.map((av, idx) => (
-                            <div
-                              key={idx}
-                              className="relative w-9 h-9 rounded-full border-2 border-white overflow-hidden shadow-xs shrink-0"
-                            >
-                              <Image src={av} alt="Specialist" fill className="object-cover" />
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="w-10 h-10 rounded-xl bg-[#81D8D0]/20 text-[#05434B] flex items-center justify-center shadow-2xs shrink-0 font-bold">
-                          {partner.iconType === "scale" && <Scale className="w-5 h-5" />}
-                          {partner.iconType === "building" && <Building2 className="w-5 h-5" />}
-                          {partner.iconType === "trending" && <TrendingUp className="w-5 h-5" />}
-                          {partner.iconType === "shield" && <ShieldCheck className="w-5 h-5" />}
-                          {partner.iconType === "code" && <Code2 className="w-5 h-5" />}
-                        </div>
-                      )}
-
-                      <div>
-                        <h4 className="text-base font-bold text-gray-950 group-hover:text-[#05434B] transition-colors leading-snug">
-                          {partner.name}
-                        </h4>
-                        <p className="text-[10px] text-gray-500 font-medium">
-                          {isDe ? partner.regionDe : partner.regionEn}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="shrink-0 inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wide bg-[#81D8D0]/20 text-[#05434B] px-2 py-0.5 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00D2C4]" />
-                      {isDe ? "Geprüft" : "Verified"}
-                    </span>
-                  </div>
-
-                  {/* Partner Badge Pill */}
-                  <div className="mb-3">
-                    <span className="inline-block text-[11px] font-bold text-[#05434B] bg-gray-50 border border-gray-200/60 rounded-md px-2 py-0.5">
-                      {isDe ? partner.badgeDe : partner.badgeEn}
-                    </span>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-xs text-gray-600 leading-relaxed mb-4 font-normal">
-                    {isDe ? partner.descDe : partner.descEn}
-                  </p>
-
-                  {/* Integration Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {(isDe ? partner.tagsDe : partner.tagsEn).map((tag, i) => (
-                      <span
-                        key={i}
-                        className="text-[10px] font-medium bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer Action */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                  {partner.websiteUrl && partner.websiteUrl.startsWith("http") ? (
-                    <a
-                      href={partner.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-bold text-[#05434B] hover:text-[#00D2C4] transition-colors cursor-pointer"
-                    >
-                      <span>{isDe ? "Website besuchen" : "Visit Website"}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  ) : (
-                    <a
-                      href="#apply-form"
-                      onClick={() =>
-                        handleSelectTrack(
-                          partner.category === "specialists"
-                            ? "freelancer"
-                            : partner.category === "software"
-                            ? "software"
-                            : "alliance"
-                        )
-                      }
-                      className="inline-flex items-center gap-1 font-bold text-[#05434B] hover:text-[#00D2C4] transition-colors cursor-pointer"
-                    >
-                      <span>{isDe ? "Kooperation anfragen" : "Inquire Collaboration"}</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </a>
-                  )}
-
-                  <span className="text-[10px] text-gray-400 font-medium">
-                    {isDe ? "Ökosystem-Partner" : "Ecosystem Partner"}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 5. HOW IT WORKS: 4-STEP ROADMAP                              */}
+      {/* 4. HOW IT WORKS: 4-STEP ROADMAP                              */}
       {/* ============================================================ */}
       <section className="w-full bg-[#f8fafc]/80 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
         <div className="max-w-6xl mx-auto">
@@ -1202,7 +798,7 @@ export function PartnershipsClient() {
       </section>
 
       {/* ============================================================ */}
-      {/* 6. INTERACTIVE PARTNERSHIP APPLICATION FORM                  */}
+      {/* 5. INTERACTIVE PARTNERSHIP APPLICATION FORM                  */}
       {/* ============================================================ */}
       <section
         id="apply-form"
@@ -1258,7 +854,8 @@ export function PartnershipsClient() {
                       phone: "",
                       companyOrPractice: "",
                       message: "",
-                      consent: true,
+                      consent: false,
+                      newsletterOptIn: false,
                     });
                   }}
                   className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold bg-[#05434B] text-white hover:bg-black transition-colors cursor-pointer"
@@ -1398,35 +995,13 @@ export function PartnershipsClient() {
                     />
                   </div>
 
-                  {/* Privacy Checkbox */}
-                  <div className="flex items-start gap-2.5 pt-1">
-                    <input
-                      type="checkbox"
-                      id="privacy-consent-partnerships"
-                      checked={formState.consent}
-                      onChange={(e) => setFormState({ ...formState, consent: e.target.checked })}
-                      className={formCheckbox}
-                    />
-                    <label htmlFor="privacy-consent-partnerships" className={formCheckboxLabel}>
-                      {isDe ? (
-                        <>
-                          Ich stimme zu, dass meine Angaben zur Kontaktaufnahme gemäß der{" "}
-                          <Link href="/privacy" className="text-[#05434B] font-bold underline">
-                            Datenschutzerklärung
-                          </Link>{" "}
-                          verarbeitet werden.
-                        </>
-                      ) : (
-                        <>
-                          I agree that my submitted information will be processed in accordance with the{" "}
-                          <Link href="/privacy" className="text-[#05434B] font-bold underline">
-                            Privacy Policy
-                          </Link>
-                          .
-                        </>
-                      )}
-                    </label>
-                  </div>
+                  <ConsentFields
+                    idPrefix="partnerships"
+                    privacy={formState.consent}
+                    onPrivacyChange={(consent) => setFormState({ ...formState, consent })}
+                    newsletter={formState.newsletterOptIn}
+                    onNewsletterChange={(newsletterOptIn) => setFormState({ ...formState, newsletterOptIn })}
+                  />
 
                   {/* Error Notification */}
                   {submitError && <p className={formError} role="alert">{submitError}</p>}
@@ -1462,7 +1037,7 @@ export function PartnershipsClient() {
       </section>
 
       {/* ============================================================ */}
-      {/* 7. PARTNERSHIP FAQ ACCORDION                                 */}
+      {/* 6. PARTNERSHIP FAQ ACCORDION                                 */}
       {/* ============================================================ */}
       <section className="w-full bg-[#f8fafc]/80 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
         <div className="max-w-4xl mx-auto">
@@ -1525,7 +1100,7 @@ export function PartnershipsClient() {
       </section>
 
       {/* ============================================================ */}
-      {/* 8. DISCOVERY & CONSULTATION BOOKING LEAD SECTION             */}
+      {/* 7. DISCOVERY & CONSULTATION BOOKING LEAD SECTION             */}
       {/* ============================================================ */}
       <BookingLeadSection
         title={
@@ -1543,7 +1118,7 @@ export function PartnershipsClient() {
       />
 
       {/* ============================================================ */}
-      {/* 9. BLOG INSIGHTS SECTION                                     */}
+      {/* 8. BLOG INSIGHTS SECTION                                     */}
       {/* ============================================================ */}
       <BlogSection />
     </main>

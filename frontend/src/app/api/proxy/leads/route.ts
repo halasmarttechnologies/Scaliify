@@ -18,7 +18,7 @@ const BACKEND_URL =
  * inbox, so a visitor is never told "received" while the lead is dropped.
  */
 export async function POST(req: NextRequest) {
-  const guarded = await guardJsonRequest(req, directLeadBodySchema);
+  const guarded = await guardJsonRequest(req, directLeadBodySchema, { limiter: "email" });
   if (!guarded.ok) return guarded.response;
 
   const lead = guarded.data;
