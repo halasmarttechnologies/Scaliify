@@ -72,3 +72,12 @@ describe("sendToolFinderNotificationEmail", () => {
     if (saved !== undefined) process.env.RESEND_API_KEY = saved;
   });
 });
+
+describe("consent line", () => {
+  it("records the vendor-sharing choice for Tool Finder leads", async () => {
+    const { describeConsent } = await import("../email");
+    expect(describeConsent({ privacyConsent: true, vendorSharingOptIn: true })).toContain("share with recommended vendors: YES");
+    expect(describeConsent({ privacyConsent: true, vendorSharingOptIn: false })).toContain("share with vendors: no");
+    expect(describeConsent({ privacyConsent: true })).not.toContain("vendors");
+  });
+});

@@ -2,6 +2,7 @@ import { AssessmentAnswers, ToolRecommendation } from "./types";
 import { ToolData } from "./toolData";
 import { TOOL_CATALOG } from "./toolCatalog";
 import { STATUS_LABELS, SIZE_LABELS } from "./constants";
+import { getDemoUrl } from "./toolRankings";
 
 export interface RecommendationEngineOutput {
   assessmentSummary: {
@@ -263,6 +264,7 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
         matchedFeatures: Array.from(new Set(matchedFeatures)).slice(0, MAX_MATCHED_FEATURES),
         strengths: tool.strengths || [],
         websiteUrl: tool.websiteUrl,
+        demoUrl: getDemoUrl(tool.id) ?? null,
         pricingTier: tool.pricingTier,
       };
     })

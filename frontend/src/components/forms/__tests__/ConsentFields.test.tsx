@@ -42,4 +42,11 @@ describe("ConsentFields", () => {
     expect(newsletter).not.toBeRequired();
     expect(newsletter).not.toBeChecked();
   });
+
+  it("shows the optional vendor-sharing tick only when asked, unticked", () => {
+    renderFields({ vendorSharing: false, onVendorSharingChange: vi.fn() });
+    const vendor = screen.getByRole("checkbox", { name: /recommended vendors/i });
+    expect(vendor).not.toBeRequired();
+    expect(vendor).not.toBeChecked();
+  });
 });

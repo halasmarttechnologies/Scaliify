@@ -45,6 +45,13 @@ jobs:
         run: npm run lint
       - name: Type-check (shared, backend, frontend)
         run: npm run typecheck
+      - name: Rankings data matches the spreadsheet
+        # shared/src/generated/toolRankings.ts must be the import of
+        # docs/tool-finder-rankings.xlsx (run `npm run rankings:import`).
+        run: |
+          pip install --quiet openpyxl
+          python3 scripts/rankings/import_rankings.py docs/tool-finder-rankings.xlsx "$RUNNER_TEMP/toolRankings.ts"
+          diff -u shared/src/generated/toolRankings.ts "$RUNNER_TEMP/toolRankings.ts"
       - name: Build frontend (Next.js)
         run: npm run build:frontend
       - name: Build backend (TypeScript)

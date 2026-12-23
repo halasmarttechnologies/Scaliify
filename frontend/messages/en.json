@@ -1352,6 +1352,7 @@
   "consent": {
     "privacy": "I agree that my information will be processed in accordance with the <link>Privacy Policy</link> so Scaliify can respond to my request. *",
     "newsletter": "Yes, send me Scaliify's monthly HR insights newsletter. I can unsubscribe at any time.",
-    "required": "Please tick the box to accept the privacy policy."
+    "required": "Please tick the box to accept the privacy policy.",
+    "vendorSharing": "Share my details with the recommended vendors so they can contact me about a demo (optional)."
   }
 }

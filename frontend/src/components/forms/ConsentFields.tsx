@@ -12,6 +12,9 @@ interface ConsentFieldsProps {
   /** Pass both newsletter props to show the optional newsletter tick. */
   newsletter?: boolean;
   onNewsletterChange?: (checked: boolean) => void;
+  /** Tool Finder only: pass both to show the optional "share with vendors" tick. */
+  vendorSharing?: boolean;
+  onVendorSharingChange?: (checked: boolean) => void;
   /** "dark" for forms on the dark teal panels. */
   tone?: "light" | "dark";
 }
@@ -27,6 +30,8 @@ export function ConsentFields({
   onPrivacyChange,
   newsletter,
   onNewsletterChange,
+  vendorSharing,
+  onVendorSharingChange,
   tone = "light",
 }: ConsentFieldsProps) {
   const t = useTranslations("consent");
@@ -35,6 +40,7 @@ export function ConsentFields({
   const linkClass =
     tone === "dark" ? "font-bold underline text-white" : "font-bold underline text-[#05434B]";
   const showNewsletter = newsletter !== undefined && onNewsletterChange !== undefined;
+  const showVendorSharing = vendorSharing !== undefined && onVendorSharingChange !== undefined;
 
   return (
     <div className="flex flex-col gap-2 pt-1 text-left">
@@ -71,6 +77,22 @@ export function ConsentFields({
           />
           <label htmlFor={`${idPrefix}-newsletter-opt-in`} className={labelClass}>
             {t("newsletter")}
+          </label>
+        </div>
+      )}
+
+      {showVendorSharing && (
+        <div className="flex items-start gap-2.5">
+          <input
+            type="checkbox"
+            id={`${idPrefix}-vendor-sharing`}
+            name="vendor_sharing_opt_in"
+            checked={vendorSharing}
+            onChange={(e) => onVendorSharingChange(e.target.checked)}
+            className={formCheckbox}
+          />
+          <label htmlFor={`${idPrefix}-vendor-sharing`} className={labelClass}>
+            {t("vendorSharing")}
           </label>
         </div>
       )}

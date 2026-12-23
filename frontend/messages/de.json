@@ -1352,6 +1352,7 @@
   "consent": {
     "privacy": "Ich stimme zu, dass meine Angaben gemäß der <link>Datenschutzerklärung</link> verarbeitet werden, damit Scaliify meine Anfrage beantworten kann. *",
     "newsletter": "Ja, senden Sie mir den monatlichen HR-Insights-Newsletter von Scaliify. Ich kann mich jederzeit abmelden.",
-    "required": "Bitte bestätigen Sie die Datenschutzerklärung."
+    "required": "Bitte bestätigen Sie die Datenschutzerklärung.",
+    "vendorSharing": "Meine Angaben an die empfohlenen Anbieter weitergeben, damit sie mich für eine Demo kontaktieren können (optional)."
   }
 }

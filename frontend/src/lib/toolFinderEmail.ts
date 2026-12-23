@@ -5,7 +5,7 @@ import { describeConsent, escapeHtml, getEmailConfig } from "./email";
 
 /** Contact fields as validated by leadContactSchema (last name and job title are optional). */
 export type ToolFinderLead = Pick<LeadContact, "firstName" | "email" | "companyName"> &
-  Partial<Pick<LeadContact, "lastName" | "jobTitle" | "phone" | "privacyConsent" | "newsletterOptIn">>;
+  Partial<Pick<LeadContact, "lastName" | "jobTitle" | "phone" | "privacyConsent" | "newsletterOptIn" | "vendorSharingOptIn">>;
 
 export interface AnswerLine {
   question: string;

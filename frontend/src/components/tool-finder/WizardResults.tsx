@@ -108,9 +108,9 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-gray-100">
-              {isSafeHttpUrl(tool.websiteUrl) && (
+              {isSafeHttpUrl(tool.demoUrl || tool.websiteUrl) && (
                 <a
-                  href={withUtm(tool.websiteUrl, "tool_finder_results", tool.toolId)}
+                  href={withUtm(tool.demoUrl || tool.websiteUrl, "tool_finder_results", tool.toolId)}
                   target="_blank"
                   // No noreferrer: the vendor should see the visit came from Scaliify.
                   rel="noopener"

@@ -196,6 +196,8 @@ export function WizardLeadForm({ lead, setLead, onSubmit }: WizardLeadFormProps)
           onPrivacyChange={(privacyConsent) => setLead({ ...lead, privacyConsent })}
           newsletter={Boolean(lead.newsletterOptIn)}
           onNewsletterChange={(newsletterOptIn) => setLead({ ...lead, newsletterOptIn })}
+          vendorSharing={Boolean(lead.vendorSharingOptIn)}
+          onVendorSharingChange={(vendorSharingOptIn) => setLead({ ...lead, vendorSharingOptIn })}
         />
 
         {/* Hidden native submit button so Enter key triggers form submission */}

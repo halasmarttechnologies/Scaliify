@@ -47,6 +47,7 @@ export const DEFAULT_LEAD: LeadContact = {
   phone: "",
   privacyConsent: false,
   newsletterOptIn: false,
+  vendorSharingOptIn: false,
 };
 
 export function useToolFinderPersistence() {

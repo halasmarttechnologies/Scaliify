@@ -11,10 +11,18 @@ export function escapeHtml(text?: string | null): string {
 }
 
 /** One line recording what the visitor ticked, for the team's records. */
-export function describeConsent(lead: { privacyConsent?: boolean; newsletterOptIn?: boolean }): string {
+export function describeConsent(lead: {
+  privacyConsent?: boolean;
+  newsletterOptIn?: boolean;
+  vendorSharingOptIn?: boolean;
+}): string {
   const privacy = lead.privacyConsent ? "Privacy policy accepted" : "Privacy policy NOT accepted";
   const newsletter = lead.newsletterOptIn ? "newsletter: yes (send double opt-in)" : "newsletter: no";
-  return `${privacy} · ${newsletter}`;
+  const parts = [privacy, newsletter];
+  if (lead.vendorSharingOptIn !== undefined) {
+    parts.push(lead.vendorSharingOptIn ? "share with recommended vendors: YES" : "share with vendors: no");
+  }
+  return parts.join(" · ");
 }
 
 export interface EmailConfig {

@@ -20,6 +20,7 @@ const RESULTS = {
         matchedFeatures: ["Tax advisor & payroll system synchronization"],
         strengths: ["DATEV export"],
         websiteUrl: "https://www.personio.com",
+        demoUrl: "https://www.personio.com/demo/",
       },
     ],
     secondaryRecommendations: [],
@@ -69,6 +70,7 @@ test.describe("Tool Finder", () => {
 
     const demo = page.getByRole("link", { name: /Book a demo on the official Personio website/ });
     await expect(demo).toBeVisible({ timeout: 15_000 });
-    await expect(demo).toHaveAttribute("href", /utm_source=scaliify.*utm_campaign=tool_finder_results/);
+    // The vendor's demo page (not just its homepage), with Scaliify UTM tags.
+    await expect(demo).toHaveAttribute("href", /^https:\/\/www\.personio\.com\/demo\/\?utm_source=scaliify.*utm_campaign=tool_finder_results/);
   });
 });

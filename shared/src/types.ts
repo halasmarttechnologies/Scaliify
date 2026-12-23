@@ -22,6 +22,8 @@ export interface LeadContact {
   privacyConsent?: boolean;
   /** Optional monthly newsletter tick. */
   newsletterOptIn?: boolean;
+  /** Optional Tool Finder tick: share the details with the recommended vendors. */
+  vendorSharingOptIn?: boolean;
 }
 
 export interface ToolRecommendation {
@@ -37,6 +39,8 @@ export interface ToolRecommendation {
   matchedFeatures: string[];
   strengths: string[];
   websiteUrl: string;
+  /** The client's demo or referral link (Tools tab of the ranking spreadsheet); falls back to websiteUrl. */
+  demoUrl?: string | null;
   pricingTier?: string | null;
 }
 

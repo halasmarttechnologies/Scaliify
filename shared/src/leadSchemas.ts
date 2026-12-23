@@ -235,6 +235,9 @@ export const leadContactSchema = z.object({
     errorMap: () => ({ message: "Please accept the privacy policy to continue" }),
   }),
   newsletterOptIn: z.boolean().optional(),
+  // Tool Finder only, optional and unticked: may the lead be passed to the
+  // vendors we recommended? Never assumed from the privacy tick.
+  vendorSharingOptIn: z.boolean().optional(),
 });
 
 // ─────────────────────────────────────────────────────────────
