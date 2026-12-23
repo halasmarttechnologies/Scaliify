@@ -23,7 +23,7 @@ jobs:
     env:
       WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Smoke-test production
         run: bash scripts/ci/smoke-test.sh https://www.scaliify.com
       - name: Notify on failure
