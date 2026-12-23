@@ -70,6 +70,9 @@ test locally and you approve the push.
 1. **Settings → My Staff** (or **Team**): check that Sarah has a user, and note the email address she logs in with.
 2. Left menu → **Calendars** → find Sarah's consultation calendar → **⋯** or the share icon → **Copy link** (permanent
    booking link, e.g. `https://api.leadconnectorhq.com/widget/booking/…`).
+   If the copied link ends in `/undefined` (the calendar has no custom URL), use the calendar's ID instead, shown
+   under its name with a copy icon: `https://api.leadconnectorhq.com/widget/booking/<calendar ID>`.
+   Scaliify uses the **Discovery Call** calendar.
 
 ## Step 7 — Put the values into the website (your computer)
 1. Open the file `frontend/.env.local` in the project (create it if it does not exist).
@@ -92,7 +95,11 @@ test locally and you approve the push.
 1. We run the site on your computer and submit the Tool Finder, the newsletter and the contact form with **your own email**.
 2. You check in GHL: the contact, its fields, tags, note, the opportunity, Sarah's task, and the emails in Conversations.
 3. When everything is right, we add the same values in **Vercel → Project → Settings → Environment Variables**
-   (Production), and push to production.
+   (Production, type **Secret**), and push to production. `GHL_ASSIGNEE_EMAIL` is only used by the setup script and
+   is not needed in Vercel.
+4. Vercel applies added or changed variables only to **new** deployments. After changing one (for example after
+   rotating the token), push a commit so it goes through the pipeline, or use **Deployments → ⋯ → Redeploy**.
+   `NEXT_PUBLIC_CONSULTATION_URL` is built into the page, so it always needs a new build.
 
 ---
 
@@ -109,5 +116,9 @@ test locally and you approve the push.
 | `NEWSLETTER_SIGNING_SECRET` | set by setup | Random secret that signs newsletter confirmation links. Secret. |
 | `NEXT_PUBLIC_CONSULTATION_URL` | recommended | Sarah's booking link for "Book a consultation". |
 
-Rotate the token every 90 days: Settings → Private Integrations → the integration → **Rotate and expire this token later**,
-then update `.env.local` and Vercel.
+Rotate the token every 90 days, or at once if it was ever pasted into a chat, email or document:
+Settings → Private Integrations → the integration → **Rotate and expire this token later** (or **now**),
+then update `.env.local` and Vercel, and redeploy (step 8.4). Check it with `npm run ghl:setup`.
+
+The website calls the API with the `2021-07-28` version header. With `v4`, the contact upsert rejects `locationId`
+(HTTP 422), so do not change it without testing a form submission against GHL.
