@@ -1,5 +1,11 @@
-# Security scanning of the TypeScript/JavaScript code (free for public
-# repositories). Findings appear under Security → Code scanning.
+# Security scanning of the TypeScript/JavaScript code and the workflow files.
+#
+# The repository is private and has no GitHub Code Security, so results cannot
+# be uploaded to Security → Code scanning ("Code scanning is not enabled").
+# Instead the SARIF report is kept as the "codeql-sarif" artifact, and
+# .github/scripts/codeql-gate.mjs fails the job on any security finding and
+# shows code-quality findings as warnings. If Code Security is enabled later,
+# set `upload: always` and the findings also appear in the Security tab.
 name: CodeQL
 
 on:
@@ -19,9 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      actions: read # needed to upload results and to scan the workflow files
+      actions: read # needed to scan the workflow files
       contents: read
-      security-events: write
     steps:
       - uses: actions/checkout@v4
       - uses: github/codeql-action/init@v3
@@ -31,3 +36,15 @@ jobs:
       - uses: github/codeql-action/analyze@v3
         with:
           category: "/language:javascript-typescript"
+          upload: never
+          output: sarif-results
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-sarif
+          path: sarif-results
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Fail on security findings
+        run: node .github/scripts/codeql-gate.mjs sarif-results
