@@ -6,8 +6,12 @@ export const STATUS_LABELS: Record<string, string> = {
 };
 
 export const SIZE_LABELS: Record<string, string> = {
-  size_startup: "STARTUP (1-50)",
-  size_sme: "SME (51-250)",
-  size_midmarket: "MIDMARKET (251-1000)",
-  size_enterprise: "ENTERPRISE (1000+)",
+  size_1_100: "1–100 EMPLOYEES",
+  size_101_999: "101–999 EMPLOYEES",
+  size_1000_plus: "1,000+ EMPLOYEES",
+  // Earlier four-size answers, still accepted from saved results.
+  size_startup: "1–25 EMPLOYEES",
+  size_sme: "26–100 EMPLOYEES",
+  size_midmarket: "101–500 EMPLOYEES",
+  size_enterprise: "500+ EMPLOYEES",
 };

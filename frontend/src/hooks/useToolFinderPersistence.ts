@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { nextStep, previousStep, pruneAnswers, snapToPath } from "@scaliify/shared";
 import {
   AssessmentAnswers,
   LeadContact,
@@ -27,7 +28,7 @@ const STORAGE_COMPLETED_RESULT_KEY = "scaliify_tool_finder_completed_result";
 const DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
 
 export const DEFAULT_ANSWERS: AssessmentAnswers = {
-  companySize: "size_sme",
+  companySize: "size_1_100",
   regions: ["region_dach"],
   currentStatus: "status_scratch",
   coreHrNeeds: ["core_digital_records", "core_onboarding"],
@@ -154,7 +155,8 @@ export function useToolFinderPersistence() {
               sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
             } else if (draft && draft.currentStep >= 1 && draft.currentStep <= 10 && draft.answers) {
               if (!isCancelled) {
-                setCurrentStep(draft.currentStep);
+                // A draft saved before the goal-based flow may sit on a step this goal skips.
+                setCurrentStep(snapToPath(draft.currentStep, draft.answers.currentStatus));
                 setAnswers(draft.answers);
                 if (draft.leadDraft) {
                   setLead((prev) => ({ ...prev, ...draft.leadDraft }));
@@ -233,27 +235,28 @@ export function useToolFinderPersistence() {
     }
   }, []);
 
+  // Next / back follow the goal's path (shared/src/toolFinderFlow.ts), so an
+  // ATS or performance seeker never sees the questions their goal skips.
   const handleNext = useCallback(() => {
     setErrorMsg(null);
     if (currentStep < 10) {
-      const nextStep = currentStep + 1;
-      setCurrentStep(nextStep);
+      setCurrentStep(nextStep(currentStep, answers.currentStatus));
       setStatus("IN_PROGRESS");
     }
-  }, [currentStep]);
+  }, [currentStep, answers.currentStatus]);
 
   const handleBack = useCallback(() => {
     setErrorMsg(null);
-    if (currentStep > 1) {
-      const prevStep = currentStep - 1;
-      setCurrentStep(prevStep);
+    const prev = previousStep(currentStep, answers.currentStatus);
+    if (prev >= 1) {
+      setCurrentStep(prev);
       setStatus("IN_PROGRESS");
     } else {
       setCurrentStep(0);
       setStatus("NOT_STARTED");
       sessionStorage.removeItem(STORAGE_IN_PROGRESS_KEY);
     }
-  }, [currentStep]);
+  }, [currentStep, answers.currentStatus]);
 
   // 4. Submit Assessment (Idempotent + Persisted in PostgreSQL and localStorage)
   const submitAssessment = useCallback(async () => {
@@ -282,7 +285,8 @@ export function useToolFinderPersistence() {
     setErrorMsg(null);
 
     try {
-      const response = await submitToolFinderAssessment(answers, lead);
+      // Only the answers to questions this goal asked are sent.
+      const response = await submitToolFinderAssessment(pruneAnswers(answers), lead);
 
       if (response && response.data) {
         setResults(response.data);

@@ -1,9 +1,11 @@
 export interface AssessmentAnswers {
-  companySize: "size_startup" | "size_sme" | "size_midmarket" | "size_enterprise";
+  /** 1–100, 101–999, 1,000+ (the four older values stay valid for saved results). */
+  companySize: "size_1_100" | "size_101_999" | "size_1000_plus" | "size_startup" | "size_sme" | "size_midmarket" | "size_enterprise";
   regions: string[];
   currentStatus: "status_scratch" | "status_replace_hris" | "status_dedicated_ats" | "status_dedicated_perf";
   coreHrNeeds: string[];
-  payrollModel: "payroll_datev" | "payroll_tax_advisor" | "payroll_local_eu" | "payroll_global_eor" | "payroll_internal";
+  /** Absent when the goal skips the payroll question (ATS or performance only). */
+  payrollModel?: "payroll_datev" | "payroll_tax_advisor" | "payroll_local_eu" | "payroll_global_eor" | "payroll_internal";
   recruitingNeeds: string[];
   performanceNeeds: string[];
   timeAttendanceNeeds: string[];

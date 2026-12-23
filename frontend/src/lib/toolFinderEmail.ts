@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import type { AssessmentAnswers, LeadContact, ToolRecommendation } from "@scaliify/shared";
+import { questionStepsFor } from "@scaliify/shared";
 import { TOOL_FINDER_QUESTIONS } from "@/data/toolFinderQuestions";
 import { describeConsent, escapeHtml, getEmailConfig } from "./email";
 
@@ -12,9 +13,10 @@ export interface AnswerLine {
   answer: string;
 }
 
-/** Turns stored option IDs into the wording the visitor actually saw. */
+/** The questions this visitor was asked (their goal's path), in the wording they saw. */
 export function describeAnswers(answers: AssessmentAnswers): AnswerLine[] {
-  return TOOL_FINDER_QUESTIONS.map((q) => {
+  const asked = questionStepsFor(answers.currentStatus);
+  return TOOL_FINDER_QUESTIONS.filter((q) => asked.includes(q.step)).map((q) => {
     const raw = answers[q.field];
     const ids = Array.isArray(raw) ? raw : raw ? [raw] : [];
     const titles = ids.map((id) => q.options.find((o) => o.id === id)?.title ?? id);

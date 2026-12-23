@@ -36,20 +36,24 @@ const PARTIAL_MATCH = {
   payrollGenericMiss: 0.6,
 } as const;
 
-const SCORE_FLOOR = 55;
+export const SCORE_FLOOR = 55;
 const SCORE_CEILING = 98;
 const TOP_RESULTS_COUNT = 3;
 const SECONDARY_RESULTS_COUNT = 4;
 const MAX_MATCHED_FEATURES = 5;
 
 const APPROX_HEADCOUNT: Record<string, number> = {
+  size_1_100: 50,
+  size_101_999: 400,
+  size_1000_plus: 1500,
+  // Earlier four-size answers, still accepted from saved results.
   size_startup: 15,
   size_sme: 60,
   size_midmarket: 250,
   size_enterprise: 1200,
 };
 
-function generateRationale(tool: ToolData, answers: AssessmentAnswers, score: number): string {
+export function generateRationale(tool: ToolData, answers: AssessmentAnswers, score: number): string {
   if ((answers.payrollModel === "payroll_datev" || answers.payrollModel === "payroll_tax_advisor") && (tool.id === "personio" || tool.id === "flair")) {
     return `Scored ${score}% match due to native tax advisor & payroll integration, compliant time recording, and proven European SME adoption.`;
   }
@@ -65,8 +69,9 @@ function generateRationale(tool: ToolData, answers: AssessmentAnswers, score: nu
   return `Scored ${score}% match based on strong alignment with your team size, regional compliance needs, and selected workflow automation criteria.`;
 }
 
-export function calculateRecommendations(answers: AssessmentAnswers, toolList: ToolData[] = TOOL_CATALOG): RecommendationEngineOutput {
-  const scoredTools = toolList
+/** Feature-fit score for every active tool, best first. */
+export function scoreTools(answers: AssessmentAnswers, toolList: ToolData[] = TOOL_CATALOG): ToolRecommendation[] {
+  return toolList
     .filter((tool) => tool.isActive)
     .map((tool) => {
       let totalScore = 0;
@@ -140,6 +145,9 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
         } else {
           totalScore += SCORING_WEIGHTS.payroll * PARTIAL_MATCH.payrollNoEor;
         }
+      } else if (!answers.payrollModel) {
+        // Payroll not asked (ATS or performance goal): neutral partial credit for every tool.
+        totalScore += SCORING_WEIGHTS.payroll * PARTIAL_MATCH.payrollGenericMiss;
       } else {
         if (tool.features.includes(answers.payrollModel) || tool.features.includes("payroll_local_eu")) {
           totalScore += SCORING_WEIGHTS.payroll;
@@ -269,16 +277,29 @@ export function calculateRecommendations(answers: AssessmentAnswers, toolList: T
       };
     })
     .sort((a, b) => b.matchPercentage - a.matchPercentage);
+}
 
+/** Summary line shown above the results. */
+export function summarise(answers: AssessmentAnswers): RecommendationEngineOutput["assessmentSummary"] {
+  return {
+    primaryFocus: STATUS_LABELS[answers.currentStatus] || answers.currentStatus.replace("status_", "").replace("_", " ").toUpperCase(),
+    teamSize: SIZE_LABELS[answers.companySize] || answers.companySize.replace("size_", "").toUpperCase(),
+    regionsCount: answers.regions.length,
+  };
+}
+
+/**
+ * Pure feature scoring across every category (the original engine). The
+ * Tool Finder now uses recommendTools() instead; this stays for comparison
+ * and for the backend API's earlier behaviour.
+ */
+export function calculateRecommendations(answers: AssessmentAnswers, toolList: ToolData[] = TOOL_CATALOG): RecommendationEngineOutput {
+  const scoredTools = scoreTools(answers, toolList);
   const topRecommendations = scoredTools.slice(0, TOP_RESULTS_COUNT);
   const secondaryRecommendations = scoredTools.slice(TOP_RESULTS_COUNT, TOP_RESULTS_COUNT + SECONDARY_RESULTS_COUNT);
 
   return {
-    assessmentSummary: {
-      primaryFocus: STATUS_LABELS[answers.currentStatus] || answers.currentStatus.replace("status_", "").replace("_", " ").toUpperCase(),
-      teamSize: SIZE_LABELS[answers.companySize] || answers.companySize.replace("size_", "").toUpperCase(),
-      regionsCount: answers.regions.length,
-    },
+    assessmentSummary: summarise(answers),
     topRecommendations,
     secondaryRecommendations,
   };

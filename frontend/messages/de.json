@@ -34,7 +34,7 @@
     },
     "toolFinder": {
       "title": "HR Tool Finder — Finden Sie Ihre perfekte HR-Software",
-      "description": "Beantworten Sie 9 Fragen und erhalten Sie Empfehlungen, die über 20+ Plattformen hinweg verglichen werden."
+      "description": "Beantworten Sie bis zu 9 Fragen und erhalten Sie HR-Software-Empfehlungen, die über 20+ Plattformen hinweg verglichen werden."
     },
     "partnerships": {
       "title": "Partnerschaften — Freelancer, HR-Systeme & Anbieter",
@@ -915,39 +915,31 @@
     "heroHeading": "Finden Sie Ihre perfekte\nHR-Software",
     "heroHeadingLine1": "Finden Sie Ihre perfekte",
     "heroHeadingLine2": "HR-Software",
-    "heroSubtitle": "Beantworten Sie 9 Fragen und erhalten Sie Empfehlungen, die über 20+ Plattformen hinweg verglichen werden.",
+    "heroSubtitle": "Beantworten Sie bis zu 9 Fragen und erhalten Sie Empfehlungen, die über 20+ Plattformen hinweg verglichen werden.",
     "startAssessment": "Bewertung starten",
-    "assessmentTitle": "Unabhängige HR-Tool-Bewertung",
-    "assessmentSubtitle": "Beantworten Sie 9 Fragen, um Ihre Top-3-HR-Plattformen zu ermitteln.",
+    "assessmentTitle": "HR-Tool-Bewertung",
+    "assessmentSubtitle": "Beantworten Sie bis zu 9 Fragen, um Ihre Top-3-HR-Plattformen zu ermitteln.",
     "step4Footnote": "* DSGVO-Konformität, EU-Hosting und revisionssichere Audit-Logs sind bei allen verglichenen Systemen standardmäßig vorausgesetzt.",
     "questions": [
       {
-        "badge": "Schritt 01 | Wählen Sie eine Option",
-        "stepIndicator": "1 von 9",
         "title": "Wie viele Mitarbeitende hat Ihre Organisation?",
         "subtitle": "Anbieterarchitektur, Preismodelle und Compliance-Module skalieren direkt mit der Mitarbeiterzahl.",
         "options": [
           {
-            "title": "1–25 Mitarbeitende",
-            "sub": "Frühphasen-Team mit Fokus auf Geschwindigkeit, einfache Abwesenheitsverwaltung und leichte HR-Administration"
+            "title": "1–100 Mitarbeitende",
+            "sub": "Kleine und wachsende Teams, die HR-Administration, Onboarding und Gehaltsexport standardisieren"
           },
           {
-            "title": "26–100 Mitarbeitende",
-            "sub": "Wachsendes KMU, das Onboarding, deutsche Compliance und Gehaltsexport standardisiert"
+            "title": "101–999 Mitarbeitende",
+            "sub": "Skalierende Organisationen mit Berechtigungsrollen, strukturiertem Recruiting und Performance-Zyklen"
           },
           {
-            "title": "101–500 Mitarbeitende",
-            "sub": "Skalierende Organisation mit Bedarf an individuellen Berechtigungsrollen, OKRs und ATS-Pipeline"
-          },
-          {
-            "title": "500+ Mitarbeitende",
+            "title": "1.000+ Mitarbeitende",
             "sub": "Unternehmen mit Multi-Entity-Support, Betriebsrats-Workflows und SSO"
           }
         ]
       },
       {
-        "badge": "Schritt 02 | Mehrfachauswahl möglich",
-        "stepIndicator": "2 von 9",
         "title": "Wo befinden sich Ihre Teammitglieder?",
         "subtitle": "Gewährleistet Einhaltung lokaler Arbeitsgesetze, Arbeitszeitstandards und Gehaltsabrechnung.",
         "options": [
@@ -970,8 +962,6 @@
         ]
       },
       {
-        "badge": "Schritt 03 | Wählen Sie eine Option",
-        "stepIndicator": "3 von 9",
         "title": "Was ist Ihr primäres Softwareziel?",
         "subtitle": "Führen Sie Ihre erste zentrale HR-Software ein oder implementieren Sie ein spezialisiertes Tool?",
         "options": [
@@ -994,8 +984,6 @@
         ]
       },
       {
-        "badge": "Schritt 04 | Mehrfachauswahl möglich",
-        "stepIndicator": "4 von 9",
         "title": "Welche Core-HR-Administrationsfunktionen benötigen Sie?",
         "subtitle": "Wählen Sie die wesentlichen administrativen Workflows für Ihr Team.",
         "options": [
@@ -1018,8 +1006,6 @@
         ]
       },
       {
-        "badge": "Schritt 05 | Wählen Sie eine Option",
-        "stepIndicator": "5 von 9",
         "title": "Wie wird Ihre Gehaltsabrechnung verwaltet?",
         "subtitle": "Wählen Sie Ihren Abrechnungs-Workflow oder Ihr Payroll-Partnermodell.",
         "options": [
@@ -1042,8 +1028,6 @@
         ]
       },
       {
-        "badge": "Schritt 06 | Mehrfachauswahl möglich",
-        "stepIndicator": "6 von 9",
         "title": "Was sind Ihre wichtigsten Recruiting-Prioritäten (ATS)?",
         "subtitle": "Wählen Sie die benötigten Funktionen für Kandidatengewinnung und Pipeline.",
         "options": [
@@ -1070,8 +1054,6 @@
         ]
       },
       {
-        "badge": "Schritt 07 | Mehrfachauswahl möglich",
-        "stepIndicator": "7 von 9",
         "title": "Wie managen Sie Performance & Mitarbeiterentwicklung?",
         "subtitle": "Wählen Sie Ihre gewünschten Performance-Review- und Zielrahmen.",
         "options": [
@@ -1094,8 +1076,6 @@
         ]
       },
       {
-        "badge": "Schritt 08 | Mehrfachauswahl möglich",
-        "stepIndicator": "8 von 9",
         "title": "Was sind Ihre Anforderungen an Zeiterfassung & Anwesenheit?",
         "subtitle": "Gesetzeskonforme Erfassung, Abwesenheitsmanagement und Arbeitszeitmodelle.",
         "options": [
@@ -1118,8 +1098,6 @@
         ]
       },
       {
-        "badge": "Schritt 09 | Mehrfachauswahl möglich",
-        "stepIndicator": "9 von 9",
         "title": "Welche bestehenden Systeme müssen nahtlos integriert werden?",
         "subtitle": "Verbinden Sie Ihre zentrale HR-Plattform mit Ihren bestehenden Geschäfts- und Finanzsystemen.",
         "options": [
@@ -1148,7 +1126,7 @@
     ],
     "wizardIntro": {
       "heading": "Finden Sie Ihre perfekte HR-Software",
-      "subtitle": "Beantworten Sie 9 Fragen und erhalten Sie Empfehlungen, die über 20+ Plattformen hinweg verglichen werden.",
+      "subtitle": "Beantworten Sie bis zu 9 Fragen und erhalten Sie Empfehlungen, die über 20+ Plattformen hinweg verglichen werden.",
       "startButton": "Bewertung starten",
       "time": "Dauert ca. 2 Minuten"
     },
@@ -1210,7 +1188,10 @@
         "company": "Bitte geben Sie Ihr Unternehmen an.",
         "consent": "Bitte bestätigen Sie die Datenschutzerklärung.",
         "submitFailed": "Ihre Bewertung konnte gerade nicht gesendet werden. Bitte versuchen Sie es gleich erneut oder schreiben Sie an info@scaliify.com."
-      }
+      },
+      "stepBadgeSingle": "Schritt {n} | Wählen Sie eine Option",
+      "stepBadgeMulti": "Schritt {n} | Mehrfachauswahl möglich",
+      "stepOf": "{current} von {total}"
     },
     "integrations": {
       "headingPart1": "Verbinden Sie die Tools, die Sie bereits nutzen",

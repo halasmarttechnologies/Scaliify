@@ -2,7 +2,7 @@ import type { AssessmentAnswers, LeadContact, ToolRecommendation } from "@scalii
 import { buildToolFinderEmail, describeAnswers, sendToolFinderNotificationEmail } from "../toolFinderEmail";
 
 const answers: AssessmentAnswers = {
-  companySize: "size_sme",
+  companySize: "size_1_100",
   regions: ["region_dach", "region_mena"],
   currentStatus: "status_dedicated_ats",
   coreHrNeeds: [],
@@ -27,10 +27,10 @@ const recs = [
 ] as ToolRecommendation[];
 
 describe("describeAnswers", () => {
-  it("shows the wording the visitor saw, not option IDs", () => {
-    const lines = describeAnswers(answers);
-    expect(lines).toHaveLength(9);
-    expect(lines[0].answer).toBe("26 – 100 Employees");
+  it("lists only the questions the visitor's goal asked, in the wording they saw", () => {
+    const lines = describeAnswers(answers); // ATS goal: size, regions, goal, recruiting, stack
+    expect(lines).toHaveLength(5);
+    expect(lines[0].answer).toBe("1 – 100 Employees");
     expect(lines[1].answer).toContain("DACH");
     expect(lines[1].answer).toContain("MENA");
     expect(lines[2].answer).not.toContain("status_");
@@ -57,7 +57,7 @@ describe("buildToolFinderEmail", () => {
   });
 
   it("includes contact details, recommendations and every answer", () => {
-    for (const part of ["ada@example.com", "Ashby (Recruiting) – 91% match", "Greenhouse (Recruiting) – 84% match", "26 – 100 Employees"]) {
+    for (const part of ["ada@example.com", "Ashby (Recruiting) – 91% match", "Greenhouse (Recruiting) – 84% match", "1 – 100 Employees"]) {
       expect(email.text).toContain(part);
     }
     expect(email.text).toContain("Job title: Not specified");

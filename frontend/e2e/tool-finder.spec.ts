@@ -73,4 +73,39 @@ test.describe("Tool Finder", () => {
     // The vendor's demo page (not just its homepage), with Scaliify UTM tags.
     await expect(demo).toHaveAttribute("href", /^https:\/\/www\.personio\.com\/demo\/\?utm_source=scaliify.*utm_campaign=tool_finder_results/);
   });
+
+  test("size question offers the three agreed bands", async ({ page }) => {
+    await page.goto("/en/tool-finder");
+    const wizard = page.locator("#tool-finder-tool");
+    await wizard.getByRole("button", { name: "Start Assessment" }).click();
+    for (const band of ["1 – 100 Employees", "101 – 999 Employees", "1,000+ Employees"]) {
+      await expect(wizard.getByRole("button", { name: band })).toBeVisible();
+    }
+    await expect(wizard.getByText(/1 – 25 Employees|500\+ Employees/)).toHaveCount(0);
+  });
+
+  test("an ATS seeker answers five questions: recruiting and stack, no core HR or payroll", async ({ page }) => {
+    await page.goto("/en/tool-finder");
+    const wizard = page.locator("#tool-finder-tool");
+    await wizard.getByRole("button", { name: "Start Assessment" }).click();
+    await wizard.getByRole("button", { name: "Continue" }).click(); // size → region
+    await wizard.getByRole("button", { name: "Continue" }).click(); // region → goal
+    await wizard.getByRole("button", { name: /Specialist ATS \/ Recruiting/ }).click();
+
+    await expect(wizard.getByText("3 of 5")).toBeVisible();
+    await wizard.getByRole("button", { name: "Continue" }).click();
+    await expect(wizard.getByText("4 of 5")).toBeVisible();
+    await expect(wizard.getByRole("heading", { name: /Recruiting \(ATS\) priorities/ })).toBeVisible();
+
+    await wizard.getByRole("button", { name: "Continue" }).click();
+    await expect(wizard.getByText("5 of 5")).toBeVisible();
+    await expect(wizard.getByRole("button", { name: "Calculate Recommendations" })).toBeVisible();
+
+    // Back goes straight to recruiting, then to the goal: core HR and payroll never appear.
+    await wizard.getByRole("button", { name: "Previous question" }).click();
+    await expect(wizard.getByText("4 of 5")).toBeVisible();
+    await wizard.getByRole("button", { name: "Previous question" }).click();
+    await expect(wizard.getByText("3 of 5")).toBeVisible();
+  });
 });
+

@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Check, ChevronRight, ChevronLeft } from "lucide-react";
 import { AssessmentAnswers } from "@/lib/api";
+import { wizardStepsFor } from "@scaliify/shared";
 import { useToolFinderPersistence } from "@/hooks/useToolFinderPersistence";
 import { WizardIntro } from "./WizardIntro";
 import { WizardQuestionStep } from "./WizardQuestionStep";
@@ -45,6 +46,12 @@ export function ToolFinderWizard() {
     submitAssessment,
     retakeAssessment,
   } = useToolFinderPersistence();
+
+  // Steps on this visitor's path: the goal decides which questions are asked.
+  const pathSteps = wizardStepsFor(answers.currentStatus);
+  const visibleSteps = STEP_METADATA.filter((meta) => pathSteps.includes(meta.step));
+  const questionCount = pathSteps.length - 1;
+  const position = pathSteps.indexOf(currentStep) + 1;
 
   const [isCalculating, setIsCalculating] = React.useState<boolean>(false);
   const [calculatingStep, setCalculatingStep] = React.useState<number>(0);
@@ -203,7 +210,7 @@ export function ToolFinderWizard() {
         {/* Step Progress Tab Strip */}
         <div className="w-full bg-brand-dark rounded-2xl border border-white/10 p-2.5 sm:p-3 overflow-x-auto select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2 min-w-max">
-            {STEP_METADATA.map((meta) => {
+            {visibleSteps.map((meta, index) => {
               const isCompleted = meta.step < currentStep;
               const isCurrent = meta.step === currentStep;
 
@@ -223,7 +230,7 @@ export function ToolFinderWizard() {
                   {isCurrent && (
                     <span className="absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-white/70 to-transparent rounded-t-full pointer-events-none" />
                   )}
-                  <span className="relative z-10 font-bold">{meta.step < 10 ? `0${meta.step}` : meta.step}</span>
+                  <span className="relative z-10 font-bold">{String(index + 1).padStart(2, "0")}</span>
                   <span className="relative z-10">{t(`wizard.steps.${meta.key}`)}</span>
                   {isCompleted && <Check className="w-3 h-3 text-brand-teal shrink-0" />}
                 </button>
@@ -238,6 +245,8 @@ export function ToolFinderWizard() {
             {currentStep >= 1 && currentStep <= 9 && (
               <WizardQuestionStep
                 currentStep={currentStep}
+                position={position}
+                total={questionCount}
                 answers={answers}
                 setAnswers={setAnswers}
                 toggleArrayItem={toggleArrayItem}

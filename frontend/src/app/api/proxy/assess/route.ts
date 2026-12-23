@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { calculateRecommendations, toolFinderAssessmentSubmissionSchema } from "@scaliify/shared";
+import { recommendTools, toolFinderAssessmentSubmissionSchema } from "@scaliify/shared";
 import { guardJsonRequest } from "@/lib/apiGuard";
 import { sendToolFinderNotificationEmail } from "@/lib/toolFinderEmail";
 
@@ -53,7 +53,8 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const result = calculateRecommendations(answers);
+  // Goal-based, ranked by the client's table (shared/src/rankedRecommendations.ts).
+  const result = recommendTools(answers);
   const sent = await sendToolFinderNotificationEmail(lead, answers, result.topRecommendations);
 
   if (!sent.success) {

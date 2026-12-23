@@ -13,8 +13,6 @@ interface TranslatedOption {
 }
 
 interface TranslatedQuestion {
-  badge: string;
-  stepIndicator: string;
   title: string;
   subtitle: string;
   options: TranslatedOption[];
@@ -22,12 +20,15 @@ interface TranslatedQuestion {
 
 interface WizardQuestionStepProps {
   currentStep: number;
+  /** 1-based position of this question on the visitor's path, and the path's length. */
+  position: number;
+  total: number;
   answers: AssessmentAnswers;
   setAnswers: React.Dispatch<React.SetStateAction<AssessmentAnswers>>;
   toggleArrayItem: (key: keyof AssessmentAnswers, value: string) => void;
 }
 
-export function WizardQuestionStep({ currentStep, answers, setAnswers, toggleArrayItem }: WizardQuestionStepProps) {
+export function WizardQuestionStep({ currentStep, position, total, answers, setAnswers, toggleArrayItem }: WizardQuestionStepProps) {
   const t = useTranslations("toolFinder");
   const activeQuestion = TOOL_FINDER_QUESTIONS.find((q) => q.step === currentStep);
 
@@ -37,8 +38,9 @@ export function WizardQuestionStep({ currentStep, answers, setAnswers, toggleArr
   const translatedQuestions = t.raw("questions") as TranslatedQuestion[];
   const translatedQuestion = translatedQuestions[currentStep - 1] as TranslatedQuestion | undefined;
 
-  const displayBadge = translatedQuestion?.badge ?? activeQuestion.badge;
-  const displayStepIndicator = translatedQuestion?.stepIndicator ?? activeQuestion.stepIndicator;
+  const stepNumber = String(position).padStart(2, "0");
+  const displayBadge = t(activeQuestion.isMultiSelect ? "wizard.stepBadgeMulti" : "wizard.stepBadgeSingle", { n: stepNumber });
+  const displayStepIndicator = t("wizard.stepOf", { current: position, total });
   const displayTitle = translatedQuestion?.title ?? activeQuestion.title;
   const displaySubtitle = translatedQuestion?.subtitle ?? activeQuestion.subtitle;
 

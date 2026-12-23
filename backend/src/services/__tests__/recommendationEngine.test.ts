@@ -143,7 +143,7 @@ describe("RecommendationEngine.calculate", () => {
       [makeTool()]
     );
     expect(result.assessmentSummary.primaryFocus).toBe("REPLACING HRIS");
-    expect(result.assessmentSummary.teamSize).toBe("ENTERPRISE (1000+)");
+    expect(result.assessmentSummary.teamSize).toBe("500+ EMPLOYEES");
     expect(result.assessmentSummary.regionsCount).toBe(2);
   });
 

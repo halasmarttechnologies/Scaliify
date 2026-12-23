@@ -7,7 +7,7 @@ import { LeadService } from "../services/leadService.js";
 import { sendSuccess, sendError } from "../utils/response.js";
 import { db, schema } from "../db/index.js";
 import { initialToolsData } from "../db/seeds/tools.seed.js";
-import type { ToolData } from "@scaliify/shared";
+import { SIZE_LABELS, type ToolData } from "@scaliify/shared";
 import { EmailService } from "../services/emailService.js";
 
 export class ToolFinderController {
@@ -32,7 +32,7 @@ export class ToolFinderController {
       }
 
       // 3. Compute Ranked Recommendations via Scoring Engine
-      const results = RecommendationEngine.calculate(answers, toolCatalog as unknown as ToolData[]);
+      const results = RecommendationEngine.recommend(answers, toolCatalog as unknown as ToolData[]);
 
       // 4. Persist Lead and Submission
       // req.ip honours the `trust proxy` setting; the raw x-forwarded-for header
@@ -80,13 +80,6 @@ export class ToolFinderController {
       }
 
       // Reconstruct summary data based on answers
-      const teamSizeLabels: Record<string, string> = {
-        size_startup: "1–25 employees",
-        size_sme: "26–100 employees",
-        size_midmarket: "101–500 employees",
-        size_enterprise: "500+ employees",
-      };
-
       const primaryFocusLabels: Record<string, string> = {
         status_scratch: "All-in-One HRIS",
         status_replace_hris: "HRIS Upgrade & Automation",
@@ -96,7 +89,7 @@ export class ToolFinderController {
 
       const assessmentSummary = {
         primaryFocus: primaryFocusLabels[submission.answers?.currentStatus] || "All-in-One HRIS",
-        teamSize: teamSizeLabels[submission.answers?.companySize] || "Mid-Market",
+        teamSize: SIZE_LABELS[submission.answers?.companySize] || "Mid-Market",
         regionsCount: submission.answers?.regions?.length || 1,
       };
 

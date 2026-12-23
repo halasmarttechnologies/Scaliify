@@ -8,8 +8,6 @@ export interface QuestionOption {
 
 export interface QuestionStepConfig {
   step: number;
-  badge: string;
-  stepIndicator: string;
   title: string;
   subtitle: string;
   field: keyof AssessmentAnswers;
@@ -20,23 +18,18 @@ export interface QuestionStepConfig {
 export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   {
     step: 1,
-    badge: "Step 01 | Choose One",
-    stepIndicator: "1 of 9",
     title: "How many employees are in your organization?",
     subtitle: "Vendor architecture, pricing models, and compliance modules scale directly with headcount.",
     field: "companySize",
     isMultiSelect: false,
     options: [
-      { id: "size_startup", title: "1 – 25 Employees", sub: "Early-stage team prioritizing speed, simple leave, and light HR administration" },
-      { id: "size_sme", title: "26 – 100 Employees", sub: "Growing SME standardizing onboarding, German compliance, and payroll export" },
-      { id: "size_midmarket", title: "101 – 500 Employees", sub: "Scaling organization requiring custom permission roles, OKRs, and ATS pipeline" },
-      { id: "size_enterprise", title: "500+ Employees", sub: "Enterprise requiring multi-entity support, works council workflows, and SSO" },
+      { id: "size_1_100", title: "1 – 100 Employees", sub: "Small and growing teams standardising HR admin, onboarding and payroll export" },
+      { id: "size_101_999", title: "101 – 999 Employees", sub: "Scaling organisations needing permission roles, structured hiring and performance cycles" },
+      { id: "size_1000_plus", title: "1,000+ Employees", sub: "Enterprises needing multi-entity support, works council workflows and SSO" },
     ],
   },
   {
     step: 2,
-    badge: "Step 02 | Select All That Apply",
-    stepIndicator: "2 of 9",
     title: "Where are your team members located?",
     subtitle: "Ensures compliance with local employment law, working time standards, and payroll processing.",
     field: "regions",
@@ -50,8 +43,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 3,
-    badge: "Step 03 | Choose One",
-    stepIndicator: "3 of 9",
     title: "What is your primary software goal?",
     subtitle: "Are you introducing your first central HR software or implementing a specialized tool?",
     field: "currentStatus",
@@ -65,8 +56,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 4,
-    badge: "Step 04 | Select All That Apply",
-    stepIndicator: "4 of 9",
     title: "Which Core HR Administration features do you need?",
     subtitle: "Select the essential administrative workflows for your team.",
     field: "coreHrNeeds",
@@ -80,8 +69,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 5,
-    badge: "Step 05 | Choose One",
-    stepIndicator: "5 of 9",
     title: "How is your payroll managed?",
     subtitle: "Select your accounting workflow or payroll partner model.",
     field: "payrollModel",
@@ -95,8 +82,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 6,
-    badge: "Step 06 | Select All That Apply",
-    stepIndicator: "6 of 9",
     title: "What are your key Recruiting (ATS) priorities?",
     subtitle: "Select candidate hiring and pipeline capabilities required.",
     field: "recruitingNeeds",
@@ -111,8 +96,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 7,
-    badge: "Step 07 | Select All That Apply",
-    stepIndicator: "7 of 9",
     title: "How do you manage Performance & Employee Growth?",
     subtitle: "Select your desired performance review and goal frameworks.",
     field: "performanceNeeds",
@@ -126,8 +109,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 8,
-    badge: "Step 08 | Select All That Apply",
-    stepIndicator: "8 of 9",
     title: "What are your Time & Attendance needs?",
     subtitle: "Compliant tracking, leave management, and work schedules.",
     field: "timeAttendanceNeeds",
@@ -141,8 +122,6 @@ export const TOOL_FINDER_QUESTIONS: QuestionStepConfig[] = [
   },
   {
     step: 9,
-    badge: "Step 09 | Select All That Apply",
-    stepIndicator: "9 of 9",
     title: "Which existing systems must integrate seamlessly?",
     subtitle: "Connect your core HR hub with your existing business and financial software.",
     field: "integrations",

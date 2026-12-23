@@ -27,18 +27,18 @@ export const SIZE_BANDS: { id: SizeBand; label: string; min: number; max: number
   { id: "1000+", label: "1,000+ employees", min: 1000, max: null },
 ];
 
-/**
- * Size band for the wizard's current size answer. The wizard still asks four
- * sizes (1–25, 26–100, 101–500, 500+); "500+" maps to 1,000+ until the
- * question itself switches to the three bands.
- */
+/** Size band for a size answer. The wizard asks the three bands; the four
+ *  earlier values (1–25, 26–100, 101–500, 500+) are mapped for saved results. */
 export function sizeBandFor(companySize: AssessmentAnswers["companySize"]): SizeBand {
   switch (companySize) {
+    case "size_1_100":
     case "size_startup":
     case "size_sme":
       return "1-100";
+    case "size_101_999":
     case "size_midmarket":
       return "101-999";
+    case "size_1000_plus":
     case "size_enterprise":
       return "1000+";
   }

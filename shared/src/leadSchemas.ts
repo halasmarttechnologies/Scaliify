@@ -30,7 +30,16 @@ function stripTags(value: string): string {
 // in frontend/src/data/toolFinderQuestions.ts
 // ─────────────────────────────────────────────────────────────
 
-const COMPANY_SIZE_VALUES = ["size_startup", "size_sme", "size_midmarket", "size_enterprise"] as const;
+// The three bands asked today, plus the four earlier values so saved results stay valid.
+const COMPANY_SIZE_VALUES = [
+  "size_1_100",
+  "size_101_999",
+  "size_1000_plus",
+  "size_startup",
+  "size_sme",
+  "size_midmarket",
+  "size_enterprise",
+] as const;
 
 const REGION_VALUES = ["region_dach", "region_uk_europe", "region_global", "region_north_america", "region_mena"] as const;
 
@@ -122,10 +131,12 @@ export const assessmentAnswersSchema = z.object({
     .max(5, "Maximum 5 core HR needs allowed")
     .default([]),
 
-  // Step 5
-  payrollModel: z.enum(PAYROLL_MODEL_VALUES, {
-    errorMap: () => ({ message: "Please select a valid payroll model" }),
-  }),
+  // Step 5 — not asked when the goal is an ATS or performance tool only
+  payrollModel: z
+    .enum(PAYROLL_MODEL_VALUES, {
+      errorMap: () => ({ message: "Please select a valid payroll model" }),
+    })
+    .optional(),
 
   // Step 6 — strict enum array
   recruitingNeeds: z
