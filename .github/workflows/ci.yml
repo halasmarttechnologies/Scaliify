@@ -58,7 +58,7 @@ jobs:
         run: npm run build:backend
       - name: Package the frontend build for the test stage
         run: tar -czf frontend-build.tgz --exclude=frontend/.next/cache frontend/.next
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: frontend-build
           path: frontend-build.tgz
@@ -98,7 +98,7 @@ jobs:
       - name: Notify test outcome
         if: always()
         run: node scripts/ci/test-summary.mjs "Unit tests" backend/reports/unit-junit.xml frontend/reports/unit-junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: unit-test-reports
@@ -133,7 +133,7 @@ jobs:
       - name: Notify test outcome
         if: always()
         run: node scripts/ci/test-summary.mjs "End-to-end tests (desktop + mobile Chrome)" frontend/reports/e2e-junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
