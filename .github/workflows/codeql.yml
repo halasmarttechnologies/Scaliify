@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read # needed to upload results and to scan the workflow files
       contents: read
       security-events: write
     steps:
