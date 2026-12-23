@@ -9,8 +9,11 @@
 //      frontend/.env.local, never overwriting a value that is already there.
 // Safe to run again: existing fields and values are left alone. The token is
 // never printed.
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
+// Imported as a module (not read from disk at run time) so the field
+// definitions are part of the script itself.
+import definitions from "../../frontend/src/lib/ghl/custom-fields.json" with { type: "json" };
 
 const ENV_PATH = "frontend/.env.local";
 const API = "https://services.leadconnectorhq.com";
@@ -22,9 +25,15 @@ const fail = (message) => {
   process.exit(1);
 };
 
-if (!existsSync(ENV_PATH)) fail(`${ENV_PATH} not found. Create it with the values from docs/GHL-SETUP.md, step 7.`);
+// Read once, without checking first (no gap between a check and the read).
+let envText = "";
+try {
+  envText = readFileSync(ENV_PATH, "utf8");
+} catch {
+  fail(`${ENV_PATH} not found. Create it with the values from docs/GHL-SETUP.md, step 7.`);
+}
 const env = Object.fromEntries(
-  readFileSync(ENV_PATH, "utf8")
+  envText
     .split(/\r?\n/)
     .map((line) => line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/))
     .filter(Boolean)
@@ -65,14 +74,19 @@ const loc = location.data.location ?? location.data;
 console.log(`✔ Connected to sub-account "${loc.name ?? locationId}"`);
 
 // 2. Custom fields
-const { folder: folderName, fields } = JSON.parse(readFileSync("frontend/src/lib/ghl/custom-fields.json", "utf8"));
-const folder = await ghl("POST", "/custom-fields/", { objectKey: "contact", documentType: "FOLDER", name: folderName });
-const folderId = folder.data?.field?.id ?? folder.data?.id ?? folder.data?.customField?.id;
-if (!folder.ok || !folderId) fail(`Cannot create the "${folderName}" field folder. ${explain(folder, "locations/customFields.write")}`);
-
-const existing = await ghl("GET", "/custom-fields/?objectKey=contact&limit=1000&fields=id,fieldKey,name");
+const { folder: folderName, fields } = definitions;
+const existing = await ghl("GET", "/custom-fields/?objectKey=contact&limit=1000");
 if (!existing.ok) fail(`Cannot list custom fields. ${explain(existing, "locations/customFields.readonly")}`);
-const existingKeys = new Set((existing.data.customFields ?? []).map((f) => String(f.fieldKey ?? "").replace(/^contact\./, "")));
+const existingFields = existing.data.customFields ?? [];
+const existingKeys = new Set(existingFields.map((f) => String(f.fieldKey ?? "").replace(/^contact\./, "")));
+
+// Reuse the folder if it is already there, otherwise create it.
+let folderId = existingFields.find((f) => f.documentType === "FOLDER" && f.name === folderName)?.id;
+if (!folderId) {
+  const folder = await ghl("POST", "/custom-fields/", { objectKey: "contact", documentType: "FOLDER", name: folderName });
+  folderId = folder.data?.field?.id ?? folder.data?.id ?? folder.data?.customField?.id;
+  if (!folder.ok || !folderId) fail(`Cannot create the "${folderName}" field folder. ${explain(folder, "locations/customFields.write")}`);
+}
 
 let created = 0;
 for (const field of fields) {
