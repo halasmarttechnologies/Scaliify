@@ -52,7 +52,7 @@ jobs:
       name: Preview
       url: ${{ steps.deploy.outputs.url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-node@v4
@@ -95,7 +95,7 @@ jobs:
     env:
       WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Deploy exactly the commit CI verified (or the ref chosen by hand).
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
