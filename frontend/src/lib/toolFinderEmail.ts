@@ -13,15 +13,21 @@ export interface AnswerLine {
   answer: string;
 }
 
+/** One answer in the wording the visitor saw ("" when the question was not answered). */
+export function answerFor(answers: AssessmentAnswers, field: keyof AssessmentAnswers): string {
+  const question = TOOL_FINDER_QUESTIONS.find((q) => q.field === field);
+  const raw = answers[field];
+  const ids = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  return ids.map((id) => question?.options.find((o) => o.id === id)?.title ?? id).join(", ");
+}
+
 /** The questions this visitor was asked (their goal's path), in the wording they saw. */
 export function describeAnswers(answers: AssessmentAnswers): AnswerLine[] {
   const asked = questionStepsFor(answers.currentStatus);
-  return TOOL_FINDER_QUESTIONS.filter((q) => asked.includes(q.step)).map((q) => {
-    const raw = answers[q.field];
-    const ids = Array.isArray(raw) ? raw : raw ? [raw] : [];
-    const titles = ids.map((id) => q.options.find((o) => o.id === id)?.title ?? id);
-    return { question: q.title, answer: titles.length ? titles.join(", ") : "Not answered" };
-  });
+  return TOOL_FINDER_QUESTIONS.filter((q) => asked.includes(q.step)).map((q) => ({
+    question: q.title,
+    answer: answerFor(answers, q.field) || "Not answered",
+  }));
 }
 
 function goalLabel(answers: AssessmentAnswers): string {

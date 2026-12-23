@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { directLeadBodySchema } from "@scaliify/shared";
 import { sendLeadNotificationEmail } from "@/lib/email";
 import { guardJsonRequest } from "@/lib/apiGuard";
+import { leadFormFromSource, syncLeadToGhl } from "@/lib/ghl/sync";
 
 const BACKEND_URL =
   process.env.BACKEND_URL ??
@@ -23,6 +24,15 @@ export async function POST(req: NextRequest) {
 
   const lead = guarded.data;
 
+  // GoHighLevel runs alongside the existing capture paths below; the lead
+  // counts as captured when any of them succeeds.
+  const ghlSync = syncLeadToGhl({ form: leadFormFromSource(lead.source), lead, origin: req.nextUrl.origin });
+  const ghlCaptured = async () => {
+    const ghl = await ghlSync;
+    if (ghl.warnings.length) console.warn("[Leads] GHL follow-up steps incomplete:", ghl.warnings.join(" | "));
+    return ghl.status === "synced";
+  };
+
   if (BACKEND_URL) {
     try {
       const controller = new AbortController();
@@ -39,6 +49,7 @@ export async function POST(req: NextRequest) {
       const data = await upstream.json().catch(() => null);
 
       if (upstream.ok) {
+        await ghlSync;
         return NextResponse.json(
           data || { success: true, message: "Lead received successfully" },
           { status: upstream.status }
@@ -63,10 +74,12 @@ export async function POST(req: NextRequest) {
   // Fallback for serverless deployments with no external backend. This is only
   // a success if the notification actually goes out — otherwise the lead is
   // lost and the visitor must be told, not shown a false confirmation.
+  const inGhl = await ghlCaptured();
+
   if (process.env.RESEND_API_KEY) {
     try {
       const sent = await sendLeadNotificationEmail(lead);
-      if (sent.success) {
+      if (sent.success || inGhl) {
         return NextResponse.json(
           { success: true, message: "Lead received successfully" },
           { status: 201 }
@@ -76,8 +89,12 @@ export async function POST(req: NextRequest) {
     } catch (emailErr) {
       console.error("[Proxy] Resend notification threw:", emailErr);
     }
-  } else {
+  } else if (!inGhl) {
     console.error("[Proxy] No BACKEND_URL reachable and RESEND_API_KEY is unset — lead cannot be captured.");
+  }
+
+  if (inGhl) {
+    return NextResponse.json({ success: true, message: "Lead received successfully" }, { status: 201 });
   }
 
   return NextResponse.json(

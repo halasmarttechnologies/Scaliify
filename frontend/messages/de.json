@@ -1335,5 +1335,13 @@
     "newsletter": "Ja, senden Sie mir den monatlichen HR-Insights-Newsletter von Scaliify. Ich kann mich jederzeit abmelden.",
     "required": "Bitte bestätigen Sie die Datenschutzerklärung.",
     "vendorSharing": "Meine Angaben an die empfohlenen Anbieter weitergeben, damit sie mich für eine Demo kontaktieren können (optional)."
+  },
+  "newsletterConfirm": {
+    "successTitle": "Abonnement bestätigt",
+    "successText": "Vielen Dank! Sie erhalten unsere monatlichen HR-Insights per E-Mail. Sie können sich jederzeit abmelden.",
+    "errorTitle": "Wir konnten Ihr Abonnement nicht bestätigen",
+    "invalidText": "Dieser Bestätigungslink ist ungültig oder unvollständig. Bitte melden Sie sich erneut auf unserer Website an.",
+    "errorText": "Bei uns ist etwas schiefgelaufen. Bitte klicken Sie in ein paar Minuten erneut auf den Link in der E-Mail.",
+    "backHome": "Zur Startseite"
   }
 }

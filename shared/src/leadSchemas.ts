@@ -249,6 +249,8 @@ export const leadContactSchema = z.object({
   // Tool Finder only, optional and unticked: may the lead be passed to the
   // vendors we recommended? Never assumed from the privacy tick.
   vendorSharingOptIn: z.boolean().optional(),
+  /** Site language the form was sent from; emails to the lead use it. */
+  locale: z.enum(["en", "de"]).optional(),
 });
 
 // ─────────────────────────────────────────────────────────────
@@ -272,6 +274,7 @@ export const newsletterSignupSchema = z.object({
   email: leadContactSchema.shape.email,
   privacyConsent: leadContactSchema.shape.privacyConsent,
   source: z.string().trim().max(100).optional(),
+  locale: leadContactSchema.shape.locale,
 });
 
 // ─────────────────────────────────────────────────────────────

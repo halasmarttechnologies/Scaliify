@@ -1,0 +1,23 @@
+{
+  "folder": "Scaliify website",
+  "fields": [
+    { "key": "website_form", "name": "Website: form", "dataType": "TEXT" },
+    { "key": "website_language", "name": "Website: language", "dataType": "TEXT" },
+    { "key": "website_message", "name": "Website: message", "dataType": "LARGE_TEXT" },
+    { "key": "consent_privacy_at", "name": "Consent: privacy policy accepted at", "dataType": "TEXT" },
+    { "key": "consent_newsletter", "name": "Consent: newsletter", "dataType": "TEXT" },
+    { "key": "consent_vendor_sharing", "name": "Consent: share with recommended vendors", "dataType": "TEXT" },
+    { "key": "tool_finder_goal", "name": "Tool Finder: goal", "dataType": "TEXT" },
+    { "key": "tool_finder_category", "name": "Tool Finder: category", "dataType": "TEXT" },
+    { "key": "tool_finder_company_size", "name": "Tool Finder: company size", "dataType": "TEXT" },
+    { "key": "tool_finder_regions", "name": "Tool Finder: regions", "dataType": "TEXT" },
+    { "key": "tool_finder_core_hr_needs", "name": "Tool Finder: core HR needs", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_payroll", "name": "Tool Finder: payroll", "dataType": "TEXT" },
+    { "key": "tool_finder_recruiting_needs", "name": "Tool Finder: recruiting needs", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_performance_needs", "name": "Tool Finder: performance needs", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_time_needs", "name": "Tool Finder: time management needs", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_integrations", "name": "Tool Finder: systems to integrate", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_recommendations", "name": "Tool Finder: top recommendations", "dataType": "LARGE_TEXT" },
+    { "key": "tool_finder_submitted_at", "name": "Tool Finder: submitted at", "dataType": "TEXT" }
+  ]
+}

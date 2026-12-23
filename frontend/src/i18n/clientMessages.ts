@@ -4,7 +4,7 @@ import type { AbstractIntlMessages } from "next-intl";
  * Namespaces that are only ever read on the server, via getTranslations() in
  * generateMetadata(). Shipping them to the browser is pure weight.
  */
-const SERVER_ONLY = ["metadata"] as const;
+const SERVER_ONLY = ["metadata", "newsletterConfirm"] as const;
 
 /**
  * Namespaces no component reads. The pages they were written for (About,

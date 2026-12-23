@@ -26,6 +26,8 @@ export interface LeadContact {
   newsletterOptIn?: boolean;
   /** Optional Tool Finder tick: share the details with the recommended vendors. */
   vendorSharingOptIn?: boolean;
+  /** Site language the form was sent from. */
+  locale?: "en" | "de";
 }
 
 export interface ToolRecommendation {

@@ -8,6 +8,11 @@ import type { AssessmentAnswers, LeadContact, ToolFinderResponse } from "@scalii
  */
 const API_BASE = "/api/proxy";
 
+/** Language of the page the form is on (<html lang>), sent so emails to the visitor match it. */
+function pageLocale(): "en" | "de" {
+  return typeof document !== "undefined" && document.documentElement.lang === "de" ? "de" : "en";
+}
+
 export function isSafeHttpUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
@@ -35,7 +40,7 @@ export async function submitToolFinderAssessment(
     const response = await fetch(`${API_BASE}/assess`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ answers, lead }),
+      body: JSON.stringify({ answers, lead: { ...lead, locale: pageLocale() } }),
     });
     const body = await response.json().catch(() => null);
 
@@ -118,7 +123,7 @@ export async function submitLead(data: {
     const response = await fetch(`${API_BASE}/leads`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, locale: pageLocale() }),
     });
 
     if (response.ok) {
@@ -142,7 +147,7 @@ export async function subscribeToNewsletter(data: {
     const response = await fetch(`${API_BASE}/newsletter`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, locale: pageLocale() }),
     });
     if (response.ok) return { success: true };
     const body = await response.json().catch(() => null);

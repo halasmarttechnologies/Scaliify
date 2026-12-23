@@ -7,10 +7,10 @@ import {
   ExternalLink,
   CalendarCheck,
 } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { ToolRecommendation, isSafeHttpUrl } from "@/lib/api";
 import { withUtm } from "@/lib/utm";
+import { ConsultationLink } from "./ConsultationLink";
 import type { ToolFinderResponse } from "@/lib/api";
 
 interface WizardResultsProps {
@@ -121,13 +121,10 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
                 </a>
               )}
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-brand-teal text-black hover:bg-[#6ec2ba] font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-colors text-center shadow-sm"
-              >
+              <ConsultationLink className="inline-flex items-center justify-center gap-2 bg-brand-teal text-black hover:bg-[#6ec2ba] font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-colors text-center shadow-sm">
                 <CalendarCheck className="w-4 h-4 text-black" />
                 <span>{t("wizardResults.bookConsultation")}</span>
-              </Link>
+              </ConsultationLink>
             </div>
           </div>
         ))}
@@ -143,12 +140,9 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
             {t("wizardResults.advisoryText")}
           </p>
         </div>
-        <Link
-          href="/contact"
-          className="shrink-0 bg-brand-teal text-black hover:bg-[#6ec2ba] font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition-colors w-full sm:w-auto text-center shadow-sm"
-        >
+        <ConsultationLink className="shrink-0 bg-brand-teal text-black hover:bg-[#6ec2ba] font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition-colors w-full sm:w-auto text-center shadow-sm">
           {t("wizardResults.advisoryCta")}
-        </Link>
+        </ConsultationLink>
       </div>
     </div>
   );

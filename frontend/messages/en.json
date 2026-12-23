@@ -1335,5 +1335,13 @@
     "newsletter": "Yes, send me Scaliify's monthly HR insights newsletter. I can unsubscribe at any time.",
     "required": "Please tick the box to accept the privacy policy.",
     "vendorSharing": "Share my details with the recommended vendors so they can contact me about a demo (optional)."
+  },
+  "newsletterConfirm": {
+    "successTitle": "Subscription confirmed",
+    "successText": "Thank you! You will receive our monthly HR insights by email. You can unsubscribe at any time.",
+    "errorTitle": "We could not confirm your subscription",
+    "invalidText": "This confirmation link is invalid or incomplete. Please sign up again on our website.",
+    "errorText": "Something went wrong on our side. Please click the link in the email again in a few minutes.",
+    "backHome": "Back to the homepage"
   }
 }

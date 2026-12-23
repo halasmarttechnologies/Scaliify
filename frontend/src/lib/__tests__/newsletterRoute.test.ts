@@ -2,7 +2,9 @@ import { NextRequest } from "next/server";
 import { vi } from "vitest";
 
 const sendEmail = vi.hoisted(() => vi.fn());
+const syncGhl = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/email", () => ({ sendLeadNotificationEmail: sendEmail }));
+vi.mock("@/lib/ghl/sync", () => ({ syncLeadToGhl: syncGhl }));
 
 import { POST } from "@/app/api/proxy/newsletter/route";
 
@@ -18,7 +20,10 @@ function post(body: unknown) {
 
 const valid = { firstName: "Ada", email: "ada@example.com", privacyConsent: true };
 
-beforeEach(() => sendEmail.mockReset());
+beforeEach(() => {
+  sendEmail.mockReset();
+  syncGhl.mockReset().mockResolvedValue({ status: "skipped", warnings: [] });
+});
 
 describe("POST /api/proxy/newsletter", () => {
   it("emails the signup to the team with newsletter consent recorded", async () => {
@@ -41,5 +46,15 @@ describe("POST /api/proxy/newsletter", () => {
     const res = await post({ ...valid, privacyConsent: false });
     expect(res.status).toBe(422);
     expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("captures the signup through GHL (with double opt-in) even if the team email fails", async () => {
+    sendEmail.mockResolvedValue({ success: false, error: "down" });
+    syncGhl.mockResolvedValue({ status: "synced", contactId: "c1", warnings: [] });
+    const res = await post({ ...valid, locale: "de" });
+    expect(res.status).toBe(201);
+    expect(syncGhl).toHaveBeenCalledWith(
+      expect.objectContaining({ form: "newsletter", lead: expect.objectContaining({ newsletterOptIn: true, locale: "de" }) })
+    );
   });
 });

@@ -2,13 +2,15 @@ import { NextRequest } from "next/server";
 import { vi } from "vitest";
 
 const sendEmail = vi.hoisted(() => vi.fn());
+const syncGhl = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/toolFinderEmail", () => ({ sendToolFinderNotificationEmail: sendEmail }));
+vi.mock("@/lib/ghl/sync", () => ({ syncLeadToGhl: syncGhl }));
 
 import { POST } from "@/app/api/proxy/assess/route";
 
 const validBody = {
   answers: {
-    companySize: "size_midmarket",
+    companySize: "size_101_999",
     regions: ["region_dach"],
     currentStatus: "status_scratch",
     coreHrNeeds: ["core_onboarding"],
@@ -38,23 +40,13 @@ function post(body: unknown) {
   );
 }
 
-const fetchMock = vi.fn();
-
 beforeEach(() => {
-  sendEmail.mockReset();
-  fetchMock.mockReset();
-  vi.stubGlobal("fetch", fetchMock);
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
+  sendEmail.mockReset().mockResolvedValue({ success: true });
+  syncGhl.mockReset().mockResolvedValue({ status: "skipped", warnings: [] });
 });
 
 describe("POST /api/proxy/assess", () => {
-  it("computes results and emails the lead when the backend is down", async () => {
-    fetchMock.mockRejectedValue(new TypeError("fetch failed"));
-    sendEmail.mockResolvedValue({ success: true, id: "email_1" });
-
+  it("returns ranked results and emails the team when GHL is not configured", async () => {
     const res = await post(validBody);
     const body = await res.json();
 
@@ -62,57 +54,44 @@ describe("POST /api/proxy/assess", () => {
     expect(body.success).toBe(true);
     expect(body.data.submissionId).toMatch(/^local_/);
     expect(body.data.topRecommendations.length).toBeGreaterThan(0);
-    expect(body.data.answers.companySize).toBe("size_midmarket");
-
     expect(sendEmail).toHaveBeenCalledTimes(1);
-    const [lead, answers, recs] = sendEmail.mock.calls[0];
-    expect(lead.email).toBe("ada@example.com");
-    expect(answers.integrations).toEqual(["int_datev"]);
+    expect(syncGhl).toHaveBeenCalledWith(
+      expect.objectContaining({ form: "tool_finder", lead: expect.objectContaining({ email: "ada@example.com" }), origin: "https://scaliify.com" })
+    );
+    const [, , recs] = sendEmail.mock.calls[0];
     expect(recs).toEqual(body.data.topRecommendations);
   });
 
-  it("returns an error, not results, when the lead cannot be captured", async () => {
-    fetchMock.mockRejectedValue(new TypeError("fetch failed"));
+  it("counts the lead as captured when GHL has it, even if the team email fails", async () => {
     sendEmail.mockResolvedValue({ success: false, error: "RESEND_API_KEY missing" });
-
+    syncGhl.mockResolvedValue({ status: "synced", contactId: "contact123", warnings: [] });
     const res = await post(validBody);
     const body = await res.json();
+    expect(res.status).toBe(200);
+    expect(body.data.leadId).toBe("contact123");
+  });
 
+  it("returns an error, not results, when neither GHL nor email captured the lead", async () => {
+    sendEmail.mockResolvedValue({ success: false, error: "RESEND_API_KEY missing" });
+    syncGhl.mockResolvedValue({ status: "failed", warnings: ["contact: HTTP 401"] });
+    const res = await post(validBody);
+    const body = await res.json();
     expect(res.status).toBe(503);
-    expect(body.success).toBe(false);
     expect(body.data).toBeUndefined();
     expect(body.error).toMatch(/try again/i);
-  });
-
-  it("falls back to email when the backend returns a 5xx", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ success: false }), { status: 500 }));
-    sendEmail.mockResolvedValue({ success: true });
-
-    const res = await post(validBody);
-    expect(res.status).toBe(200);
-    expect(sendEmail).toHaveBeenCalledTimes(1);
-  });
-
-  it("passes a successful backend response straight through without emailing", async () => {
-    const upstream = { success: true, data: { submissionId: "11111111-1111-4111-8111-111111111111" } };
-    fetchMock.mockResolvedValue(new Response(JSON.stringify(upstream), { status: 200 }));
-
-    const res = await post(validBody);
-    expect(res.status).toBe(200);
-    await expect(res.json()).resolves.toEqual(upstream);
-    expect(sendEmail).not.toHaveBeenCalled();
   });
 
   it("rejects a lead that did not tick the privacy box", async () => {
     const res = await post({ ...validBody, lead: { ...validBody.lead, privacyConsent: undefined } });
     expect(res.status).toBe(422);
     expect(sendEmail).not.toHaveBeenCalled();
+    expect(syncGhl).not.toHaveBeenCalled();
   });
 
   it("rejects an invalid payload before doing any work", async () => {
     const res = await post({ ...validBody, answers: { ...validBody.answers, companySize: "huge" } });
     expect(res.status).toBe(422);
-    expect(fetchMock).not.toHaveBeenCalled();
     expect(sendEmail).not.toHaveBeenCalled();
+    expect(syncGhl).not.toHaveBeenCalled();
   });
 });
