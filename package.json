@@ -37,6 +37,6 @@
     "ghl:setup": "node scripts/ghl/setup.mjs"
   },
   "devDependencies": {
-    "concurrently": "^10.0.5"
+    "concurrently": "^10.1.0"
   }
 }
