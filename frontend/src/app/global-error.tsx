@@ -24,7 +24,7 @@ export default function GlobalError({
   return (
     <html lang="en">
       <head>
-        <title>Something went wrong — Scaliify</title>
+        <title>Something went wrong — scaliify</title>
       </head>
       <body
         style={{

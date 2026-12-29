@@ -1,7 +1,7 @@
 {
   "metadata": {
     "home": {
-      "title": "Scaliify — HR-Technologieberatung",
+      "title": "scaliify — HR-Technologieberatung",
       "description": "Herstellerunabhängige HR-Softwareauswahl, Implementierung und Integrationen für europäische Unternehmen. Vergleichen Sie über 20 Plattformen und finden Sie den passenden HR-Tech-Stack."
     },
     "about": {
@@ -10,26 +10,26 @@
     },
     "contact": {
       "title": "Kontakt",
-      "description": "Nehmen Sie Kontakt mit dem HR-Technologieberatungsteam von Scaliify auf. Vereinbaren Sie eine Beratung, fordern Sie einen individuellen Software-Benchmark an oder erfahren Sie mehr über unsere Leistungen."
+      "description": "Nehmen Sie Kontakt mit dem HR-Technologieberatungsteam von scaliify auf. Vereinbaren Sie eine Beratung, fordern Sie einen individuellen Software-Benchmark an oder erfahren Sie mehr über unsere Leistungen."
     },
     "letsTalk": {
       "title": "Beratungsgespräch anfragen",
-      "description": "Fordern Sie ein HR-Beratungsgespräch mit Scaliify an. Sprechen Sie mit Spezialisten für HR-Technologie und People Operations."
+      "description": "Fordern Sie ein HR-Beratungsgespräch mit scaliify an. Sprechen Sie mit Spezialisten für HR-Technologie und People Operations."
     },
     "blog": {
       "title": "Blog & Einblicke",
-      "description": "HR-Trends, strategische Software-Benchmarks und People-Ops-Einblicke von Scaliify. Bleiben Sie auf dem Laufenden mit Expertenanalysen zu Recruiting, Compliance und HR-Technologie."
+      "description": "HR-Trends, strategische Software-Benchmarks und People-Ops-Einblicke von scaliify. Bleiben Sie auf dem Laufenden mit Expertenanalysen zu Recruiting, Compliance und HR-Technologie."
     },
     "caseStudies": {
       "title": "Fallstudien — Echte Ergebnisse für wachsende europäische Unternehmen",
-      "description": "Erfahren Sie, wie europäische Scaleups und mittelständische Unternehmen reibungslose HR-Prozesse, fehlerfreie Gehaltsabrechnung und strategische Organisationsklarheit mit Scaliify erreicht haben."
+      "description": "Erfahren Sie, wie europäische Scaleups und mittelständische Unternehmen reibungslose HR-Prozesse, fehlerfreie Gehaltsabrechnung und strategische Organisationsklarheit mit scaliify erreicht haben."
     },
     "resources": {
-      "title": "HR-Vorlagen & Ressourcen auf Anfrage | Scaliify",
+      "title": "HR-Vorlagen & Ressourcen auf Anfrage | scaliify",
       "description": "Fordern Sie maßgeschneiderte HR-Vorlagen, RFP-Bewertungsmodelle und Compliance-Kits direkt von unserem People-Operations-Team an."
     },
     "guides": {
-      "title": "Leitfäden & Checklisten auf Anfrage | Scaliify",
+      "title": "Leitfäden & Checklisten auf Anfrage | scaliify",
       "description": "Fordern Sie praxisnahe HR-Implementierungs-Playbooks, Compliance-Checklisten und Software-Auswahlhilfen direkt von unserem Beratungsteam an."
     },
     "toolFinder": {
@@ -38,15 +38,15 @@
     },
     "partnerships": {
       "title": "Partnerschaften — Freelancer, HR-Systeme & Anbieter",
-      "description": "Werden Sie Partner von Scaliify. Arbeiten Sie als unabhängiger HR-Freelancer mit uns, integrieren Sie Ihr HR-System oder schließen Sie strategische Allianzen."
+      "description": "Werden Sie Partner von scaliify. Arbeiten Sie als unabhängiger HR-Freelancer mit uns, integrieren Sie Ihr HR-System oder schließen Sie strategische Allianzen."
     },
     "privacy": {
       "title": "Datenschutzerklärung",
-      "description": "Datenschutzerklärung von Scaliify — wie wir Ihre personenbezogenen Daten erheben, verwenden und schützen."
+      "description": "Datenschutzerklärung von scaliify — wie wir Ihre personenbezogenen Daten erheben, verwenden und schützen."
     },
     "terms": {
       "title": "Nutzungsbedingungen",
-      "description": "Nutzungsbedingungen von Scaliify für die Nutzung unserer Website und Dienstleistungen."
+      "description": "Nutzungsbedingungen von scaliify für die Nutzung unserer Website und Dienstleistungen."
     },
     "services": {
       "hrItSelection": {
@@ -110,14 +110,14 @@
   },
   "footer": {
     "readySimplify": "Bereit, Ihr Personalwesen zu vereinfachen?",
-    "joinThousands": "Schließen Sie sich Hunderten von Teams an, die bereits mit Scaliify zusammenarbeiten, um ihre Belegschaft intelligenter zu verwalten.",
+    "joinThousands": "Schließen Sie sich Hunderten von Teams an, die bereits mit scaliify zusammenarbeiten, um ihre Belegschaft intelligenter zu verwalten.",
     "startFreeTrial": "Kostenlose Beratung buchen",
-    "tagline": "Intelligenteres Personalwesen beginnt hier. Scaliify hilft modernen Teams, Abläufe zu vereinfachen, Workflows zu automatisieren und bessere Arbeitsplätze zu schaffen – ohne Komplexität.",
+    "tagline": "Intelligenteres Personalwesen beginnt hier. scaliify hilft modernen Teams, Abläufe zu vereinfachen, Workflows zu automatisieren und bessere Arbeitsplätze zu schaffen – ohne Komplexität.",
     "product": "Leistungen",
     "company": "Unternehmen",
     "resources": "Ressourcen",
     "connectWithUs": "Verbinden Sie sich mit uns:",
-    "allRightsReserved": "© {year} Scaliify. Alle Rechte vorbehalten.",
+    "allRightsReserved": "© {year} scaliify. Alle Rechte vorbehalten.",
     "designedAndDevelopedBy": "Design und Entwicklung durch",
     "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
@@ -267,7 +267,7 @@
     "kicker": "Software, mit der wir arbeiten",
     "headingPart1": "Verbinden Sie Ihre bevorzugten Tools,",
     "headingPart2": "nahtlos",
-    "subtitle": "Von Core-HRIS und Recruiting-Plattformen bis hin zu Leistungsmanagement und spezialisierten Tools – Scaliify hilft Ihnen bei Implementierung, Optimierung und Vernetzung Ihres gesamten HR-Software-Stacks.",
+    "subtitle": "Von Core-HRIS und Recruiting-Plattformen bis hin zu Leistungsmanagement und spezialisierten Tools – scaliify hilft Ihnen bei Implementierung, Optimierung und Vernetzung Ihres gesamten HR-Software-Stacks.",
     "categories": {
       "all": "Alle Integrationen",
       "hris": "HRIS & Core HR",
@@ -328,14 +328,14 @@
   },
   "blogSection": {
     "heading": "Blog",
-    "subtitle": "Bleiben Sie informiert und inspiriert mit dem HR-Blog von Scaliify — Ihre Quelle für aktuelle Trends, strategische Einblicke und hilfreiche Ressourcen.",
+    "subtitle": "Bleiben Sie informiert und inspiriert mit dem HR-Blog von scaliify — Ihre Quelle für aktuelle Trends, strategische Einblicke und hilfreiche Ressourcen.",
     "exploreAll": "Alle Artikel entdecken",
     "noArticles": "Keine Artikel in \"{category}\" gefunden. Schauen Sie bald wieder vorbei!"
   },
   "supportFromDayOne": {
     "kicker": "NAHTLOSE UNTERSTÜTZUNG",
     "heading": "Unterstützung vom ersten Tag an.",
-    "subtitle": "Erhalten Sie Hilfe während der gesamten Implementierung und darüber hinaus. Von Onboarding-Ressourcen und individuellen Leitfäden bis hin zu Senior-HR-Beratung und unseren monatlichen HR-Insights – Scaliify hilft Ihnen beim schnellen Start und der optimalen Nutzung Ihrer HR-Systemlandschaft.",
+    "subtitle": "Erhalten Sie Hilfe während der gesamten Implementierung und darüber hinaus. Von Onboarding-Ressourcen und individuellen Leitfäden bis hin zu Senior-HR-Beratung und unseren monatlichen HR-Insights – scaliify hilft Ihnen beim schnellen Start und der optimalen Nutzung Ihrer HR-Systemlandschaft.",
     "bookConsultation": "Beratungsgespräch anfragen",
     "card1Kicker": "HR-LEITFÄDEN AUF ABRUF",
     "card1Heading": "Brauchen Sie einen HR-Leitfaden? Sagen Sie uns, was Sie brauchen – wir liefern in 48 Stunden.",
@@ -397,7 +397,7 @@
     "trustBadge4Title": "Erstklassiger Support",
     "trustBadge4Sub": "SCHNELLE ERGEBNISSE",
     "successHeading": "Vielen Dank, {firstName}!",
-    "successMessage": "Wir haben Ihre Daten erhalten. Ein:e Senior-Partner:in von Scaliify wird sich innerhalb von 24 Stunden mit Ihnen in Verbindung setzen, um Ihr Beratungsgespräch zu koordinieren.",
+    "successMessage": "Wir haben Ihre Daten erhalten. Ein:e Senior-Partner:in von scaliify wird sich innerhalb von 24 Stunden mit Ihnen in Verbindung setzen, um Ihr Beratungsgespräch zu koordinieren.",
     "submitAnother": "Weitere Anfrage stellen",
     "firstNameLabel": "Vorname *",
     "firstNamePlaceholder": "z. B. Alex",
@@ -431,9 +431,9 @@
     "intro": "Ein:e unserer Expert:innen wird sich in Kürze bei Ihnen melden. Das erwartet Sie:",
     "expect1": "Vereinbaren Sie einen Termin mit unserem Beratungsteam",
     "expect2": "Erfahren Sie mehr über Fallstudien von Unternehmen wie Ihrem",
-    "expect3": "Lernen Sie, wie Scaliify Ihr Personalwesen vereinfacht",
+    "expect3": "Lernen Sie, wie scaliify Ihr Personalwesen vereinfacht",
     "successHeading": "Vielen Dank!",
-    "successMessage": "Ihre Anfrage ist eingegangen. Ein:e Scaliify-Berater:in wird sich innerhalb eines Werktags bei Ihnen melden.",
+    "successMessage": "Ihre Anfrage ist eingegangen. Ein:e scaliify-Berater:in wird sich innerhalb eines Werktags bei Ihnen melden.",
     "sendAnother": "Weitere Nachricht senden",
     "firstNamePlaceholder": "Vorname",
     "lastNamePlaceholder": "Nachname",
@@ -444,7 +444,7 @@
     "countryPlaceholder": "Land",
     "phonePlaceholder": "Telefonnummer",
     "messagePlaceholder": "Ihre Nachricht",
-    "newsletterConsent": "Ich möchte HR-Tech-Einblicke, Produkt-Updates und strategische Ressourcen von Scaliify erhalten. *",
+    "newsletterConsent": "Ich möchte HR-Tech-Einblicke, Produkt-Updates und strategische Ressourcen von scaliify erhalten. *",
     "privacyNotice": "Weitere Details finden Sie in der ",
     "privacyLink": "Datenschutzerklärung",
     "privacyEnd": ".",
@@ -483,7 +483,7 @@
     "formTitle": "Beratungsgespräch anfragen",
     "stepOf": "Schritt {step} von 3",
     "successHeading": "Anfrage erhalten!",
-    "successMessage": "Ein:e Scaliify-Berater:in wird sich innerhalb eines Werktags bei Ihnen melden, um den Termin abzustimmen.",
+    "successMessage": "Ein:e scaliify-Berater:in wird sich innerhalb eines Werktags bei Ihnen melden, um den Termin abzustimmen.",
     "emailPlaceholder": "Geschäftliche E-Mail-Adresse",
     "companyPlaceholder": "Unternehmen",
     "namePlaceholder": "Ihr vollständiger Name",
@@ -529,7 +529,7 @@
         "type": "stat-card",
         "stat": "73 %",
         "sub": "schnellere Wertschöpfung bei neuen HR-Tools",
-        "brand": "Scaliify Impact"
+        "brand": "scaliify Impact"
       },
       {
         "type": "image-card",
@@ -643,13 +643,13 @@
     "hqSubtitle": "Ein globaler Hub für Innovation und kulturelles Verständnis",
     "hqDesc": "Von Dubai aus verbinden wir europäische Unternehmen, Scaleups und internationale Teams nahtlos über Zeitzonen hinweg – mit Agilität und zukunftsweisenden Lösungen.",
     "workWithTeam": "Mit unserem Team zusammenarbeiten",
-    "ctaTitle": "Bereit für eine Partnerschaft mit Scaliify?",
+    "ctaTitle": "Bereit für eine Partnerschaft mit scaliify?",
     "ctaSubtitle": "Buchen Sie ein Kennenlerngespräch mit Sarah Mittiga, Ben Böhmer oder einem unserer Senior-HR-Partner.",
     "ctaBadge": "KONTAKT AUFNEHMEN"
   },
   "blogIndex": {
     "heading": "Blog",
-    "subtitle": "Bleiben Sie informiert und inspiriert mit dem HR-Blog von Scaliify — Ihre Quelle für aktuelle Trends, strategische Einblicke und hilfreiche Ressourcen.",
+    "subtitle": "Bleiben Sie informiert und inspiriert mit dem HR-Blog von scaliify — Ihre Quelle für aktuelle Trends, strategische Einblicke und hilfreiche Ressourcen.",
     "searchPlaceholder": "Artikel durchsuchen...",
     "clearSearch": "Suche löschen",
     "noResults": "Keine Artikel gefunden für \"{query}\".",
@@ -661,7 +661,7 @@
   },
   "blogPost": {
     "backToArticles": "Zurück zu allen Artikeln",
-    "researchTeam": "Scaliify Research Team",
+    "researchTeam": "scaliify Research Team",
     "copiedToClipboard": "Artikellink in die Zwischenablage kopiert!",
     "copyLink": "Link kopieren",
     "executiveSummary": "Zusammenfassung & Kernaussagen",
@@ -681,7 +681,7 @@
     "assessmentDesc": "Finden Sie die besten HR-Tools für Ihr Team in unter 2 Minuten.",
     "startAssessment": "Kostenlose Bewertung starten →",
     "relatedInsights": "Verwandte Einblicke & Artikel",
-    "articleNotFound": "Artikel nicht gefunden | Scaliify"
+    "articleNotFound": "Artikel nicht gefunden | scaliify"
   },
   "caseStudies": {
     "kicker": "KUNDENWIRKUNG & ERGEBNISSE",
@@ -764,7 +764,7 @@
         "badge": "Rechner",
         "features": [
           "Aktuelle Prozesszeiten eingeben und ROI innerhalb von Minuten berechnen",
-          "Benchmarking gegen Scaliifys Datensatz von über 500 europäischen KMU",
+          "Benchmarking gegen scaliifys Datensatz von über 500 europäischen KMU",
           "Exportierbare Executive Summary für Stakeholder-Abstimmung"
         ]
       },
@@ -821,7 +821,7 @@
   "guides": {
     "kicker": "HR-PLAYBOOKS & SOFTWARE-LEITFÄDEN",
     "heading": "Leitfäden & Checklisten",
-    "subtitle": "Kostenlose, praxisnahe Frameworks, Implementierungs-Checklisten und herstellerunabhängige Entscheidungshilfen von den Senior-Berater:innen von Scaliify.",
+    "subtitle": "Kostenlose, praxisnahe Frameworks, Implementierungs-Checklisten und herstellerunabhängige Entscheidungshilfen von den Senior-Berater:innen von scaliify.",
     "searchPlaceholder": "Leitfäden durchsuchen...",
     "includes": "Enthält:",
     "requestPlaybook": "Playbook anfordern",
@@ -1162,7 +1162,7 @@
       "whyItFits": "Warum es zu Ihrem Setup passt",
       "bookDemo": "Demo auf der offiziellen {name}-Website buchen",
       "advisoryHeading": "Brauchen Sie Unterstützung bei Auswahl, Verhandlung oder Einführung?",
-      "advisoryText": "Die Berater:innen von Scaliify führen RFP-Verhandlungen mit Anbietern, migrieren Daten aus Tabellen und begleiten die Einführung von Anfang bis Ende.",
+      "advisoryText": "Die Berater:innen von scaliify führen RFP-Verhandlungen mit Anbietern, migrieren Daten aus Tabellen und begleiten die Einführung von Anfang bis Ende.",
       "advisoryCta": "Mit unserem Team sprechen"
     },
     "wizard": {
@@ -1202,7 +1202,7 @@
       "kicker": "EMPFOHLENES HR-IT-SETUP",
       "headingLine1": "HR Core. Recruiting.",
       "headingLine2": "Performance. Zeitmanagement.",
-      "subtitle": "Scaliify vergleicht jede Säule Ihrer People-Tech-Landschaft – mit HR Core im Zentrum – für einen nahtlos integrierten, vollständig compliant europäischen HR-Stack.",
+      "subtitle": "scaliify vergleicht jede Säule Ihrer People-Tech-Landschaft – mit HR Core im Zentrum – für einen nahtlos integrierten, vollständig compliant europäischen HR-Stack.",
       "cta": "HR-Stack in 2 Minuten vergleichen",
       "diagramLabel": "Empfohlenes HR-IT-Setup: HR Core im Zentrum, verbunden mit Recruiting, Performance, Zeitmanagement, Payroll, Personalplanung, Analytics sowie Lernen & Entwicklung.",
       "coreKicker": "Zentrale Datenquelle",
@@ -1314,7 +1314,7 @@
     "Talent Acquisition": "Talentgewinnung",
     "Operational Excellence": "Operative Exzellenz",
     "Strategy": "Strategie",
-    "Inside Scaliify": "Inside Scaliify",
+    "Inside scaliify": "Inside scaliify",
     "Product": "Produkt"
   },
   "languageSwitcher": {
@@ -1331,8 +1331,8 @@
     "tryAgain": "Erneut versuchen"
   },
   "consent": {
-    "privacy": "Ich stimme zu, dass meine Angaben gemäß der <link>Datenschutzerklärung</link> verarbeitet werden, damit Scaliify meine Anfrage beantworten kann. *",
-    "newsletter": "Ja, senden Sie mir den monatlichen HR-Insights-Newsletter von Scaliify. Ich kann mich jederzeit abmelden.",
+    "privacy": "Ich stimme zu, dass meine Angaben gemäß der <link>Datenschutzerklärung</link> verarbeitet werden, damit scaliify meine Anfrage beantworten kann. *",
+    "newsletter": "Ja, senden Sie mir den monatlichen HR-Insights-Newsletter von scaliify. Ich kann mich jederzeit abmelden.",
     "required": "Bitte bestätigen Sie die Datenschutzerklärung.",
     "vendorSharing": "Meine Angaben an die empfohlenen Anbieter weitergeben, damit sie mich für eine Demo kontaktieren können (optional)."
   },

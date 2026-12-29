@@ -5,22 +5,18 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import {
   ArrowRight,
-  Check,
   CheckCircle2,
   Users,
   Layers,
   Scale,
   Sparkles,
-  ShieldCheck,
   ChevronDown,
   Clock,
   Send,
   Loader2,
+  type LucideIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
-import { BookingLeadSection } from "@/components/common/BookingLeadSection";
-import { BlogSection } from "@/components/home/BlogSection";
 import { submitLead } from "@/lib/api";
 import { ConsentFields } from "@/components/forms/ConsentFields";
 import {
@@ -31,6 +27,44 @@ import {
   formError,
 } from "@/lib/formStyles";
 
+/**
+ * The partnership tracks a visitor can apply for. The English label is also
+ * what the team sees in GHL (task, note and message field).
+ */
+const TRACKS: readonly {
+  id: string;
+  labelEn: string;
+  labelDe: string;
+  hintEn: string;
+  hintDe: string;
+  icon: LucideIcon;
+}[] = [
+  {
+    id: "freelancer",
+    labelEn: "HR / Interim Freelancer",
+    labelDe: "HR-/Interim-Freelancer",
+    hintEn: "0% fee cut • Direct client mandates",
+    hintDe: "0 % Gebühr • Direkte Projekt-Mandate",
+    icon: Users,
+  },
+  {
+    id: "software",
+    labelEn: "HR Software / Platform",
+    labelDe: "HR-Software / Plattform",
+    hintEn: "Tool Finder • Certified rollouts",
+    hintDe: "Tool Finder • Zertifizierte Rollouts",
+    icon: Layers,
+  },
+  {
+    id: "alliance",
+    labelEn: "Legal, Tax or VC Alliance",
+    labelDe: "Kanzlei, Steuern oder VC",
+    hintEn: "Works Council • DATEV • Due Diligence",
+    hintDe: "Betriebsrat • DATEV • Due Diligence",
+    icon: Scale,
+  },
+];
+
 /* ========================================================================= */
 /* MAIN PARTNERSHIPS CLIENT COMPONENT                                        */
 /* ========================================================================= */
@@ -40,7 +74,7 @@ export function PartnershipsClient() {
   const isDe = locale === "de";
 
   // Track selection inside the application form
-  const [selectedTrack, setSelectedTrack] = useState<string>("freelancer");
+  const [selectedTrack, setSelectedTrack] = useState<string>(TRACKS[0].id);
 
   // Lead Form State
   const [formState, setFormState] = useState({
@@ -94,14 +128,7 @@ export function PartnershipsClient() {
     setIsSubmitting(true);
 
     try {
-      const trackLabel =
-        selectedTrack === "freelancer"
-          ? "Independent HR Specialist / Interim"
-          : selectedTrack === "software"
-          ? "HR Software / Platform Vendor"
-          : selectedTrack === "alliance"
-          ? "Legal, Accounting or VC Alliance"
-          : "General Strategic Partnership";
+      const trackLabel = (TRACKS.find((track) => track.id === selectedTrack) ?? TRACKS[0]).labelEn;
 
       const combinedComments = [
         `[PARTNERSHIP APPLICATION]`,
@@ -147,34 +174,28 @@ export function PartnershipsClient() {
 
   const faqItems = [
     {
-      qEn: "Does Scaliify charge freelancers any fee or take a cut of their billable rate?",
-      qDe: "Verlangt Scaliify von Freelancern eine Gebühr oder einen Anteil am Tagessatz?",
-      aEn: "No. We believe in honest, transparent, professional partnerships. Scaliify never charges freelance specialists any platform, membership, or finder fees. Project rates are agreed upon transparently, and you keep 100% of your agreed billable daily or hourly rate.",
-      aDe: "Nein. Wir stehen für transparente und faire Partnerschaften. Scaliify erhebt weder Mitglieds- noch Vermittlungsgebühren von freien HR-Expert:innen. Die Tagessätze werden transparent vereinbart, und Sie behalten 100 % Ihres vereinbarten Honorars.",
+      qEn: "Does scaliify charge freelancers any fee or take a cut of their billable rate?",
+      qDe: "Verlangt scaliify von Freelancern eine Gebühr oder einen Anteil am Tagessatz?",
+      aEn: "No. We believe in honest, transparent, professional partnerships. scaliify never charges freelance specialists any platform, membership, or finder fees. Project rates are agreed upon transparently, and you keep 100% of your agreed billable daily or hourly rate.",
+      aDe: "Nein. Wir stehen für transparente und faire Partnerschaften. scaliify erhebt weder Mitglieds- noch Vermittlungsgebühren von freien HR-Expert:innen. Die Tagessätze werden transparent vereinbart, und Sie behalten 100 % Ihres vereinbarten Honorars.",
     },
     {
-      qEn: "Do you accept commissions or referral kickbacks from HR software vendors?",
-      qDe: "Akzeptieren Sie Provisionen oder Kickbacks von HR-Softwareanbietern?",
-      aEn: "Never. Vendor neutrality is the foundational principle of Scaliify. We do not accept referral kickbacks, sales commissions, or hidden affiliate bonuses from any software provider. Our recommendations in the HR Tool Finder and client projects are 100% impartial and based solely on the client's needs.",
-      aDe: "Niemals. Herstellerunabhängigkeit ist das Fundament unserer Beratung. Wir nehmen keine Vertriebsprovisionen, Kickbacks oder Affiliate-Zahlungen von Softwareanbietern an. Alle Empfehlungen im HR Tool Finder und in Kundenprojekten sind zu 100 % unabhängig und orientieren sich rein an den Kundenanforderungen.",
-    },
-    {
-      qEn: "What qualifications do freelance specialists need to join the Scaliify network?",
-      qDe: "Welche Qualifikationen benötigen HR-Spezialist:innen für das Scaliify-Netzwerk?",
+      qEn: "What qualifications do freelance specialists need to join the scaliify network?",
+      qDe: "Welche Qualifikationen benötigen HR-Spezialist:innen für das scaliify-Netzwerk?",
       aEn: "We collaborate with experienced People & Culture practitioners with 5+ years of operational track record in DACH or high-velocity international scaleups. Key disciplines include Interim Heads of People/VPs, HRIS implementation consultants, senior recruiters, and compensation/compliance specialists.",
       aDe: "Wir arbeiten mit erfahrenen People-&-Culture-Expert:innen zusammen, die mindestens 5 Jahre praktische Erfahrung im DACH-Raum oder in internationalen Scale-ups vorweisen können. Typische Rollen sind Interim Heads/VPs of People, HRIS-Berater:innen, Senior Recruiter:innen und Vergütungs- oder Arbeitsrechtsexpert:innen.",
     },
     {
       qEn: "How do you work with employment law firms, tax advisors, and VC funds?",
-      qDe: "Wie arbeitet Scaliify mit Arbeitsrechtskanzleien, Steuerberatern und VCs zusammen?",
+      qDe: "Wie arbeitet scaliify mit Arbeitsrechtskanzleien, Steuerberatern und VCs zusammen?",
       aEn: "We act as the operational implementation bridge. When an employment lawyer designs a new contract matrix or Betriebsrat agreement, our specialists roll it out operationally and configure the HR systems. For tax advisors, we ensure automated, clean DATEV payroll exports. For VCs, we deliver rapid People Due Diligence and scaleup talent structures.",
       aDe: "Wir agieren als operative Brücke. Wenn eine Kanzlei neue Verträge oder Betriebsvereinbarungen aufsetzt, sorgen wir für die operative Umsetzung und Systemkonfiguration. Für Steuerberater stellen wir saubere DATEV-Exporte sicher, und für VCs führen wir People Due Diligence sowie Skalierungsprojekte im Portfolio durch.",
     },
     {
-      qEn: "Can international or UAE-based companies and specialists partner with Scaliify?",
-      qDe: "Können internationale oder in den VAE ansässige Partner mit Scaliify kooperieren?",
-      aEn: "Yes, absolutely. While we maintain deep roots across Germany, Austria, and Switzerland, Scaliify is headquartered in Dubai and operates with an agile international footprint. We actively partner with global HR platforms, cross-border EOR providers, and bilingual specialists across both Europe and the Middle East.",
-      aDe: "Ja, absolut. Neben unserer tiefen Verwurzelung im DACH-Raum hat Scaliify seinen globalen Hauptsitz in Dubai. Wir kooperieren intensiv mit globalen HR-Plattformen, EOR-Anbietern und bilingualen Spezialist:innen, die Unternehmen bei der Expansion zwischen Europa und den VAE unterstützen.",
+      qEn: "Can international or UAE-based companies and specialists partner with scaliify?",
+      qDe: "Können internationale oder in den VAE ansässige Partner mit scaliify kooperieren?",
+      aEn: "Yes, absolutely. While we maintain deep roots across Germany, Austria, and Switzerland, scaliify is headquartered in Dubai and operates with an agile international footprint. We actively partner with global HR platforms, cross-border EOR providers, and bilingual specialists across both Europe and the Middle East.",
+      aDe: "Ja, absolut. Neben unserer tiefen Verwurzelung im DACH-Raum hat scaliify seinen globalen Hauptsitz in Dubai. Wir kooperieren intensiv mit globalen HR-Plattformen, EOR-Anbietern und bilingualen Spezialist:innen, die Unternehmen bei der Expansion zwischen Europa und den VAE unterstützen.",
     },
   ];
 
@@ -201,8 +222,8 @@ export function PartnershipsClient() {
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-[1.12] mb-5">
               {isDe
-                ? "Gemeinsam wachsen: Das Scaliify-Ökosystem & strategische Partnerschaften"
-                : "Scale Together: The Scaliify Ecosystem & Strategic Partnerships"}
+                ? "Gemeinsam wachsen: Das scaliify-Ökosystem & strategische Partnerschaften"
+                : "Scale Together: The scaliify Ecosystem & Strategic Partnerships"}
             </h1>
 
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-6 max-w-xl">
@@ -211,8 +232,8 @@ export function PartnershipsClient() {
                 : "We bring independent HR specialists, modern software platforms, and strategic professional advisors into one high-impact People Operations ecosystem across DACH and globally."}
             </p>
 
-            {/* 3 Core Highlight Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-8">
+            {/* Core Highlight Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-md mb-8">
               <div className="bg-white/90 rounded-2xl p-3 border border-gray-200/80 shadow-2xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900 mb-0.5">
                   <CheckCircle2 className="w-4 h-4 text-[#00D2C4] shrink-0" />
@@ -220,16 +241,6 @@ export function PartnershipsClient() {
                 </div>
                 <p className="text-[11px] text-gray-600 leading-tight">
                   {isDe ? "100 % Ihres vereinbarten Tagessatzes" : "You keep 100% of your billable day rate"}
-                </p>
-              </div>
-
-              <div className="bg-white/90 rounded-2xl p-3 border border-gray-200/80 shadow-2xs">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900 mb-0.5">
-                  <ShieldCheck className="w-4 h-4 text-[#00D2C4] shrink-0" />
-                  <span>{isDe ? "Herstellerneutral" : "100% Neutral"}</span>
-                </div>
-                <p className="text-[11px] text-gray-600 leading-tight">
-                  {isDe ? "Keine Kickbacks oder Provisionen" : "Zero software kickbacks or commissions"}
                 </p>
               </div>
 
@@ -256,14 +267,6 @@ export function PartnershipsClient() {
                 </span>
                 <ArrowRight className="relative z-10 w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </a>
-
-              <a
-                href="#partnership-tracks"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-black border border-gray-300 hover:border-[#2B4C55] px-6 py-3.5 rounded-full transition-all hover:bg-gray-50 cursor-pointer"
-              >
-                <span>{isDe ? "Partnerschafts-Modelle erkunden" : "Explore Partnership Tracks"}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#2B4C55]" />
-              </a>
             </div>
           </div>
 
@@ -275,7 +278,7 @@ export function PartnershipsClient() {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#00D2C4] shadow-[0_0_8px_#00D2C4]" />
                   <span className="text-xs font-bold text-gray-900 tracking-tight">
-                    {isDe ? "Scaliify Partner-Netzwerk" : "Scaliify Partner Network"}
+                    {isDe ? "scaliify Partner-Netzwerk" : "scaliify Partner Network"}
                   </span>
                 </div>
                 <span className="inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#81D8D0]/20 text-[#05434B]">
@@ -321,70 +324,32 @@ export function PartnershipsClient() {
                 </div>
               </div>
 
-              {/* 3 Interactive Track Cards in Mini Format */}
+              {/* Track shortcuts: pick a track and jump to the form */}
               <div className="space-y-2.5 mb-5">
-                <button
-                  type="button"
-                  onClick={() => handleSelectTrack("freelancer")}
-                  className="w-full text-left p-3 rounded-xl border border-gray-200/80 hover:border-[#81D8D0] bg-white hover:bg-[#81D8D0]/5 transition-all flex items-center justify-between group cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#81D8D0]/20 text-[#05434B] flex items-center justify-center font-bold text-xs shrink-0">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-gray-900 group-hover:text-[#05434B]">
-                        {isDe ? "HR-Freelancer & Interim" : "Freelance HR & Interim"}
-                      </p>
-                      <p className="text-[10px] text-gray-500">
-                        {isDe ? "0 % Gebühr • Direkte Projekt-Mandate" : "0% fee cut • Direct client mandates"}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectTrack("software")}
-                  className="w-full text-left p-3 rounded-xl border border-gray-200/80 hover:border-[#81D8D0] bg-white hover:bg-[#81D8D0]/5 transition-all flex items-center justify-between group cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#81D8D0]/20 text-[#05434B] flex items-center justify-center font-bold text-xs shrink-0">
-                      <Layers className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-gray-900 group-hover:text-[#05434B]">
-                        {isDe ? "HR-Software & Plattformen" : "HR Software & Platforms"}
-                      </p>
-                      <p className="text-[10px] text-gray-500">
-                        {isDe ? "Tool Finder • Zertifizierte Rollouts" : "Tool Finder • Certified rollouts"}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectTrack("alliance")}
-                  className="w-full text-left p-3 rounded-xl border border-gray-200/80 hover:border-[#81D8D0] bg-white hover:bg-[#81D8D0]/5 transition-all flex items-center justify-between group cursor-pointer"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#81D8D0]/20 text-[#05434B] flex items-center justify-center font-bold text-xs shrink-0">
-                      <Scale className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-gray-900 group-hover:text-[#05434B]">
-                        {isDe ? "Recht, Steuern & VCs" : "Legal, Accounting & VCs"}
-                      </p>
-                      <p className="text-[10px] text-gray-500">
-                        {isDe ? "Betriebsrat • DATEV • Due Diligence" : "Works Council • DATEV • Due Diligence"}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all" />
-                </button>
+                {TRACKS.map((track) => {
+                  const Icon = track.icon;
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => handleSelectTrack(track.id)}
+                      className="w-full text-left p-3 rounded-xl border border-gray-200/80 hover:border-[#81D8D0] bg-white hover:bg-[#81D8D0]/5 transition-all flex items-center justify-between group cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-[#81D8D0]/20 text-[#05434B] flex items-center justify-center font-bold text-xs shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold text-gray-900 group-hover:text-[#05434B]">
+                            {isDe ? track.labelDe : track.labelEn}
+                          </p>
+                          <p className="text-[10px] text-gray-500">{isDe ? track.hintDe : track.hintEn}</p>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#05434B] group-hover:translate-x-0.5 transition-all" />
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Bottom Guarantee Pill */}
@@ -399,398 +364,6 @@ export function PartnershipsClient() {
                 >
                   {isDe ? "Jetzt bewerben →" : "Apply now →"}
                 </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 2. STATS BAR SECTION                                         */}
-      {/* ============================================================ */}
-      <section className="w-full bg-white py-12 sm:py-16 border-b border-gray-100 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-center">
-            {/* Stat 1 */}
-            <div className="flex flex-col items-center">
-              <p className="text-3xl sm:text-4xl md:text-5xl font-black text-black leading-none mb-2 tracking-tight">
-                <AnimatedStatCounter value={150} suffix="+" />
-              </p>
-              <p className="text-xs sm:text-sm text-gray-700 font-semibold">
-                {isDe ? "Spezialist:innen im globalen Netzwerk" : "Specialists in global network"}
-              </p>
-            </div>
-
-            {/* Stat 2 */}
-            <div className="flex flex-col items-center">
-              <p className="text-3xl sm:text-4xl md:text-5xl font-black text-black leading-none mb-2 tracking-tight">
-                <AnimatedStatCounter value={20} suffix="+" />
-              </p>
-              <p className="text-xs sm:text-sm text-gray-700 font-semibold">
-                {isDe ? "HR- & Tech-Plattformen im Benchmark" : "HR platforms benchmarked independently"}
-              </p>
-            </div>
-
-            {/* Stat 3 */}
-            <div className="flex flex-col items-center">
-              <p className="text-3xl sm:text-4xl md:text-5xl font-black text-black leading-none mb-2 tracking-tight">
-                <AnimatedStatCounter value={100} suffix="+" />
-              </p>
-              <p className="text-xs sm:text-sm text-gray-700 font-semibold">
-                {isDe ? "betreute Scale-up- & Mittelstands-Mandate" : "Scaleup & enterprise client mandates"}
-              </p>
-            </div>
-
-            {/* Stat 4 */}
-            <div className="flex flex-col items-center">
-              <p className="text-3xl sm:text-4xl md:text-5xl font-black text-black leading-none mb-2 tracking-tight">
-                48h
-              </p>
-              <p className="text-xs sm:text-sm text-gray-700 font-semibold">
-                {isDe ? "Matching- & Onboarding-Turnaround" : "Mandate matching turnaround"}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 3. THREE CORE PARTNERSHIP TRACKS                             */}
-      {/* ============================================================ */}
-      <section
-        id="partnership-tracks"
-        className="w-full bg-[#f8fafc]/80 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100"
-      >
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#05434B] mb-3">
-              {isDe ? "ZUSAMMENARBEITS-MODELLE" : "COLLABORATION MODELS"}
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-tight mb-4">
-              {isDe
-                ? "Drei Wege zur Partnerschaft mit Scaliify"
-                : "Three Strategic Tracks Built for Mutual Success"}
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto">
-              {isDe
-                ? "Wählen Sie das Modell, das zu Ihrer Praxis, Ihrer HR-Software oder Ihrer Kanzlei passt. Alle Kooperationen basieren auf maximaler Transparenz und gegenseitigem Mehrwert."
-                : "Choose the track that fits your practice, HR software, or advisory firm. Every partnership is built on complete transparency, high standards, and mutual growth."}
-            </p>
-          </div>
-
-          {/* 3 Cards Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {/* Track 1: Independent HR Freelancers & Interim */}
-            <div className="bg-white rounded-3xl p-7 sm:p-9 border border-gray-200/90 hover:border-[#81D8D0]/70 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#5BC7BC] via-[#81D8D0] to-[#A8F5EE] text-[#05434B] flex items-center justify-center shrink-0 shadow-xs border border-white/70 mb-6 group-hover:scale-105 transition-transform">
-                  <Users className="w-6 h-6 stroke-[2.2]" />
-                </div>
-
-                <span className="inline-block bg-[#81D8D0]/20 text-[#05434B] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                  {isDe ? "Für HR-Expert:innen & Interim" : "For Independent Practitioners"}
-                </span>
-
-                <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-3">
-                  {isDe ? "HR-Freelancer & Interim Leaders" : "Independent HR Freelancers & Interim"}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 font-medium">
-                  {isDe
-                    ? "Für erfahrene Interim Heads of People, HR Business Partner, Tech-Recruiter und Comp-&-Ben-Spezialist:innen. Direkter Zugriff auf hochkarätige Mandate ohne unbezahlten Akquise-Aufwand."
-                    : "For seasoned Interim Heads of People, HR Business Partners, Technical Recruiters, and Comp & Ben specialists seeking vetted client mandates without unbillable business development overhead."}
-                </p>
-
-                <div className="space-y-3 mb-8 pt-4 border-t border-gray-100">
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "100 % transparenter Tagessatz: Wir ziehen keine Provision von Ihrem Honorar ab"
-                        : "100% transparent day rates: zero placement fees taken from your billables"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Direkte Projektvermittlung bei geprüften Tech-Startups & Mittelständlern"
-                        : "Direct project placement with vetted tech scaleups & mid-market companies"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Fachliches Sparring & Netzwerk mit über 150 Kolleg:innen"
-                        : "Peer sparring & backup within our 150+ specialist network"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Zugriff auf erprobte Scaliify-Toolkits, Vorlagen & Benchmark-Daten"
-                        : "Access to battle-tested Scaliify frameworks, templates & salary data"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleSelectTrack("freelancer")}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-[#05434B] text-white text-xs sm:text-sm font-bold py-3 rounded-2xl transition-all cursor-pointer shadow-xs active:scale-[0.99]"
-              >
-                <span>{isDe ? "Als HR-Freelancer bewerben" : "Join Freelance Network"}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Track 2: HR Software & Technology Providers */}
-            <div className="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#81D8D0]/80 shadow-[0_8px_30px_rgba(129,216,208,0.18)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative">
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#05434B] text-white text-[10px] font-extrabold uppercase tracking-widest px-4 py-1 rounded-full shadow-xs">
-                {isDe ? "HERSTELLERNEUTRAL" : "VENDOR-NEUTRAL"}
-              </span>
-
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#5BC7BC] via-[#81D8D0] to-[#A8F5EE] text-[#05434B] flex items-center justify-center shrink-0 shadow-xs border border-white/70 mb-6 group-hover:scale-105 transition-transform">
-                  <Layers className="w-6 h-6 stroke-[2.2]" />
-                </div>
-
-                <span className="inline-block bg-[#81D8D0]/20 text-[#05434B] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                  {isDe ? "Für HR-Software-Anbieter" : "For Software Vendors"}
-                </span>
-
-                <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-3">
-                  {isDe ? "HR-Software & Plattform-Partner" : "HR Software & Technology Providers"}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 font-medium">
-                  {isDe
-                    ? "Für HRIS-, ATS-, Payroll-, EOR- und Performance-Plattformen. Objektive Repräsentation in unserem Tool Finder, professionelle Kunden-Rollouts und individuelle API-Integrationen."
-                    : "For HRIS, ATS, Payroll, EOR, and performance management platforms. Get benchmarked in our free Tool Finder and ensure mutual clients enjoy smooth, expert-led rollouts."}
-                </p>
-
-                <div className="space-y-3 mb-8 pt-4 border-t border-gray-100">
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Objektiver Benchmark im HR Tool Finder (über 20 Plattformen evaluiert)"
-                        : "Impartial benchmarking in our HR Tool Finder (20+ platforms)"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Reibungslose Kundenimplementierungen mit erfahrenen Projektleitern"
-                        : "Friction-free customer implementations led by certified experts"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "API-Entwicklung & Webhook-Pipelines (DATEV, Slack, ERP-Systeme)"
-                        : "Custom API middleware & webhook workflows (DATEV, Slack, ERPs)"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Zweisprachige DACH- & Europa-Rollouts mit deutscher Arbeitsrechtskonformität"
-                        : "Bilingual DACH & EU rollouts with strict European labor compliance"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleSelectTrack("software")}
-                className="w-full relative inline-flex items-center justify-center gap-2 bg-gradient-to-b from-brand-teal-light via-brand-teal to-brand-teal-deep text-brand-dark text-xs sm:text-sm font-bold py-3.5 rounded-2xl shadow-[0_4px_16px_rgba(129,216,208,0.55)] hover:brightness-105 transition-all cursor-pointer border border-white/80 active:scale-[0.99] overflow-hidden"
-              >
-                <span className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/70 to-transparent rounded-t-full pointer-events-none" />
-                <span className="relative z-10">
-                  {isDe ? "Software-Partnerschaft anfragen" : "Integrate Your Software"}
-                </span>
-                <ArrowRight className="relative z-10 w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Track 3: Legal, Accounting & Investor Alliances */}
-            <div className="bg-white rounded-3xl p-7 sm:p-9 border border-gray-200/90 hover:border-[#81D8D0]/70 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#5BC7BC] via-[#81D8D0] to-[#A8F5EE] text-[#05434B] flex items-center justify-center shrink-0 shadow-xs border border-white/70 mb-6 group-hover:scale-105 transition-transform">
-                  <Scale className="w-6 h-6 stroke-[2.2]" />
-                </div>
-
-                <span className="inline-block bg-[#81D8D0]/20 text-[#05434B] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                  {isDe ? "Für Kanzleien, Berater & VCs" : "For Legal, Tax & Investors"}
-                </span>
-
-                <h3 className="text-xl sm:text-2xl font-extrabold text-black mb-3">
-                  {isDe ? "Recht, Steuerberatung & VCs" : "Legal, Accounting & Investor Alliances"}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 font-medium">
-                  {isDe
-                    ? "Für Arbeitsrechtskanzleien, Steuerberater und VC/PE-Fonds. Wir schaffen die operative Brücke zwischen juristischen Vorgaben, Steuerpraxis und den HR-Systemen Ihrer Mandanten."
-                    : "For employment lawyers, tax advisors, and VC/PE talent operating partners. We bridge the gap between legal contracts / tax filings and operational day-to-day HR systems."}
-                </p>
-
-                <div className="space-y-3 mb-8 pt-4 border-t border-gray-100">
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Operative Umsetzung von Betriebsvereinbarungen (§ 87 BetrVG)"
-                        : "Operational rollout of Works Council (§87 BetrVG) & union policies"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Fehlerfreie DATEV-Lohnübergaben direkt aus modernen HR-Systemen"
-                        : "Zero-error DATEV payroll synchronizations from modern HR platforms"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "People Due Diligence & HR-Audits für Portfolio-Investitionen"
-                        : "People Due Diligence & post-round organizational audits for portfolios"}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-gray-700">
-                    <Check className="w-4 h-4 text-[#00D2C4] shrink-0 mt-0.5" />
-                    <span>
-                      {isDe
-                        ? "Gegenseitiges Sparring ohne Interessenkonflikte"
-                        : "Reciprocal client sparring with trusted, conflict-free professionals"}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleSelectTrack("alliance")}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-[#05434B] text-white text-xs sm:text-sm font-bold py-3 rounded-2xl transition-all cursor-pointer shadow-xs active:scale-[0.99]"
-              >
-                <span>{isDe ? "Als strategischer Partner verbinden" : "Connect as Strategic Ally"}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/* 4. HOW IT WORKS: 4-STEP ROADMAP                              */}
-      {/* ============================================================ */}
-      <section className="w-full bg-[#f8fafc]/80 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#05434B] mb-3">
-              {isDe ? "DER PARTNERSCHAFTS-PROZESS" : "HOW IT WORKS"}
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-tight mb-4">
-              {isDe ? "Von der Bewerbung zum gemeinsamen Mandat" : "From Application to Active Mandates"}
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl mx-auto">
-              {isDe
-                ? "Ein transparenter, strukturierter Onboarding-Weg, damit wir schnell, professionell und zielgerichtet zusammenarbeiten können."
-                : "A streamlined, professional 4-step roadmap designed for rapid alignment, trust, and lasting project impact."}
-            </p>
-          </div>
-
-          {/* 4 Steps Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 relative">
-            {/* Step 1 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <span className="w-10 h-10 rounded-2xl bg-[#05434B] text-white flex items-center justify-center font-black text-sm mb-5 shadow-xs">
-                  01
-                </span>
-                <h3 className="text-lg font-bold text-gray-950 mb-2">
-                  {isDe ? "Bewerbung & Erstgespräch" : "Application & Discovery"}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                  {isDe
-                    ? "Reichen Sie Ihre Kurzbewerbung ein. Sarah Mittiga, Ben Böhmer oder unser Partner-Team melden sich innerhalb von 48 Stunden für ein 25-minütiges Kennenlernen."
-                    : "Submit your details below. Sarah Mittiga, Ben Böhmer, or our partner team will reach out within 48 hours for a focused 25-minute introductory fit call."}
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-gray-100 text-[11px] text-[#05434B] font-bold">
-                {isDe ? "Dauer: 25 Minuten" : "Duration: 25 minutes"}
-              </div>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <span className="w-10 h-10 rounded-2xl bg-[#81D8D0] text-[#05434B] flex items-center justify-center font-black text-sm mb-5 shadow-xs">
-                  02
-                </span>
-                <h3 className="text-lg font-bold text-gray-950 mb-2">
-                  {isDe ? "Profil-Abgleich & Onboarding" : "Vetting & Ecosystem Alignment"}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                  {isDe
-                    ? "Wir prüfen Referenzen, stimmen Schwerpunkte ab (z. B. Personio-APIs, Betriebsratverhandlung oder Interim CPO) und vereinbaren transparente Rahmenbedingungen."
-                    : "We review track records, align specialization focus (e.g., Personio APIs, Works Council bargaining, or Interim CPO), and execute transparent, non-exclusive terms."}
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-gray-100 text-[11px] text-[#05434B] font-bold">
-                {isDe ? "Transparente Rahmenvereinbarung" : "Non-exclusive agreement"}
-              </div>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <span className="w-10 h-10 rounded-2xl bg-[#05434B] text-white flex items-center justify-center font-black text-sm mb-5 shadow-xs">
-                  03
-                </span>
-                <h3 className="text-lg font-bold text-gray-950 mb-2">
-                  {isDe ? "Projekt-Matching & Mandat" : "Mandate Pairing & Delivery"}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                  {isDe
-                    ? "Sobald ein Kundenprojekt exakt zu Ihrem Profil oder Ihrer Software passt, binden wir Sie nahtlos ein – mit klarem Scope und direktem Kundennutzen."
-                    : "When a client mandate matches your exact profile or technology, we engage immediately with clearly defined deliverables and full operational backing."}
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-gray-100 text-[11px] text-[#05434B] font-bold">
-                {isDe ? "Direkte Projektstaffing" : "Direct project engagement"}
-              </div>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <span className="w-10 h-10 rounded-2xl bg-[#81D8D0] text-[#05434B] flex items-center justify-center font-black text-sm mb-5 shadow-xs">
-                  04
-                </span>
-                <h3 className="text-lg font-bold text-gray-950 mb-2">
-                  {isDe ? "Langfristiges Wachstum" : "Sustained Ecosystem Growth"}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
-                  {isDe
-                    ? "Wiederkehrende Mandate, Co-Marketing, gemeinsame Benchmarks und kontinuierlicher Wissensaustausch im gesamten europäischen Netzwerk."
-                    : "Recurring mandate pipeline, joint case studies, benchmark insights, and long-term ecosystem advocacy across European and global markets."}
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-gray-100 text-[11px] text-[#05434B] font-bold">
-                {isDe ? "Langfristige Partnerschaft" : "Long-term collaboration"}
               </div>
             </div>
           </div>
@@ -816,8 +389,8 @@ export function PartnershipsClient() {
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-black mb-3">
                 {isDe
-                  ? "Bewerben Sie sich für das Scaliify-Partnernetzwerk"
-                  : "Apply to Join the Scaliify Partner Ecosystem"}
+                  ? "Bewerben Sie sich für das scaliify-Partnernetzwerk"
+                  : "Apply to Join the scaliify Partner Ecosystem"}
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 {isDe
@@ -840,8 +413,8 @@ export function PartnershipsClient() {
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed mb-6 font-medium">
                   {isDe
-                    ? "Vielen Dank für Ihr Interesse an einer Partnerschaft mit Scaliify. Wir prüfen Ihre Angaben und melden uns innerhalb von 48 Stunden bei Ihnen."
-                    : "Thank you for applying to the Scaliify ecosystem. Our team is reviewing your profile and will contact you via email within 48 hours for the next steps."}
+                    ? "Vielen Dank für Ihr Interesse an einer Partnerschaft mit scaliify. Wir prüfen Ihre Angaben und melden uns innerhalb von 48 Stunden bei Ihnen."
+                    : "Thank you for applying to the scaliify ecosystem. Our team is reviewing your profile and will contact you via email within 48 hours for the next steps."}
                 </p>
                 <button
                   type="button"
@@ -866,37 +439,19 @@ export function PartnershipsClient() {
             ) : (
               <form onSubmit={handleSubmitApplication} className="relative z-10 space-y-6">
                 {/* Track Selector Buttons */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-2">
+                <div role="group" aria-labelledby="partnership-track-label">
+                  <p id="partnership-track-label" className="block text-xs font-bold text-gray-700 mb-2">
                     {isDe ? "Wählen Sie Ihr Partnerschafts-Modell *" : "Select Your Partnership Track *"}
-                  </label>
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    {[
-                      {
-                        id: "freelancer",
-                        labelEn: "Independent HR / Interim",
-                        labelDe: "HR-Freelancer / Interim",
-                        icon: Users,
-                      },
-                      {
-                        id: "software",
-                        labelEn: "HR Software / Platform",
-                        labelDe: "HR-Software / Plattform",
-                        icon: Layers,
-                      },
-                      {
-                        id: "alliance",
-                        labelEn: "Legal, Tax or VC Alliance",
-                        labelDe: "Kanzlei, Steuern oder VC",
-                        icon: Scale,
-                      },
-                    ].map((track) => {
+                    {TRACKS.map((track) => {
                       const Icon = track.icon;
                       const active = selectedTrack === track.id;
                       return (
                         <button
                           key={track.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setSelectedTrack(track.id)}
                           className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
                             active
@@ -1051,8 +606,8 @@ export function PartnershipsClient() {
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               {isDe
-                ? "Alles Wissenswerte zu Honoraren, Unabhängigkeit, Kooperationsverträgen und Internationalität."
-                : "Everything you need to know about fees, vendor neutrality, contracts, and international cooperation."}
+                ? "Alles Wissenswerte zu Honoraren, Qualifikationen, Kooperationen und Internationalität."
+                : "Everything you need to know about fees, qualifications, cooperation, and international partnerships."}
             </p>
           </div>
 
@@ -1099,28 +654,6 @@ export function PartnershipsClient() {
         </div>
       </section>
 
-      {/* ============================================================ */}
-      {/* 7. DISCOVERY & CONSULTATION BOOKING LEAD SECTION             */}
-      {/* ============================================================ */}
-      <BookingLeadSection
-        title={
-          isDe
-            ? "Möchten Sie eine individuelle Partnerschaft besprechen?"
-            : "Looking to Discuss a Tailored Strategic Partnership?"
-        }
-        subtitle={
-          isDe
-            ? "Buchen Sie einen direkten Austausch mit Sarah Mittiga oder Ben Böhmer, um Synergien für Ihr Unternehmen oder Ihre Mandanten zu besprechen."
-            : "Schedule an introductory call with Sarah Mittiga or Ben Böhmer to explore strategic alignment for your organization or clients."
-        }
-        badgeTitle={isDe ? "PARTNER-GESPRÄCH" : "PARTNER ALIGNMENT"}
-        source="partnerships_page_booking"
-      />
-
-      {/* ============================================================ */}
-      {/* 8. BLOG INSIGHTS SECTION                                     */}
-      {/* ============================================================ */}
-      <BlogSection />
     </main>
   );
 }

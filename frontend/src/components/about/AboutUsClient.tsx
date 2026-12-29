@@ -14,6 +14,7 @@ import {
 import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { BrandName } from "@/components/common/BrandName";
 
 function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -160,7 +161,7 @@ export function AboutUsClient() {
           {/* Left Column: Vision & Copy */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#2B4C55] mb-3.5">
-              {isDe ? "ÜBER SCALIIFY" : "ABOUT SCALIIFY"}
+              {isDe ? "ÜBER" : "ABOUT"} <BrandName />
             </p>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-[1.12] mb-5">

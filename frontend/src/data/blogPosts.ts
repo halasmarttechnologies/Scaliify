@@ -3,7 +3,7 @@ export type BlogCategory =
   | "Talent Acquisition"
   | "Operational Excellence"
   | "Strategy"
-  | "Inside Scaliify"
+  | "Inside scaliify"
   | "Product";
 
 export interface BlogPost {
@@ -25,7 +25,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   "Talent Acquisition",
   "Operational Excellence",
   "Strategy",
-  "Inside Scaliify",
+  "Inside scaliify",
   "Product",
 ];
 
@@ -33,7 +33,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "1",
     slug: "eu-pay-transparency-directive-guide",
-    title: "The EU Pay Transparency Directive: What HR Managers and Scaliify Users Need to Know",
+    title: "The EU Pay Transparency Directive: What HR Managers and scaliify Users Need to Know",
     date: "27. July 2026",
     dateISO: "2026-07-27",
     category: "Operational Excellence",

@@ -6,7 +6,7 @@ The Tool Finder's tool order and "Book a demo" links come from one spreadsheet:
 | Tab | What it controls |
 |---|---|
 | **Rankings** | Rank 1–3 for every category (HRIS, Recruiting, Performance, Payroll / EOR) × region (DACH, UK & Europe, MENA, Global) × size band (1–100, 101–999, 1,000+): 48 rows |
-| **Tools** | The demo or referral link per vendor (column G). UTM tags are added automatically. Vendors without a link point to their website. |
+| **Tools** | The demo or referral link per vendor (column G). A partner's own tracking link (it has `?…` parameters) is used exactly as supplied; a plain link gets scaliify UTM tags. Vendors without a link point to their website. |
 
 ## Updating after Sarah sends her version
 
@@ -17,6 +17,9 @@ The Tool Finder's tool order and "Book a demo" links come from one spreadsheet:
 3. Run `npm run verify`, then commit both files. CI checks that the generated file matches the spreadsheet.
 
 A tool that is not in the Tool Finder yet must be added to `shared/src/toolCatalog.ts` first.
+
+Partner links Sarah sends also go into `frontend/src/data/softwareTools.ts` (`websiteUrl`), so the logo grid on the home
+page credits scaliify too.
 
 ## How the Tool Finder uses it
 

@@ -44,7 +44,7 @@ export class EmailService {
 
     const fullName = `${lead.firstName} ${lead.lastName || ""}`.trim();
     const sourceLabel = lead.source?.replace(/_/g, " ").toUpperCase() || "WEBSITE INQUIRY";
-    const subject = `[Scaliify New Lead] ${fullName} – ${lead.companyName || "Website Lead"} (${sourceLabel})`;
+    const subject = `[scaliify New Lead] ${fullName} – ${lead.companyName || "Website Lead"} (${sourceLabel})`;
 
     const safeName = escapeHtml(fullName);
     const safeEmail = escapeHtml(lead.email);
@@ -74,7 +74,7 @@ export class EmailService {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td>
-                    <span style="font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px;">Scaliify</span>
+                    <span style="font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: -0.5px;">scaliify</span>
                     <span style="display: block; font-size: 13px; color: #a5c7cc; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;">New Form Submission</span>
                   </td>
                   <td align="right">
@@ -94,7 +94,7 @@ export class EmailService {
                 You received a new inquiry from <span style="color: #05434B;">${safeName}</span>
               </h2>
               <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #64748b;">
-                A prospective client has submitted their information via the Scaliify website. Summary details are provided below:
+                A prospective client has submitted their information via the scaliify website. Summary details are provided below:
               </p>
 
               <!-- Lead Info Table -->
@@ -141,7 +141,7 @@ export class EmailService {
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top: 16px;">
                 <tr>
                   <td align="center" style="border-radius: 8px; background-color: #05434B;">
-                    <a href="mailto:${safeEmail}?subject=Re:%20Your%20inquiry%20with%20Scaliify" style="font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; display: inline-block;">
+                    <a href="mailto:${safeEmail}?subject=Re:%20Your%20inquiry%20with%20scaliify" style="font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; display: inline-block;">
                       Reply directly to ${safeName} &rarr;
                     </a>
                   </td>
@@ -154,7 +154,7 @@ export class EmailService {
           <!-- Footer -->
           <tr>
             <td style="background-color: #f8fafc; padding: 20px 32px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; text-align: center;">
-              This notification was generated automatically by the Scaliify website lead capture system.
+              This notification was generated automatically by the scaliify website lead capture system.
             </td>
           </tr>
 
@@ -167,7 +167,7 @@ export class EmailService {
     `.trim();
 
     const textContent = `
-[Scaliify New Lead Notification]
+[scaliify New Lead Notification]
 =========================================
 Source: ${safeSource}
 Lead Name: ${fullName}

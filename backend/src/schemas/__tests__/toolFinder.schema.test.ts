@@ -15,7 +15,7 @@ function validLead() {
     firstName: "Jane",
     lastName: "Doe",
     email: "Jane.Doe@Example.com",
-    companyName: "Scaliify GmbH",
+    companyName: "scaliify GmbH",
     jobTitle: "Head of HR",
     privacyConsent: true as const,
   };

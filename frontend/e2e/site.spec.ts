@@ -26,10 +26,19 @@ test.describe("site smoke", () => {
     await expect(page.locator("h1")).toContainText("Alles rund um HR");
   });
 
-  test("partnerships: example directory removed, three tracks kept", async ({ page }) => {
+  test("partnerships: minimal page (top section, form, FAQs) with the renamed freelancer track", async ({ page }) => {
     await page.goto("/en/partnerships");
-    await expect(page.getByText("Three Strategic Tracks")).toBeVisible();
-    await expect(page.locator("main")).not.toContainText(/ecosystem directory|hibob/i);
+    const main = page.locator("main");
+    await expect(page.locator("#apply-form")).toBeVisible();
+    await expect(page.getByText("Partnership FAQs")).toBeVisible();
+    await expect(page.locator("#apply-form").getByRole("button", { name: "HR / Interim Freelancer" })).toBeVisible();
+    await expect(main).not.toContainText(/ecosystem directory|hibob|Three Strategic Tracks|How it works|vendor-neutral|vendor neutrality|kickbacks|100% Neutral/i);
+  });
+
+  test("brand name is lowercase", async ({ page }) => {
+    await page.goto("/en/about");
+    await expect(page).toHaveTitle(/\| scaliify$/);
+    await expect(page.locator("body")).not.toContainText(/Scaliify|SCALIIFY/);
   });
 
   test("robots.txt lets crawlers fetch assets", async ({ request }) => {

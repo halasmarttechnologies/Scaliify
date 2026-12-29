@@ -13,7 +13,7 @@ const envSchema = z.object({
   FRONTEND_URL: z.string().url().default("http://localhost:3000"),
   RESEND_API_KEY: z.string().default(""),
   NOTIFICATION_EMAIL: z.string().default("info@scaliify.com"),
-  RESEND_FROM_EMAIL: z.string().default("Scaliify Notifications <notifications@scaliify.com>"),
+  RESEND_FROM_EMAIL: z.string().default("scaliify Notifications <notifications@scaliify.com>"),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -36,7 +36,7 @@ export function BlogCoverGraphic({ post }: BlogCoverGraphicProps) {
 
         {/* Center Frosted Glass Pill */}
         <div className="relative z-10 bg-white/20 backdrop-blur-md border border-white/40 px-5 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex items-center gap-1.5">
-          <span className="text-white text-xs sm:text-sm font-medium tracking-tight">Scaliify</span>
+          <span className="text-white text-xs sm:text-sm font-medium tracking-tight">scaliify</span>
           <span className="text-white text-xs sm:text-sm font-bold tracking-tight">Pulse</span>
         </div>
       </div>
@@ -58,7 +58,7 @@ export function BlogCoverGraphic({ post }: BlogCoverGraphicProps) {
 
         {/* Center Frosted Glass Pill */}
         <div className="relative z-10 bg-white/30 backdrop-blur-md border border-white/60 px-5 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.12)] flex items-center gap-1.5">
-          <span className="text-[#05434b] text-xs sm:text-sm font-medium tracking-tight">Scaliify</span>
+          <span className="text-[#05434b] text-xs sm:text-sm font-medium tracking-tight">scaliify</span>
           <span className="text-[#05434b] text-xs sm:text-sm font-extrabold tracking-tight">Pulse</span>
         </div>
       </div>
@@ -69,17 +69,17 @@ export function BlogCoverGraphic({ post }: BlogCoverGraphicProps) {
   if (post.coverType === "power_lavender") {
     return (
       <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-gradient-to-br from-[#F3E8FF] via-[#E9D5FF] to-[#A855F7] p-6 flex flex-col justify-between select-none group-hover:scale-[1.02] transition-transform duration-500">
-        {/* Top Right Mini Scaliify Badge */}
+        {/* Top Right Mini scaliify Badge */}
         <div className="flex justify-end w-full">
           <span className="bg-[#05434b] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-            Scaliify
+            scaliify
           </span>
         </div>
 
         {/* Center Typography */}
         <div className="my-auto text-center px-3">
           <p className="text-[#05434b] font-bold text-sm sm:text-base tracking-tight mb-1">
-            The Power of Scaliify
+            The Power of scaliify
           </p>
           <p className="text-purple-950 font-extrabold text-xs sm:text-[13px] leading-tight">
             What the data says <br />
@@ -105,7 +105,7 @@ export function BlogCoverGraphic({ post }: BlogCoverGraphicProps) {
 
       {/* Center Frosted Glass Pill */}
       <div className="relative z-10 bg-white/20 backdrop-blur-md border border-white/40 px-5 py-2 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex items-center gap-1.5">
-        <span className="text-white text-xs sm:text-sm font-medium tracking-tight">Scaliify</span>
+        <span className="text-white text-xs sm:text-sm font-medium tracking-tight">scaliify</span>
         <span className="text-white text-xs sm:text-sm font-bold tracking-tight">Pulse</span>
       </div>
     </div>

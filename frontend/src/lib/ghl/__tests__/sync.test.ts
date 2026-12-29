@@ -147,6 +147,35 @@ describe("syncLeadToGhl", () => {
     expect(link).not.toBeNull();
     expect(verifyContactSignature("contact123", link![1])).toBe(true);
   });
+
+  it("answers a partnership application automatically and gives Sarah a task", async () => {
+    const res = await syncLeadToGhl({
+      form: "partnership",
+      lead: { ...lead, locale: "en", jobTitle: "HR / Interim Freelancer", comments: "[PARTNERSHIP APPLICATION]" },
+      origin: "http://localhost:3000",
+    });
+    expect(res).toEqual({ status: "synced", contactId: "contact123", warnings: [] });
+    expect(find("POST", "/contacts/contact123/tags")!.body!.tags).toEqual(["website-lead", "partnership-application"]);
+
+    const task = find("POST", "/contacts/contact123/tasks")!.body!;
+    expect(task).toMatchObject({ assignedTo: "user-sarah", title: "Follow up: Partnership application – Ada Lovelace (Acme)" });
+    expect(task.body).toContain("HR / Interim Freelancer");
+
+    const email = find("POST", "/conversations/messages")!.body!;
+    expect(email).toMatchObject({ type: "Email", contactId: "contact123", subject: "Thank you for applying to the scaliify partner network" });
+    expect(String(email.html)).toContain("respond within 48 hours");
+  });
+
+  it("sends from info@ when no sender is configured, never a private address", async () => {
+    vi.stubEnv("GHL_EMAIL_FROM", "");
+    await syncLeadToGhl({ form: "partnership", lead, origin: "http://localhost:3000" });
+    expect(find("POST", "/conversations/messages")!.body!.emailFrom).toBe("info@scaliify.com");
+  });
+
+  it("sends no automatic reply for a plain contact message", async () => {
+    await syncLeadToGhl({ form: "contact", lead: { ...lead, comments: "Hello" }, origin: "http://localhost:3000" });
+    expect(find("POST", "/conversations/messages")).toBeUndefined();
+  });
 });
 
 describe("confirmNewsletter", () => {

@@ -1,5 +1,5 @@
 /**
- * The HR software Scaliify works with — single source of truth for the home
+ * The HR software scaliify works with — single source of truth for the home
  * page grid, the service-page marquees and the partnerships cards.
  */
 export interface SoftwareTool {
@@ -16,8 +16,9 @@ export interface SoftwareTool {
    */
   symbolOnly?: boolean;
   /**
-   * Vendor website (or partner referral link) the logo links to. UTM
-   * parameters are added where it is rendered. Omit when unknown.
+   * Vendor website, or the partner's referral link exactly as they supplied
+   * it. Plain links get scaliify UTM parameters where they are rendered; a
+   * link with its own parameters is left untouched. Omit when unknown.
    */
   websiteUrl?: string;
 }

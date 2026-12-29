@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SoftwareMarquee } from "@/components/common/SoftwareMarquee";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { BrandName } from "@/components/common/BrandName";
 
 const pillarsEn = [
   {
@@ -88,7 +89,7 @@ const marqueeCardsEn = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "100%",
     sub: "single source of truth data consistency across all systems",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -141,7 +142,7 @@ const marqueeCardsDe = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "100%",
     sub: "Datenkonsistenz über alle Systeme hinweg",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -326,7 +327,7 @@ export function HrItIntegrationsClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/hr-integrations-hero.jpg"
-                alt="Scaliify HR IT Systems Integration and Data Architecture Advisory"
+                alt="scaliify HR IT Systems Integration and Data Architecture Advisory"
                 fill
                 priority
                 className="object-cover"
@@ -465,7 +466,7 @@ export function HrItIntegrationsClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#4FB8AA] mb-2.5">
-              {isDe ? "DER SCALIIFY-UNTERSCHIED" : "THE SCALIIFY DIFFERENCE"}
+              {isDe ? <>DER <BrandName />-UNTERSCHIED</> : <>THE <BrandName /> DIFFERENCE</>}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
               {isDe ? "Warum moderne HR-Teams integrierte Systeme wählen" : "Why modern HR teams choose integrated systems"}
@@ -476,11 +477,11 @@ export function HrItIntegrationsClient() {
             <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,rgba(118,216,200,0.25)_0%,transparent_70%)] pointer-events-none blur-2xl" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[radial-gradient(circle,rgba(79,184,170,0.18)_0%,transparent_70%)] pointer-events-none blur-2xl" />
 
-            {/* Left: Before Scaliify */}
+            {/* Left: Before scaliify */}
             <div className="flex flex-col justify-between py-2 sm:py-4 pr-0 md:pr-6 relative z-10 text-white">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-6">
-                  {isDe ? "Vor Scaliify" : "Before Scaliify"}
+                  {isDe ? "Vor scaliify" : "Before scaliify"}
                 </h3>
                 <ul className="flex flex-col gap-4">
                   {beforeItems.map((item) => (
@@ -495,11 +496,11 @@ export function HrItIntegrationsClient() {
               </div>
             </div>
 
-            {/* Right: After Scaliify */}
+            {/* Right: After scaliify */}
             <div className="bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-[#76D8C8]/50 flex flex-col justify-between relative z-10">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#2B4C55] mb-6">
-                  {isDe ? "Mit Scaliify" : "After Scaliify"}
+                  {isDe ? "Mit scaliify" : "After scaliify"}
                 </h3>
                 <ul className="flex flex-col gap-4">
                   {afterItems.map((item) => (

@@ -29,8 +29,8 @@ export function CaseStudiesClient() {
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-8">
             {isDe
-              ? "Wie wachsende Unternehmen HR-Tech-Schulden abbauen, Lohnprozesse automatisieren und ihre People Operations mit Scaliify skalieren."
-              : "How growing companies eliminate HR tech debt, automate payroll cutovers, and scale their People operations with Scaliify."}
+              ? "Wie wachsende Unternehmen HR-Tech-Schulden abbauen, Lohnprozesse automatisieren und ihre People Operations mit scaliify skalieren."
+              : "How growing companies eliminate HR tech debt, automate payroll cutovers, and scale their People operations with scaliify."}
           </p>
           <div className="flex justify-center">
             <Link

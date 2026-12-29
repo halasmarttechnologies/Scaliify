@@ -2,7 +2,12 @@ import type { AssessmentAnswers, RecommendationEngineOutput } from "@scaliify/sh
 import { goalCategory } from "@scaliify/shared";
 import { answerFor, describeAnswers } from "@/lib/toolFinderEmail";
 import { ghlRequest, getGhlConfig, type GhlConfig } from "./client";
-import { buildNewsletterConfirmEmail, buildResultsEmail, type EmailLocale } from "./emails";
+import {
+  buildNewsletterConfirmEmail,
+  buildPartnerApplicationEmail,
+  buildResultsEmail,
+  type EmailLocale,
+} from "./emails";
 import { canSignNewsletterLinks, signContactId } from "./newsletterToken";
 import fieldDefinitions from "./custom-fields.json";
 
@@ -74,6 +79,11 @@ export interface SyncResult {
 }
 
 const CATEGORY_LABEL = { hris: "HRIS", recruiting: "Recruiting (ATS)", performance: "Performance" } as const;
+/**
+ * Public sender for emails GHL sends to leads. access@ is a private login
+ * address and must never be used here; GHL_EMAIL_FROM can override this.
+ */
+export const DEFAULT_EMAIL_FROM = "info@scaliify.com";
 const FIELD_CACHE_MS = 10 * 60 * 1000;
 let fieldCache: { at: number; ids: Map<string, string> } | null = null;
 
@@ -153,6 +163,17 @@ function noteBody(input: SyncInput): string | null {
   return null;
 }
 
+function taskBody(input: SyncInput): string {
+  if (input.toolFinder) {
+    return `Top pick: ${input.toolFinder.result.topRecommendations[0]?.name ?? "—"}. See the note for all answers.`;
+  }
+  if (input.form === "partnership") {
+    const track = input.lead.jobTitle ? ` (${input.lead.jobTitle})` : "";
+    return `New partnership application${track}. The applicant was told we respond within 48 hours. See the note for details.`;
+  }
+  return `New ${FORM_LABEL[input.form].toLowerCase()} lead from the website.`;
+}
+
 /** Next working day, 10:00 UTC (follow-up task due date). */
 function nextWorkingDay(from = new Date()): string {
   const due = new Date(from);
@@ -195,7 +216,7 @@ async function upsertContact(config: GhlConfig, input: SyncInput, customFields: 
 /**
  * Creates or updates the GHL contact for a website lead, then (in parallel)
  * tags it, adds a note, a follow-up task for Sarah, an opportunity, and the
- * results / newsletter-confirmation emails. Only the contact decides success;
+ * results / partner-reply / newsletter-confirmation emails. Only the contact decides success;
  * every later step is best effort and reported as a warning.
  */
 export async function syncLeadToGhl(input: SyncInput): Promise<SyncResult> {
@@ -214,7 +235,7 @@ export async function syncLeadToGhl(input: SyncInput): Promise<SyncResult> {
   if (!upsert.ok || !contactId) return { status: "failed", warnings: [`contact: ${upsert.error ?? "no id"}`] };
 
   const assignee = process.env.GHL_ASSIGNEE_USER_ID?.trim();
-  const emailFrom = process.env.GHL_EMAIL_FROM?.trim() || undefined;
+  const emailFrom = process.env.GHL_EMAIL_FROM?.trim() || DEFAULT_EMAIL_FROM;
   const steps: Record<string, Promise<{ ok: boolean; status: number; error?: string; data?: unknown }>> = {};
 
   steps.tags = ghlRequest(config, "POST", `/contacts/${contactId}/tags`, { tags: tagsFor(input) });
@@ -229,9 +250,7 @@ export async function syncLeadToGhl(input: SyncInput): Promise<SyncResult> {
   if (assignee && input.form !== "newsletter") {
     steps.task = ghlRequest(config, "POST", `/contacts/${contactId}/tasks`, {
       title: `Follow up: ${FORM_LABEL[input.form]} – ${name}${input.lead.companyName ? ` (${input.lead.companyName})` : ""}`,
-      body: input.toolFinder
-        ? `Top pick: ${input.toolFinder.result.topRecommendations[0]?.name ?? "—"}. See the note for all answers.`
-        : `New ${FORM_LABEL[input.form].toLowerCase()} lead from the website.`,
+      body: taskBody(input),
       dueDate: nextWorkingDay(),
       completed: false,
       assignedTo: assignee,
@@ -265,6 +284,17 @@ export async function syncLeadToGhl(input: SyncInput): Promise<SyncResult> {
       consultationUrl: consultationUrl(input.origin, locale),
     });
     steps.resultsEmail = ghlRequest(config, "POST", "/conversations/messages", {
+      type: "Email",
+      contactId,
+      subject: email.subject,
+      html: email.html,
+      emailFrom,
+    });
+  }
+
+  if (input.form === "partnership") {
+    const email = buildPartnerApplicationEmail({ firstName: input.lead.firstName, locale });
+    steps.partnerReplyEmail = ghlRequest(config, "POST", "/conversations/messages", {
       type: "Email",
       contactId,
       subject: email.subject,

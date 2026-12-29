@@ -8,7 +8,7 @@ const COPY = {
   en: {
     resultsSubject: "Your HR Tool Finder results",
     greeting: (name: string) => `Hi ${name},`,
-    intro: "Thank you for using the Scaliify HR Tool Finder. Based on your answers, these are the HR tools that fit your setup best:",
+    intro: "Thank you for using the scaliify HR Tool Finder. Based on your answers, these are the HR tools that fit your setup best:",
     match: "match",
     demo: "Book a demo",
     alsoConsider: "Also worth a look",
@@ -17,16 +17,20 @@ const COPY = {
     consult: "Book a free consultation",
     reply: "Questions? Just reply to this email and we will get back to you.",
     footer: "You receive this email because you used the HR Tool Finder on scaliify.com.",
-    confirmSubject: "Please confirm your Scaliify newsletter subscription",
-    confirmIntro: "Thanks for signing up for Scaliify's monthly HR insights. Please confirm your email address to start receiving them:",
+    confirmSubject: "Please confirm your scaliify newsletter subscription",
+    confirmIntro: "Thanks for signing up for scaliify's monthly HR insights. Please confirm your email address to start receiving them:",
     confirmButton: "Confirm my subscription",
     confirmIgnore: "Did not sign up? Then simply ignore this email: you will not receive anything from us.",
     confirmFooter: "You receive this email because this address was entered for the newsletter on scaliify.com.",
+    partnerSubject: "Thank you for applying to the scaliify partner network",
+    partnerIntro: "thank you for applying to the scaliify partner network. We have received your application.",
+    partnerNext: "Someone from our team will review it and respond within 48 hours.",
+    partnerFooter: "You receive this email because you applied on the scaliify.com partnerships page.",
   },
   de: {
     resultsSubject: "Ihre Ergebnisse aus dem HR Tool Finder",
     greeting: (name: string) => `Hallo ${name},`,
-    intro: "vielen Dank, dass Sie den HR Tool Finder von Scaliify genutzt haben. Auf Basis Ihrer Antworten passen diese HR-Tools am besten zu Ihrem Setup:",
+    intro: "vielen Dank, dass Sie den HR Tool Finder von scaliify genutzt haben. Auf Basis Ihrer Antworten passen diese HR-Tools am besten zu Ihrem Setup:",
     match: "Übereinstimmung",
     demo: "Demo buchen",
     alsoConsider: "Ebenfalls einen Blick wert",
@@ -35,11 +39,15 @@ const COPY = {
     consult: "Kostenloses Beratungsgespräch buchen",
     reply: "Fragen? Antworten Sie einfach auf diese E-Mail, wir melden uns.",
     footer: "Sie erhalten diese E-Mail, weil Sie den HR Tool Finder auf scaliify.com genutzt haben.",
-    confirmSubject: "Bitte bestätigen Sie Ihr Scaliify-Newsletter-Abonnement",
-    confirmIntro: "vielen Dank für Ihre Anmeldung zu den monatlichen HR-Insights von Scaliify. Bitte bestätigen Sie Ihre E-Mail-Adresse:",
+    confirmSubject: "Bitte bestätigen Sie Ihr scaliify-Newsletter-Abonnement",
+    confirmIntro: "vielen Dank für Ihre Anmeldung zu den monatlichen HR-Insights von scaliify. Bitte bestätigen Sie Ihre E-Mail-Adresse:",
     confirmButton: "Abonnement bestätigen",
     confirmIgnore: "Sie haben sich nicht angemeldet? Dann ignorieren Sie diese E-Mail einfach – Sie erhalten nichts von uns.",
     confirmFooter: "Sie erhalten diese E-Mail, weil diese Adresse auf scaliify.com für den Newsletter eingetragen wurde.",
+    partnerSubject: "Vielen Dank für Ihre Bewerbung im scaliify-Partnernetzwerk",
+    partnerIntro: "vielen Dank für Ihre Bewerbung im scaliify-Partnernetzwerk. Wir haben Ihre Bewerbung erhalten.",
+    partnerNext: "Jemand aus unserem Team prüft sie und meldet sich innerhalb von 48 Stunden bei Ihnen.",
+    partnerFooter: "Sie erhalten diese E-Mail, weil Sie sich auf der Partnerschaftsseite von scaliify.com beworben haben.",
   },
 } as const;
 
@@ -118,4 +126,18 @@ export function buildNewsletterConfirmEmail(input: {
     <p style="margin:0 0 22px;">${button(input.confirmUrl, c.confirmButton)}</p>
     <p style="margin:0;color:#64748b;font-size:13px;">${escapeHtml(c.confirmIgnore)}</p>`;
   return { subject: c.confirmSubject, html: shell(c.confirmSubject, body, c.confirmFooter) };
+}
+
+/** Automatic reply to a partnership application: received, answer within 48 hours. */
+export function buildPartnerApplicationEmail(input: {
+  firstName: string;
+  locale: EmailLocale;
+}): { subject: string; html: string } {
+  const c = COPY[input.locale];
+  const body = `
+    <p style="margin:0 0 10px;">${escapeHtml(c.greeting(input.firstName))}</p>
+    <p style="margin:0 0 12px;">${escapeHtml(c.partnerIntro)}</p>
+    <p style="margin:0 0 18px;">${escapeHtml(c.partnerNext)}</p>
+    <p style="margin:0;color:#475569;">${escapeHtml(c.reply)}</p>`;
+  return { subject: c.partnerSubject, html: shell(c.partnerSubject, body, c.partnerFooter) };
 }

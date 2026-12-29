@@ -35,7 +35,7 @@ export default async function OutsourcedHrPage({
       />
       <ServiceJsonLd
         name="Outsourced HR Management"
-        description="Scaliify runs your HR operations as an external team. Full-service HR management for 10-100 employees covering payroll prep, contracts, onboarding, recruiting, and people operations."
+        description="scaliify runs your HR operations as an external team. Full-service HR management for 10-100 employees covering payroll prep, contracts, onboarding, recruiting, and people operations."
         path="/services/outsourced-hr"
       />
       <OutsourcedHrClient />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.scaliify.com";
-export const SITE_NAME = "Scaliify";
+export const SITE_NAME = "scaliify";
 /**
  * The brand is set lowercase in the logo and throughout the site copy.
  * Declared as schema.org alternateName so search engines treat it as the

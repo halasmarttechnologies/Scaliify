@@ -13,7 +13,7 @@ export default function RootNotFound() {
   return (
     <html lang="en">
       <head>
-        <title>Page not found | Scaliify</title>
+        <title>Page not found | scaliify</title>
       </head>
       <body className="antialiased bg-white text-foreground">
         <main className="w-full min-h-screen flex items-center justify-center px-4 py-24">

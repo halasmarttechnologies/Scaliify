@@ -2,7 +2,7 @@ import { softwareTools } from "@/data/softwareTools";
 import { LogoMarqueeRow } from "./LogoMarqueeRow";
 
 /**
- * Scrolling strip of the HR tools Scaliify works with, shared by the HR IT
+ * Scrolling strip of the HR tools scaliify works with, shared by the HR IT
  * selection, integrations and implementation pages. Only the label differs.
  */
 export function SoftwareMarquee({ label }: { label: string }) {

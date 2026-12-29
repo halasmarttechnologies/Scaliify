@@ -12,7 +12,7 @@ export default async function LocaleNotFound() {
 
   return (
     <MessagePage code="404" title={t("notFoundTitle")} body={t("notFoundBody")}>
-      <title>{`${t("notFoundTitle")} | Scaliify`}</title>
+      <title>{`${t("notFoundTitle")} | scaliify`}</title>
       <Link href="/" className={buttonPrimary}>
         {t("backHome")}
       </Link>

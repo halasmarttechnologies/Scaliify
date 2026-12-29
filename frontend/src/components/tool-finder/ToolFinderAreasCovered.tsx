@@ -9,7 +9,7 @@ const FLOWS: HrModuleFlow[] = ["in", "out", "both"];
 /**
  * "Areas covered": the recommended HR IT setup — HR Core in the middle with
  * every module around it — followed by a short description of each module.
- * Presented as Scaliify's recommended architecture, not as Scaliify software.
+ * Presented as scaliify's recommended architecture, not as scaliify software.
  */
 export async function ToolFinderAreasCovered() {
   const t = await getTranslations("toolFinder.areas");

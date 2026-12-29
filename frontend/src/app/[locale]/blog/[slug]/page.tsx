@@ -25,7 +25,7 @@ export async function generateMetadata({
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
-    return { title: "Article Not Found | Scaliify" };
+    return { title: "Article Not Found | scaliify" };
   }
 
   return buildMetadata({
@@ -39,7 +39,7 @@ export async function generateMetadata({
       : undefined,
     article: {
       publishedTime: post.dateISO,
-      authors: ["Scaliify"],
+      authors: ["scaliify"],
       section: post.category,
     },
   });
@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         description={post.excerpt}
         slug={post.slug}
         datePublished={post.dateISO}
-        author="Scaliify"
+        author="scaliify"
         image={post.imageUrl}
         category={post.category}
       />

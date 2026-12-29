@@ -2,7 +2,7 @@ export const hrTechnologyServices = [
   {
     title: "HR IT Selection",
     description:
-      "Are you struggling to find the right HR software? At Scaliify, we provide professional HR IT selection services that help businesses choose smarter and faster. From requirements gathering to vendor evaluation, our experts use proven methods to find the perfect fit and maximize ROI.",
+      "Are you struggling to find the right HR software? At scaliify, we provide professional HR IT selection services that help businesses choose smarter and faster. From requirements gathering to vendor evaluation, our experts use proven methods to find the perfect fit and maximize ROI.",
     link: "/services/hr-it-selection",
   },
   {

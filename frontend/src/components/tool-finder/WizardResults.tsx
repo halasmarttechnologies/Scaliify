@@ -112,7 +112,7 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
                 <a
                   href={withUtm(tool.demoUrl || tool.websiteUrl, "tool_finder_results", tool.toolId)}
                   target="_blank"
-                  // No noreferrer: the vendor should see the visit came from Scaliify.
+                  // No noreferrer: the vendor should see the visit came from scaliify.
                   rel="noopener"
                   className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-gray-600 hover:text-black transition-colors py-2"
                 >
@@ -130,7 +130,7 @@ export function WizardResults({ results, onRetake }: WizardResultsProps) {
         ))}
       </div>
 
-      {/* Scaliify Advisory CTA */}
+      {/* scaliify Advisory CTA */}
       <div className="bg-white text-gray-900 rounded-2xl border border-gray-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-sm">
         <div>
           <h4 className="font-bold text-base sm:text-lg text-gray-900 mb-1">

@@ -110,7 +110,7 @@ const marqueeCardsEn = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "10–100",
     sub: "target team headcount focus",
-    brand: "Scaliify Outsourced HR",
+    brand: "scaliify Outsourced HR",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -163,7 +163,7 @@ const marqueeCardsDe = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "10–100",
     sub: "Fokus auf wachsende Teams",
-    brand: "Scaliify Outsourced HR",
+    brand: "scaliify Outsourced HR",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -210,7 +210,7 @@ const interimModelPointsDe = [
 ];
 
 const outsourcedModelPointsEn = [
-  "Scaliify runs your ongoing HR operations as a dedicated external team",
+  "scaliify runs your ongoing HR operations as a dedicated external team",
   "Engineered for 10–100 employees without a dedicated HR function yet",
   "Relieves founders & office managers from absorbing HR tasks",
   "Available 5 days a week with a fixed contact person or team",
@@ -218,7 +218,7 @@ const outsourcedModelPointsEn = [
 ];
 
 const outsourcedModelPointsDe = [
-  "Scaliify führt Ihre laufenden HR-Prozesse als externes Team",
+  "scaliify führt Ihre laufenden HR-Prozesse als externes Team",
   "Entwickelt für Unternehmen mit 10–100 Mitarbeitenden ohne eigene HR-Abteilung",
   "Entlastet Gründer:innen & Office Manager von operativen HR-Aufgaben",
   "5 Tage die Woche verfügbar mit einer festen Ansprechperson / Team",
@@ -340,7 +340,7 @@ export function OutsourcedHrClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/outsourced-hr-hero.jpg"
-                alt="Scaliify Outsourced HR Management and People Operations Team"
+                alt="scaliify Outsourced HR Management and People Operations Team"
                 fill
                 priority
                 className="object-cover"

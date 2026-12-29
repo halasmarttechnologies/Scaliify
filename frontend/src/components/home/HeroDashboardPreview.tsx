@@ -24,6 +24,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { BrandName } from "@/components/common/BrandName";
 
 // ─────────────────────────────────────────────────────────────
 // Types
@@ -535,7 +536,7 @@ export const HeroDashboardPreview = React.memo(function HeroDashboardPreview() {
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <span className="text-[10px] sm:text-[11px] font-bold text-gray-600 uppercase tracking-wider hidden xs:inline truncate">
-                  Scaliify Journey
+                  <BrandName /> Journey
                 </span>
               </div>
               <h3 className="text-[11px] sm:text-xs md:text-sm font-bold text-gray-900 text-center truncate px-2">

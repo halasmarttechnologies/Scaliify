@@ -1,12 +1,12 @@
 /**
- * Scaliify Automated Security & Hardening Audit Suite
+ * scaliify Automated Security & Hardening Audit Suite
  * Tests live API endpoints for XSS, SQLi, Rate Limiting, Headers, and Content-Type enforcement.
  */
 
 const API_BASE = process.env.API_BASE_URL || "http://localhost:5000/api/v1";
 
 async function runSecurityAudit() {
-  console.log("🛡️ Starting Scaliify Automated Security Audit...\n");
+  console.log("🛡️ Starting scaliify Automated Security Audit...\n");
   let passedTests = 0;
   let totalTests = 0;
 

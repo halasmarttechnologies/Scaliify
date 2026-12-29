@@ -87,7 +87,7 @@ export function TermsClient() {
             {/* Table of Contents Clean Box */}
             <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs">
               <h2 className="text-xl sm:text-2xl font-extrabold text-black mb-4">
-                Scaliify Terms of Service Overview
+                scaliify Terms of Service Overview
               </h2>
               <ol className="space-y-3">
                 {tocItems.map((item) => (
@@ -110,10 +110,10 @@ export function TermsClient() {
                 1. General Scope, Contractual Partners and Definitions
               </h3>
               <p>
-                These General Terms and Conditions (&ldquo;GTC&rdquo;) govern all consulting agreements, strategic sparring sessions, software benchmarking audits, implementation projects, and interim management assignments conducted by Scaliify (&ldquo;Consultant&rdquo;) for corporate clients (&ldquo;Client&rdquo;).
+                These General Terms and Conditions (&ldquo;GTC&rdquo;) govern all consulting agreements, strategic sparring sessions, software benchmarking audits, implementation projects, and interim management assignments conducted by scaliify (&ldquo;Consultant&rdquo;) for corporate clients (&ldquo;Client&rdquo;).
               </p>
               <p>
-                Any terms and conditions of the Client that deviate from or conflict with these GTC shall not apply unless explicitly agreed to in writing by an authorized representative of Scaliify.
+                Any terms and conditions of the Client that deviate from or conflict with these GTC shall not apply unless explicitly agreed to in writing by an authorized representative of scaliify.
               </p>
             </section>
 
@@ -123,7 +123,7 @@ export function TermsClient() {
                 2. Provision of Advisory, Selection and Interim Services
               </h3>
               <p>
-                Scaliify provides professional consulting services including but not limited to:
+                scaliify provides professional consulting services including but not limited to:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
                 <li>Vendor-neutral HR technology evaluation, selection, and RFP management.</li>
@@ -143,7 +143,7 @@ export function TermsClient() {
                 3. Independence, Vendor Neutrality and Objective Scoring
               </h3>
               <p>
-                Scaliify operates as a 100% vendor-neutral consultancy. We do not accept commissions, kickbacks, referral bounties, or affiliate payments from HR software vendors. Our software recommendations are based strictly on the Client&apos;s functional requirements, technical architecture, and commercial priorities.
+                scaliify operates as a 100% vendor-neutral consultancy. We do not accept commissions, kickbacks, referral bounties, or affiliate payments from HR software vendors. Our software recommendations are based strictly on the Client&apos;s functional requirements, technical architecture, and commercial priorities.
               </p>
             </section>
 
@@ -163,7 +163,7 @@ export function TermsClient() {
                 5. Non-Disclosure, Data Security and Intellectual Property
               </h3>
               <p>
-                Both parties agree to treat all commercial, technical, and employee data disclosed during the engagement as strictly confidential. Client retains ownership of all internal operational data. Scaliify retains ownership of proprietary benchmarking frameworks, diagnostic assessment toolkits, and generic advisory methodologies.
+                Both parties agree to treat all commercial, technical, and employee data disclosed during the engagement as strictly confidential. Client retains ownership of all internal operational data. scaliify retains ownership of proprietary benchmarking frameworks, diagnostic assessment toolkits, and generic advisory methodologies.
               </p>
             </section>
 
@@ -173,7 +173,7 @@ export function TermsClient() {
                 6. Limitation of Liability, Applicable Law and Legal Venue
               </h3>
               <p>
-                Scaliify is liable for damages arising from intentional misconduct or gross negligence. For slight negligence, liability is limited to foreseeable direct damages typical for the contract, capped at the total fee paid for the specific assignment.
+                scaliify is liable for damages arising from intentional misconduct or gross negligence. For slight negligence, liability is limited to foreseeable direct damages typical for the contract, capped at the total fee paid for the specific assignment.
               </p>
               <p>
                 These Terms and Conditions and all underlying agreements are governed by applicable substantive law. For European engagements, place of jurisdiction is agreed upon in the respective Statement of Work.

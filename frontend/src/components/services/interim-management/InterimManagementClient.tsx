@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { companies } from "@/data/companies";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { BrandName } from "@/components/common/BrandName";
 
 const triggerSituationsEn = [
   {
@@ -110,7 +111,7 @@ const marqueeCardsEn = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "<48h",
     sub: "average candidate match & start turnaround",
-    brand: "Scaliify Interim Advisory",
+    brand: "scaliify Interim Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -163,7 +164,7 @@ const marqueeCardsDe = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "<48h",
     sub: "durchschnittliche Zeit bis zum Match und Start",
-    brand: "Scaliify Interim Advisory",
+    brand: "scaliify Interim Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -209,7 +210,7 @@ const beforeAgencyItemsDe = [
   "Risiko von Fehlbesetzungen mit teuren Verzögerungen",
 ];
 
-const afterScaliifyItemsEn = [
+const afterscaliifyItemsEn = [
   "Immediate deployment — matched & operational in <48h",
   "100% accountable for outcomes & tangible milestones",
   "Backed by a curated network of >150 vetted HR specialists",
@@ -217,7 +218,7 @@ const afterScaliifyItemsEn = [
   "Flexible engagements from part-time advisory to full-time CPO",
 ];
 
-const afterScaliifyItemsDe = [
+const afterscaliifyItemsDe = [
   "Sofortiger Start — passend gematcht & einsatzbereit in unter 48h",
   "100 % Verantwortung für greifbare Meilensteine und Ergebnisse",
   "Unterstützt durch ein Netzwerk von über 150 geprüften HR-Spezialist:innen",
@@ -289,7 +290,7 @@ export function InterimManagementClient() {
   const triggerSituations = isDe ? triggerSituationsDe : triggerSituationsEn;
   const marqueeCards = isDe ? marqueeCardsDe : marqueeCardsEn;
   const beforeAgencyItems = isDe ? beforeAgencyItemsDe : beforeAgencyItemsEn;
-  const afterScaliifyItems = isDe ? afterScaliifyItemsDe : afterScaliifyItemsEn;
+  const afterscaliifyItems = isDe ? afterscaliifyItemsDe : afterscaliifyItemsEn;
   const interimFaqs = isDe ? interimFaqsDe : interimFaqsEn;
 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -350,7 +351,7 @@ export function InterimManagementClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/interim-management-hero.jpg"
-                alt="Scaliify Interim HR Management Specialists & Practitioners"
+                alt="scaliify Interim HR Management Specialists & Practitioners"
                 fill
                 priority
                 className="object-cover"
@@ -513,10 +514,10 @@ export function InterimManagementClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#4FB8AA] mb-2.5">
-              {isDe ? "DER SCALIIFY-UNTERSCHIED" : "THE SCALIIFY DIFFERENCE"}
+              {isDe ? <>DER <BrandName />-UNTERSCHIED</> : <>THE <BrandName /> DIFFERENCE</>}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
-              {isDe ? "Warum Unternehmen Scaliify für Interim-HR-Management wählen" : "Why companies choose Scaliify for interim HR management"}
+              {isDe ? "Warum Unternehmen scaliify für Interim-HR-Management wählen" : "Why companies choose scaliify for interim HR management"}
             </h2>
           </div>
 
@@ -543,14 +544,14 @@ export function InterimManagementClient() {
               </div>
             </div>
 
-            {/* Right: Scaliify Interim Management */}
+            {/* Right: scaliify Interim Management */}
             <div className="bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-[#76D8C8]/50 flex flex-col justify-between relative z-10">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#2B4C55] mb-6">
-                  {isDe ? "Scaliify Interimsmanagement" : "Scaliify Interim Management"}
+                  {isDe ? "scaliify Interimsmanagement" : "scaliify Interim Management"}
                 </h3>
                 <ul className="flex flex-col gap-4">
-                  {afterScaliifyItems.map((item) => (
+                  {afterscaliifyItems.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-xs sm:text-sm text-black font-semibold">
                       <div className="w-5 h-5 rounded-full bg-[#4FB8AA] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />

@@ -137,7 +137,7 @@ app.use((err: Error & { type?: string; status?: number; statusCode?: number }, _
 // Start Server
 if (process.env.NODE_ENV !== "test") {
   const server = app.listen(config.port, () => {
-    console.log(`🚀 Scaliify Backend API running securely on port ${config.port} [${config.nodeEnv}]`);
+    console.log(`🚀 scaliify Backend API running securely on port ${config.port} [${config.nodeEnv}]`);
   });
 
   // Graceful shutdown: let in-flight requests finish and close the Postgres

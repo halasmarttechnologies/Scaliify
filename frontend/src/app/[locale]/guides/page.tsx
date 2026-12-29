@@ -12,7 +12,7 @@ export async function generateMetadata({
   return buildMetadata({
     title: "Guides & Checklists — HR Playbooks & Software Implementation Guides",
     description:
-      "Free, actionable HR guides, vendor selection scorecards, DATEV payroll cutover checklists, and compliance playbooks from Scaliify.",
+      "Free, actionable HR guides, vendor selection scorecards, DATEV payroll cutover checklists, and compliance playbooks from scaliify.",
     path: "/guides",
     locale,
     // Duplicate of /insights/guides; consolidate ranking signals there.

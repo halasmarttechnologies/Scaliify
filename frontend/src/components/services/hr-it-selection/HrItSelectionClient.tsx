@@ -20,6 +20,7 @@ import { SoftwareMarquee } from "@/components/common/SoftwareMarquee";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { AnimatedStatCounter } from "@/components/common/AnimatedStatCounter";
+import { BrandName } from "@/components/common/BrandName";
 
 const pillarsEn = [
   {
@@ -395,7 +396,7 @@ export function HrItSelectionClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/hr-selection-hero.jpg"
-                alt="Scaliify HR IT Selection strategic consulting"
+                alt="scaliify HR IT Selection strategic consulting"
                 fill
                 priority
                 className="object-cover"
@@ -538,7 +539,7 @@ export function HrItSelectionClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#4FB8AA] mb-2.5">
-              {isDe ? "DER scaliify-UNTERSCHIED" : "THE scaliify DIFFERENCE"}
+              {isDe ? <>DER <BrandName />-UNTERSCHIED</> : <>THE <BrandName /> DIFFERENCE</>}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
               {isDe ? "Warum stark wachsende Unternehmen scaliify wählen" : "Why fast-growing companies choose scaliify"}

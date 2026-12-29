@@ -83,7 +83,7 @@ export function buildToolFinderEmail(
       ${heading("Assessment answers")}${table(answerLines.map((a) => row(a.question, a.answer)).join(""))}
       <a href="mailto:${escapeHtml(lead.email)}?subject=${encodeURIComponent("Your HR Tool Finder results")}" style="display:inline-block;background:#05434B;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:8px;">Reply to ${escapeHtml(lead.firstName || fullName)} &rarr;</a>
     </td></tr>
-    <tr><td style="background:#f8fafc;padding:16px 28px;font-size:12px;color:#94a3b8;text-align:center;">Sent automatically by the Scaliify website Tool Finder.</td></tr>
+    <tr><td style="background:#f8fafc;padding:16px 28px;font-size:12px;color:#94a3b8;text-align:center;">Sent automatically by the scaliify website Tool Finder.</td></tr>
   </table>
 </body></html>`;
 

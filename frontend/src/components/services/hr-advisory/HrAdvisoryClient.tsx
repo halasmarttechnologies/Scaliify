@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { companies } from "@/data/companies";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { BrandName } from "@/components/common/BrandName";
 
 const advisoryTopicsEn = [
   {
@@ -110,7 +111,7 @@ const marqueeCardsEn = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "100%",
     sub: "pragmatic strategy plus operational rigor",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -163,7 +164,7 @@ const marqueeCardsDe = [
     bg: "bg-gradient-to-br from-[#2B4C55] via-[#05434B] to-[#4FB8AA]",
     stat: "100%",
     sub: "pragmatische Strategie & operative Exzellenz",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-[#76D8C8]/30",
   },
   {
@@ -227,7 +228,7 @@ const scaliifyAdvisoryItemsDe = [
 
 const hrAdvisoryFaqsEn = [
   {
-    question: "What typical questions and topics does Scaliify HR Advisory cover?",
+    question: "What typical questions and topics does scaliify HR Advisory cover?",
     answer:
       "We provide strategic counsel on high-impact People challenges, including organizational restructuring, compensation framework design and salary benchmarking, performance management redesigns, works council (Betriebsrat) negotiations, employee handbook and policy development, and HR technology transformation roadmaps.",
   },
@@ -252,15 +253,15 @@ const hrAdvisoryFaqsEn = [
       "We can typically schedule an initial scoping call within 24 hours. Once we understand your challenge, we match you with a specialized senior advisor for an immediate working session or project kickoff.",
   },
   {
-    question: "How does Scaliify HR Advisory differ from hiring a traditional management consultancy?",
+    question: "How does scaliify HR Advisory differ from hiring a traditional management consultancy?",
     answer:
-      "Traditional consultancies charge massive upfront fees and assign junior consultants who deliver generic, theoretical slide decks. Scaliify provides direct access to senior practitioners who have actually led People operations. We deliver pragmatic, actionable frameworks that your internal team can execute immediately.",
+      "Traditional consultancies charge massive upfront fees and assign junior consultants who deliver generic, theoretical slide decks. scaliify provides direct access to senior practitioners who have actually led People operations. We deliver pragmatic, actionable frameworks that your internal team can execute immediately.",
   },
 ];
 
 const hrAdvisoryFaqsDe = [
   {
-    question: "Welche typischen Themen und Fragestellungen deckt Scaliify HR Advisory ab?",
+    question: "Welche typischen Themen und Fragestellungen deckt scaliify HR Advisory ab?",
     answer:
       "Wir beraten strategisch zu zentralen People-Herausforderungen: Organisationsentwicklung & Restrukturierung, Vergütungssysteme & Gehalts-Benchmarks, Performance Management, Betriebsratsverhandlungen, Mitarbeiterhandbücher & Policies sowie HR-Tech-Transformationsroadmaps.",
   },
@@ -285,9 +286,9 @@ const hrAdvisoryFaqsDe = [
       "Ein erstes Abstimmungsgespräch kann in der Regel innerhalb von 24 Stunden stattfinden. Anschließend matchen wir Sie direkt mit dem passenden Senior-Advisor für den sofortigen Arbeitsstart.",
   },
   {
-    question: "Worin unterscheidet sich Scaliify von klassischen Unternehmensberatungen?",
+    question: "Worin unterscheidet sich scaliify von klassischen Unternehmensberatungen?",
     answer:
-      "Klassische Beratungen verlangen hohe Pauschalen und setzen oft Junior-Berater ein, die theoretische Folien erstellen. Bei Scaliify arbeiten Sie direkt mit praxiserfahrenen HR-Führungskräften, die pragmatische und sofort einsetzbare Lösungen liefern.",
+      "Klassische Beratungen verlangen hohe Pauschalen und setzen oft Junior-Berater ein, die theoretische Folien erstellen. Bei scaliify arbeiten Sie direkt mit praxiserfahrenen HR-Führungskräften, die pragmatische und sofort einsetzbare Lösungen liefern.",
   },
 ];
 
@@ -350,7 +351,7 @@ export function HrAdvisoryClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/hr-advisory-hero.jpg"
-                alt="Scaliify Strategic HR Advisory and Organizational Development"
+                alt="scaliify Strategic HR Advisory and Organizational Development"
                 fill
                 priority
                 className="object-cover"
@@ -513,10 +514,10 @@ export function HrAdvisoryClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#4FB8AA] mb-2.5">
-              {isDe ? "DER SCALIIFY-UNTERSCHIED" : "THE SCALIIFY DIFFERENCE"}
+              {isDe ? <>DER <BrandName />-UNTERSCHIED</> : <>THE <BrandName /> DIFFERENCE</>}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
-              {isDe ? "Klassische Beratung vs. Scaliify HR Advisory" : "Traditional Consultancies vs. Scaliify HR Advisory"}
+              {isDe ? "Klassische Beratung vs. scaliify HR Advisory" : "Traditional Consultancies vs. scaliify HR Advisory"}
             </h2>
           </div>
 
@@ -543,11 +544,11 @@ export function HrAdvisoryClient() {
               </div>
             </div>
 
-            {/* Right: Scaliify HR Advisory */}
+            {/* Right: scaliify HR Advisory */}
             <div className="bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-[#76D8C8]/50 flex flex-col justify-between relative z-10">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#2B4C55] mb-6">
-                  {isDe ? "Scaliify HR Advisory" : "Scaliify HR Advisory"}
+                  {isDe ? "scaliify HR Advisory" : "scaliify HR Advisory"}
                 </h3>
                 <ul className="flex flex-col gap-4">
                   {scaliifyAdvisoryItems.map((item) => (

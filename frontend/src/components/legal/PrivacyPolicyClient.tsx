@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail } from "lucide-react";
 
 const navSections = [
-  { id: "notice", number: "1", title: "Scaliify's Privacy Notice" },
+  { id: "notice", number: "1", title: "scaliify's Privacy Notice" },
   { id: "dpo", number: "2", title: "Data Protection Officer" },
   { id: "rights", number: "3", title: "Data Subject Rights (GDPR)" },
   { id: "legal-hub", number: "4", title: "Legal Hub & Security" },
@@ -87,7 +87,7 @@ export function PrivacyPolicyClient() {
             {/* Table of Contents Clean Box (Matching Screenshot 1) */}
             <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs">
               <h2 className="text-xl sm:text-2xl font-extrabold text-black mb-4">
-                Scaliify&apos;s Privacy Notice
+                scaliify&apos;s Privacy Notice
               </h2>
               <ol className="space-y-3">
                 {tocItems.map((item) => (
@@ -110,7 +110,7 @@ export function PrivacyPolicyClient() {
                 Your data is in good hands with us... - this is why
               </h3>
               <p>
-                Here you can find out how Scaliify (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) handles personal data. The explanations are intended for everyone who visits our website, uses our free HR Tool Finder, interacts with our diagnostic tools, or contacts us for strategic HR advisory, interim management, and system implementation services.
+                Here you can find out how scaliify (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) handles personal data. The explanations are intended for everyone who visits our website, uses our free HR Tool Finder, interacts with our diagnostic tools, or contacts us for strategic HR advisory, interim management, and system implementation services.
               </p>
               <p>
                 Data protection law, in particular the General Data Protection Regulation (GDPR / DSGVO), which is valid in the European Union, is a daily standard for us. As specialists in human resources and organizational technology, the protection of personal and employee data is a core requirement for our business.
@@ -118,7 +118,7 @@ export function PrivacyPolicyClient() {
               
               <div className="bg-gray-50 rounded-xl p-5 border border-gray-200/80 space-y-2 text-xs">
                 <p className="font-bold text-black">We are:</p>
-                <p className="text-gray-800">Scaliify Consulting</p>
+                <p className="text-gray-800">scaliify Consulting</p>
                 <p className="text-gray-600">Global Headquarters: Dubai, United Arab Emirates</p>
                 <p className="text-gray-600">European Advisory Representative Office: Munich &amp; Berlin, Germany</p>
                 <p className="text-gray-600">Email: info@scaliify.com</p>
@@ -171,7 +171,7 @@ export function PrivacyPolicyClient() {
                 4. International Data Transfers
               </h3>
               <p>
-                While Scaliify is headquartered in Dubai, client diagnostic data and European client project records are handled in strict compliance with Chapter V of the GDPR (Standard Contractual Clauses - SCCs, Adequacy Decisions, and technical encryption safeguards).
+                While scaliify is headquartered in Dubai, client diagnostic data and European client project records are handled in strict compliance with Chapter V of the GDPR (Standard Contractual Clauses - SCCs, Adequacy Decisions, and technical encryption safeguards).
               </p>
             </section>
 

@@ -39,7 +39,7 @@ export function SoftwareStack() {
 
         {/* Logo grid. Cards share a fixed height and the logo files share a
             canvas, so every mark is centred on the same baseline. Each card
-            links to the vendor with Scaliify UTM parameters. */}
+            links to the vendor with scaliify UTM parameters. */}
         <ul className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
           {softwareTools.map((tool) => {
             const content = (
@@ -60,7 +60,7 @@ export function SoftwareStack() {
                   <a
                     href={withUtm(tool.websiteUrl, "software_grid", tool.id)}
                     target="_blank"
-                    // No noreferrer: partners should see the visit came from Scaliify.
+                    // No noreferrer: partners should see the visit came from scaliify.
                     rel="noopener"
                     aria-label={t("visitPartner", { name: tool.name })}
                     className={`${CARD} hover:ring-2 hover:ring-brand-teal hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-brand-teal transition-all`}

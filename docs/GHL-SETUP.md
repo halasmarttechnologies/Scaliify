@@ -8,8 +8,11 @@ What this gives Sarah, automatically for every lead:
 - **Tool Finder leads** also get: every answer and the top 3 recommendations in custom fields, a **note** with the full
   assessment, an **opportunity** in a "Tool Finder" pipeline, a **follow-up task** for Sarah, and a **results email** sent from
   GHL, so the lead's reply lands in GHL Conversations.
+- **Partnership applications** also get an automatic reply ("thank you for applying, someone from our team will respond
+  within 48 hours") and a follow-up task for Sarah with the chosen track.
 - **Newsletter**: a confirmation email (double opt-in, required in Germany); only people who click it are tagged
   `newsletter-confirmed`.
+- Emails to leads are sent from **info@scaliify.com**. `access@scaliify.com` is private (logins) and is never used as a sender.
 - If GHL is ever unreachable, the lead is still emailed to the team inbox, so nothing is lost.
 
 You do steps 1–6 once in GHL (about 20 minutes), then step 7 on your computer. Nothing changes on the live site until we
@@ -42,7 +45,7 @@ test locally and you approve the push.
    | `contacts.readonly` | find a returning lead by email |
    | `contacts.write` | create/update contacts, add tags, create Sarah's follow-up task |
    | `notes.write` | attach the full Tool Finder assessment as a note |
-   | `conversations/message.write` | send the results and newsletter-confirmation emails from GHL |
+   | `conversations/message.write` | send the results, partner-reply and newsletter-confirmation emails from GHL |
    | `locations/customFields.readonly` | the setup script checks which fields exist |
    | `locations/customFields.write` | the setup script creates the Tool Finder fields |
    | `opportunities.readonly` | the setup script lists your pipelines |
@@ -81,7 +84,7 @@ test locally and you approve the push.
    ```
    GHL_PRIVATE_TOKEN=<the pit-… token from step 3>
    GHL_LOCATION_ID=<the Location ID from step 2>
-   GHL_EMAIL_FROM=<the sender address from step 4>
+   GHL_EMAIL_FROM=info@scaliify.com
    GHL_ASSIGNEE_EMAIL=<Sarah's GHL login email from step 6>
    NEXT_PUBLIC_CONSULTATION_URL=<Sarah's booking link from step 6>
    ```
@@ -103,13 +106,25 @@ test locally and you approve the push.
 
 ---
 
+## Instant alerts on Sarah's phone
+
+Every inquiry except a plain newsletter signup creates a **task assigned to Sarah**. To get it as a push notification:
+
+1. Install the **HighLevel** app (App Store / Google Play; listed as "HighLevel", not "GoHighLevel") and log in.
+2. Allow notifications when the phone asks (or later in the phone's settings for the HighLevel app).
+3. In GHL: profile picture → **Profile** (or **Settings → My Profile**) → **Notifications**, and tick **Mobile app** for
+   **Task assigned to me** (labels vary slightly between versions).
+4. Test with one Tool Finder or partnership submission. The app also has a notification test under **Settings**.
+
+The team inbox (info@) also receives an email for each inquiry when `RESEND_API_KEY` is set in Vercel.
+
 ## Values reference
 
 | Variable | Required | What it is |
 |---|---|---|
 | `GHL_PRIVATE_TOKEN` | yes | Private Integration token (step 3). Secret. |
 | `GHL_LOCATION_ID` | yes | Sub-account (location) ID (step 2). |
-| `GHL_EMAIL_FROM` | recommended | Sender of the results and confirmation emails (step 4). |
+| `GHL_EMAIL_FROM` | optional | Public sender of the results, partner-reply and confirmation emails. Defaults to `info@scaliify.com`. Never `access@scaliify.com`: that address is private (logins). |
 | `GHL_ASSIGNEE_EMAIL` | recommended | Sarah's GHL login; the setup script turns it into `GHL_ASSIGNEE_USER_ID`. |
 | `GHL_ASSIGNEE_USER_ID` | set by setup | Sarah's user ID: follow-up tasks and opportunities are assigned to her. |
 | `GHL_PIPELINE_ID`, `GHL_PIPELINE_STAGE_ID` | set by setup | "Tool Finder leads" pipeline and its "New lead" stage. |

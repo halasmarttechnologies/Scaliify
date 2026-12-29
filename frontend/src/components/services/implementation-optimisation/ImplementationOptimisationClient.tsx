@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SoftwareMarquee } from "@/components/common/SoftwareMarquee";
 import { BookingLeadSection } from "@/components/common/BookingLeadSection";
 import { BlogSection } from "@/components/home/BlogSection";
+import { BrandName } from "@/components/common/BrandName";
 
 type Pillar = {
   icon: LucideIcon;
@@ -107,7 +108,7 @@ const marqueeCardsEn = [
     subColor: "text-[#042d32]",
     brandColor: "text-[#05434B]",
     sub: "reduction in HR administrative burden post-rollout",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-white/80",
   },
   {
@@ -173,7 +174,7 @@ const marqueeCardsDe = [
     subColor: "text-[#042d32]",
     brandColor: "text-[#05434B]",
     sub: "weniger administrativer HR-Aufwand nach dem Rollout",
-    brand: "Scaliify HR Advisory",
+    brand: "scaliify HR Advisory",
     border: "border-white/80",
   },
   {
@@ -365,7 +366,7 @@ export function ImplementationOptimisationClient() {
             <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.08)] border border-gray-200/80">
               <Image
                 src="/images/hr-implementation-hero.jpg"
-                alt="Scaliify HR IT Implementation and strategic optimization consulting"
+                alt="scaliify HR IT Implementation and strategic optimization consulting"
                 fill
                 priority
                 className="object-cover"
@@ -513,10 +514,10 @@ export function ImplementationOptimisationClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#4FB8AA] mb-2.5">
-              {isDe ? "DER SCALIIFY-UNTERSCHIED" : "THE SCALIIFY DIFFERENCE"}
+              {isDe ? <>DER <BrandName />-UNTERSCHIED</> : <>THE <BrandName /> DIFFERENCE</>}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-black">
-              {isDe ? "Warum Unternehmen Scaliify für Implementierungen wählen" : "Why companies choose Scaliify for implementation"}
+              {isDe ? "Warum Unternehmen scaliify für Implementierungen wählen" : "Why companies choose scaliify for implementation"}
             </h2>
           </div>
 
@@ -524,11 +525,11 @@ export function ImplementationOptimisationClient() {
             <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,rgba(118,216,200,0.35)_0%,transparent_70%)] pointer-events-none blur-2xl" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[radial-gradient(circle,rgba(79,184,170,0.22)_0%,transparent_70%)] pointer-events-none blur-2xl" />
 
-            {/* Left: Before Scaliify */}
+            {/* Left: Before scaliify */}
             <div className="bg-white/95 backdrop-blur-sm text-gray-900 rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200/80 flex flex-col justify-between relative z-10">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-6">
-                  {isDe ? "Vor Scaliify" : "Before Scaliify"}
+                  {isDe ? "Vor scaliify" : "Before scaliify"}
                 </h3>
                 <ul className="flex flex-col gap-4">
                   {beforeItems.map((item) => (
@@ -543,11 +544,11 @@ export function ImplementationOptimisationClient() {
               </div>
             </div>
 
-            {/* Right: After Scaliify */}
+            {/* Right: After scaliify */}
             <div className="bg-gradient-to-br from-[#05434B] via-[#2B4C55] to-[#043339] text-white rounded-2xl p-6 sm:p-8 shadow-[0_10px_35px_rgba(5,67,75,0.35)] border border-[#81D8D0]/60 flex flex-col justify-between relative z-10">
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#81D8D0] mb-6">
-                  {isDe ? "Mit Scaliify" : "After Scaliify"}
+                  {isDe ? "Mit scaliify" : "After scaliify"}
                 </h3>
                 <ul className="flex flex-col gap-4">
                   {afterItems.map((item) => (
