@@ -23,6 +23,7 @@ export const integrationTools: SoftwareTool[] = [
   { id: "calendly", name: "Calendly", logo: logo("calendly") },
   { id: "microsoft-365", name: "Microsoft 365", logo: logo("microsoft-365"), symbolOnly: true },
   { id: "datev", name: "DATEV", logo: logo("datev") },
+  { id: "circula", name: "Circula", logo: logo("circula") },
   { id: "culture-amp", name: "Culture Amp", logo: logo("culture-amp") },
   { id: "lattice", name: "Lattice", logo: logo("lattice") },
   { id: "teamtailor", name: "Teamtailor", logo: logo("teamtailor") },
